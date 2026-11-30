@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: site.brand, type: "website", images: [`${site.url}/uploads/2021/07/istikharatoday.com.webp`] },
+  openGraph: { title, description, url: "/", siteName: site.brand, type: "website", images: [`${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`] },
 };
 
 export default function Home() {

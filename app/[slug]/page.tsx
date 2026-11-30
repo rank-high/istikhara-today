@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const { slug } = await params;
   const page = getPage(slug);
   if (!page) return {};
-  const image = page.image?.src ?? "/uploads/2021/07/istikharatoday.com.webp";
+  const image = page.image?.src ?? "/uploads/2021/07/istikharatoday.com.webp?v=3";
   return {
     title: page.title,
     description: page.description,

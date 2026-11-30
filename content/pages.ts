@@ -27,17 +27,17 @@ export const pages: Page[] = [
     slug: "online-istikhara",
     kind: "service",
     label: "Online Istikhara",
-    h1: "Online Istikhara: Clear Guidance for Your Decision",
+    h1: "Online Istikhara: Guidance as You Make a Decision",
     urdu: "آن لائن استخارہ",
     title: "Online Istikhara Service for Your Decisions | Istikhara Today",
     description:
       "Online istikhara guidance for marriage, work, family and other decisions. Learn what istikhara is, what to send us and how to get started on WhatsApp.",
-    image: img("07/istikharatoday.com.webp", "Online istikhara for home, marriage and job problems"),
+    image: img("07/istikharatoday.com.webp?v=3", "Online istikhara for home, marriage and job problems"),
     body: `
-<p><strong>Online istikhara</strong> helps you seek Allah's guidance on a decision when you cannot meet a knowledgeable person face to face. You contact us by phone or WhatsApp, explain your matter, and receive guidance you can act on.</p>
+<p><strong>Online istikhara</strong> helps you seek Allah's guidance on a decision when you cannot meet a knowledgeable person face to face. You contact us by phone or WhatsApp, explain your matter, and receive religious advice to consider.</p>
 <h2>What istikhara is and why the Prophet ﷺ taught it</h2>
 <p>Istikhara means asking Allah for what is good. The Prophet ﷺ taught his companions to pray istikhara in their affairs just as he taught them a surah of the Quran: two units of voluntary prayer followed by a specific dua (${hadith}).</p>
-<p>Istikhara is not fortune telling. It does not reveal the unseen. It is a request that Allah make the good path easy and turn you away from what would harm you.</p>
+<p>Istikhara is not fortune telling and does not reveal the unseen. It is a prayer in which a believer asks Allah for what is good.</p>
 <h2>How our online istikhara works</h2>
 <ol>
 <li><strong>Contact us</strong> on WhatsApp or by phone and ask about timing and any fee before you start.</li>
@@ -60,9 +60,9 @@ export const pages: Page[] = [
 </ul>
 <p>Share only what is needed. Never send bank details, passwords or identity documents.</p>
 <h2>How the guidance is explained</h2>
-<p>You do not need a dream for istikhara to count. We explain that the answer often shows through a settled heart, doors opening or closing, and honest advice from people you trust. The final decision stays with you.</p>`,
+<p>You do not need a dream for istikhara to count. Many people reflect on how matters unfold and on advice from people they trust. We cannot tell you what the outcome will be. The final decision stays with you.</p>`,
     faqs: [
-      ["Is a dream required after istikhara?", "No. The hadith of istikhara does not mention a dream. Look for ease or difficulty in the matter and combine it with good advice."],
+      ["Is a dream required after istikhara?", "No. The hadith of istikhara does not mention a dream. Think about how matters unfold and combine this with good advice."],
       ["Can someone else do istikhara for me?", "The Prophet ﷺ taught it to the person who has the decision to make, so pray it yourself. Others can advise you and make dua for you."],
       ["Can I repeat istikhara?", "Yes. You may repeat it if you still feel unsure. There is no fixed number of times in the hadith of istikhara."],
       ["Is online istikhara free?", "Ask us about any fee on WhatsApp before you start. Praying your own istikhara costs nothing."],
@@ -81,7 +81,7 @@ export const pages: Page[] = [
     body: `
 <p><strong>Istikhara for marriage</strong> (shadi ke liye istikhara) is for the moment when a proposal is on the table and you want Allah's guidance before saying yes or no.</p>
 <h2>Why seek istikhara before nikah</h2>
-<p>Marriage shapes your faith, your home and your children. The Quran describes it as a source of tranquillity, with love and mercy between husband and wife (${ayah("30:21")}). Istikhara asks Allah to bring you towards that.</p>
+<p>Marriage shapes your faith, your home and your children. The Quran describes it as a source of tranquillity, with love and mercy between husband and wife (${ayah("30:21")}). In istikhara you ask Allah for what is good for you.</p>
 <h2>Details needed for a marriage istikhara</h2>
 <ul>
 <li>First names of both people.</li>
@@ -94,7 +94,7 @@ export const pages: Page[] = [
 <h2>Istikhara and mashwara together</h2>
 <p>Istikhara asks Allah; mashwara (consultation) asks wise people (${ayah("3:159")}). Speak to those who know the other family, meet within Islamic limits and ask direct questions about expectations, work, living arrangements and finances.</p>
 <h2>When families disagree</h2>
-<p>Listen to the reason behind the objection. Some concerns protect you and some are about custom. Both bride and groom must consent for a nikah to be valid, and nobody should be forced into marriage.</p>`,
+<p>Listen to the reason behind the objection. Some concerns are serious and some are about custom. Both bride and groom must consent for a nikah to be valid, and nobody should be forced into marriage.</p>`,
     faqs: [
       ["How long should I wait after istikhara?", "There is no fixed period. Continue your enquiries, repeat the prayer if you wish and decide when the picture is clear."],
       ["Should both families do istikhara?", "Anyone with a part in the decision may pray it. The two people marrying should pray it for themselves."],
@@ -111,25 +111,25 @@ export const pages: Page[] = [
     title: "Istikhara for Love Marriage (Pasand ki Shadi)",
     description:
       "Istikhara for love marriage: seek Allah's guidance on a pasand ki shadi, speak to your parents with respect and keep every step within Islamic limits.",
-    image: img("07/LOVE-MARRIAGE-01.webp?v=2", "Istikhara for love marriage"),
+    image: img("07/LOVE-MARRIAGE-01.webp?v=3", "Istikhara for love marriage"),
     body: `
-<p>Wanting to marry a particular person is natural. <strong>Istikhara for love marriage</strong> asks Allah whether this match is good for your faith and your life, and to make the right path easy.</p>
+<p>Wanting to marry a particular person is natural. <strong>Istikhara for love marriage</strong> is a prayer asking Allah for what is good for your faith and your life.</p>
 <h2>Is love marriage allowed in Islam?</h2>
 <p>Choosing the person you wish to marry is permitted when the relationship stays within Islamic limits and the nikah meets its conditions, including the consent of both people and the proper role of the guardian (wali). Rulings on the details differ between schools, so ask a scholar about your case.</p>
 <h2>Guidance before you speak to your parents</h2>
-<p>Pray istikhara first. Then gather honest information: the person's character, readiness and family situation. A calm, prepared conversation is far more persuasive than an argument.</p>
+<p>Pray istikhara first. Then gather honest information: the person's character, readiness and family situation. Try to have a calm, prepared conversation.</p>
 <h2>When your family is against it</h2>
 <ul>
 <li>Ask what exactly worries them and answer it with facts.</li>
 <li>Bring in a respected relative or scholar as a mediator.</li>
 <li>Give them time and keep your manners, even when you disagree.</li>
 </ul>
-<h2>Duas for a blessed match</h2>
+<h2>A Quranic dua about marriage</h2>
 <p>A Quranic dua for a good home is: <em>"Our Lord, grant us from among our spouses and offspring comfort to our eyes"</em> (${ayah("25:74")}).</p>
 <h2>What we do not do</h2>
 <p>We do not offer anything meant to control another person's mind or force their consent. A nikah must be freely chosen. Accept that istikhara may turn you away from a match you wanted: <em>"perhaps you dislike a thing and it is good for you"</em> (${ayah("2:216")}).</p>`,
     faqs: [
-      ["Can istikhara make someone agree to marry me?", "No. Istikhara asks Allah for what is good. It is not a way to control another person."],
+      ["Can istikhara make someone agree to marry me?", "No. Istikhara is a prayer for what is good. It does not control another person."],
       ["Does the other person need to know?", "Istikhara is your own prayer. Marriage itself needs the other person's free and informed consent."],
       ["What if the result seems negative?", "Take it seriously, get advice and do not force the matter. Ask Allah to give you something better and contentment with it."],
     ],
@@ -144,7 +144,7 @@ export const pages: Page[] = [
     title: "Istikhara for Business, Job and Property Decisions",
     description:
       "Istikhara for a job offer, business partnership, property purchase or study abroad. Seek guidance and pair it with sensible checks before you commit.",
-    image: img("07/istikhara-for-job-01.webp?v=2", "Istikhara for job problems"),
+    image: img("07/istikhara-for-job-01.webp?v=3", "Istikhara for job problems"),
     body: `
 <p>Work and money decisions affect your whole household. <strong>Istikhara for business</strong>, a job or property asks Allah for guidance alongside your own careful checking.</p>
 <h2>Job offers and career changes</h2>
@@ -156,7 +156,7 @@ export const pages: Page[] = [
 <h2>Moving or studying abroad</h2>
 <p>Check the visa rules from official sources, the real cost of living and the effect on your family before you commit.</p>
 <h2>Rizq and tawakkul</h2>
-<p>The Quran promises that whoever is mindful of Allah will be provided for from where they do not expect (${ayah("65:2-3")}). Make your effort, ask for halal provision and trust the outcome to Him.</p>`,
+<p>The Quran speaks about being mindful of Allah and relying on Him (${ayah("65:2-3")}). This is a matter of faith, not a financial forecast. Make your effort and take proper advice.</p>`,
     faqs: [
       ["Can istikhara tell me if an investment will profit?", "No. It is not a prediction. Take qualified financial advice and never invest money you cannot afford to lose."],
       ["Should I do istikhara for every small choice?", "It is meant for permissible matters where you must choose. You do not need it for whether to do something already obligatory or forbidden."],
@@ -169,17 +169,17 @@ export const pages: Page[] = [
     label: "Rohani Ilaj",
     h1: "Rohani Ilaj Through Quran and Sunnah",
     urdu: "روحانی علاج",
-    title: "Rohani Ilaj: Quranic Spiritual Healing Online",
+    title: "Rohani Ilaj: Quran and Dua Based Spiritual Guidance",
     description:
-      "Rohani ilaj with Quranic recitation, masnoon duas and daily adhkar. Understand permissible ruqyah, how an online session works and when to see a doctor.",
-    image: img("07/rohani-ilaj.webp?v=2", "Rohani ilaj with the Quran", 900),
+      "Spiritual guidance with Quran recitation, duas and daily adhkar. It is not medical treatment. Learn what ruqyah involves and when to see a doctor.",
+    image: img("07/rohani-ilaj.webp?v=3", "Rohani ilaj with the Quran", 900),
     body: `
-<p><strong>Rohani ilaj</strong> means seeking healing and protection through the Quran, authentic duas and turning back to Allah. The Quran describes itself as a healing and a mercy for believers (${ayah("17:82")}).</p>
+<p><strong>Rohani ilaj</strong> is the practice of Quran recitation, dua and turning to Allah in times of difficulty (see ${ayah("17:82")}). It is an act of faith and not a medical treatment.</p>
 <h2>What permissible ruqyah looks like</h2>
 <ul>
 <li>It uses the Quran, Allah's names or authentic duas.</li>
 <li>Its words are clear and understandable, with no charms in unknown language.</li>
-<li>It relies on Allah alone as the one who heals.</li>
+<li>It relies on Allah alone.</li>
 </ul>
 <p>Walk away from anyone who asks for animal sacrifice to a spirit, strange objects, private photos or secrecy from your family.</p>
 <h2>Common concerns people share</h2>
@@ -192,10 +192,10 @@ export const pages: Page[] = [
 </ol>
 <h2>Rohani ilaj alongside medical care</h2>
 <p>Spiritual care does not replace a doctor or a mental health professional. Do not stop prescribed medicine. Seek urgent help for severe pain, thoughts of self-harm or sudden changes in behaviour.</p>
-<h2>A daily protection routine</h2>
+<h2>A daily routine</h2>
 <p>Pray the five daily prayers, recite Ayat al-Kursi (${ayah("2:255")}), read Surah al-Falaq and an-Nas, and keep the morning and evening adhkar.</p>`,
     faqs: [
-      ["How long does rohani ilaj take?", "There is no fixed time and no guaranteed result. Healing is from Allah."],
+      ["How long does rohani ilaj take?", "There is no fixed time and no promised result."],
       ["Can I do ruqyah myself?", "Yes. Reciting al-Fatiha, Ayat al-Kursi and the last two surahs over yourself is something any Muslim can do."],
     ],
     related: ["nazar-e-bad-ka-ilaj", "kala-jadu-se-hifazat", "wazaif-and-duas"],
@@ -203,47 +203,46 @@ export const pages: Page[] = [
   {
     slug: "nazar-e-bad-ka-ilaj",
     kind: "service",
-    label: "Evil Eye (Nazar-e-Bad)",
-    h1: "Evil Eye (Nazar-e-Bad): Signs and Quranic Remedies",
-    urdu: "نظرِ بد کا علاج",
-    title: "Nazar-e-Bad (Evil Eye) Treatment from the Quran",
+    label: "Evil Eye Duas",
+    h1: "Evil Eye (Nazar-e-Bad): Beliefs and Quranic Duas",
+    urdu: "نظرِ بد سے متعلق دعائیں",
+    title: "Nazar-e-Bad (Evil Eye): Duas from Quran and Sunnah",
     description:
-      "Nazar-e-bad ka ilaj with Quranic recitation and masnoon duas. Learn commonly reported signs, daily protection for children and home, and when to see a doctor.",
+      "What Muslims believe about nazar-e-bad, the Quranic recitations and duas many read, and why health concerns should always be checked by a doctor.",
     body: `
-<p>The evil eye is acknowledged in authentic hadith. <strong>Nazar-e-bad ka ilaj</strong> relies on recitation, dua and trust in Allah, not on fear.</p>
-<h2>Signs people commonly report</h2>
-<p>Unexplained tiredness, restlessness, a child crying more than usual or sudden setbacks. None of these proves nazar. Check health and everyday causes first.</p>
+<p>The evil eye is acknowledged in authentic hadith. People concerned about <strong>nazar-e-bad</strong> turn to recitation, dua and trust in Allah.</p>
+<h2>Concerns people describe</h2>
+<p>Unexplained tiredness, restlessness, a child crying more than usual or sudden setbacks. These are not signs of any proven cause. Check health and everyday causes first.</p>
 <h2>Children, home and business</h2>
 <p>Say <em>"MashaAllah, BarakAllah"</em> when you admire something. Avoid showing off blessings unnecessarily. For a sick or very unsettled baby, see a doctor promptly.</p>
 <h2>Masnoon recitations</h2>
 <ul>
 <li>Surah al-Falaq and Surah an-Nas (${ayah("113:1")}, ${ayah("114:1")}).</li>
 <li>Ayat al-Kursi (${ayah("2:255")}).</li>
-<li>The Prophet's dua for protecting children: <span class="urdu" lang="ar" dir="rtl">أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ</span> (Sahih al-Bukhari 3371). Adjust the wording for one child or several.</li>
+<li>The Prophet's dua for children: <span class="urdu" lang="ar" dir="rtl">أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ</span> (Sahih al-Bukhari 3371). Adjust the wording for one child or several.</li>
 </ul>
-<h2>Protecting yourself daily</h2>
+<h2>A daily routine</h2>
 <p>Keep your prayers, recite the morning and evening adhkar and blow gently over yourself after the last three surahs before sleep.</p>`,
     faqs: [
-      ["Can I remove nazar myself?", "Yes. Recite the surahs and duas above with sincerity. You can also ask a trustworthy person to guide you."],
-      ["Do black threads or charms protect against nazar?", "Rely on Allah and the authentic duas. Do not believe that an object protects by its own power."],
+      ["Can I read these duas myself?", "Yes. Any Muslim can recite the surahs and duas above. You can also ask a trustworthy person to guide you."],
+      ["What about black threads or charms?", "We do not offer or recommend them. Do not believe that an object has power of its own."],
     ],
     related: ["rohani-ilaj", "kala-jadu-se-hifazat", "wazaif-and-duas"],
   },
   {
     slug: "kala-jadu-se-hifazat",
     kind: "service",
-    label: "Black Magic Protection",
-    h1: "Kala Jadu and Sihr: Islamic Protection and Ruqyah",
-    urdu: "کالے جادو سے حفاظت",
-    title: "Protection from Black Magic (Sihr) in Islam",
+    label: "Questions About Sihr",
+    h1: "Kala Jadu and Sihr: What Islam Teaches",
+    urdu: "سحر سے متعلق اسلامی تعلیمات",
+    title: "Sihr (Black Magic): What Islam Teaches",
     description:
-      "Worried about kala jadu or sihr? Understand what the Quran says, how to protect yourself with ruqyah, when to see a doctor and how to avoid fake amils.",
-    image: img("07/istikhara-for-black-magic-01.webp?v=2", "Istikhara for black magic"),
-    body: `
-<p>The Quran mentions sihr and also teaches that it can harm no one except by Allah's permission (${ayah("2:102")}). Protection starts with calm trust, not panic.</p>
+      "Questions about kala jadu or sihr? Read what the Quran says, why to see a doctor about symptoms and how to avoid people who exploit this fear.",
+        body: `
+<p>The Quran mentions sihr and also teaches that it can harm no one except by Allah's permission (${ayah("2:102")}). Stay calm and do not assume that sihr is the cause of a problem.</p>
 <h2>Stress or sihr? When to see a doctor</h2>
 <p>Poor sleep, anxiety, anger, voices or constant bad luck can have medical, psychological or practical causes. See a doctor or mental health professional first, and continue spiritual care alongside.</p>
-<h2>Manzil and protective surahs</h2>
+<h2>Surahs many people recite</h2>
 <ul>
 <li>Surah al-Fatiha and Ayat al-Kursi.</li>
 <li>The last two verses of Surah al-Baqarah (${ayah("2:285-286")}).</li>
@@ -258,7 +257,7 @@ export const pages: Page[] = [
 <li>Never share intimate photos, passwords or bank details.</li>
 </ul>`,
     faqs: [
-      ["How do I know if I am affected?", "There is no reliable list of symptoms that proves it. Rule out medical causes and keep up protective recitation."],
+      ["How do I know if I am affected?", "There is no reliable list of symptoms that proves it. Rule out medical causes and continue your usual prayers and recitation."],
       ["Can you tell me who did it?", "No. We do not name or accuse anyone. That causes harm and cannot be verified."],
     ],
     related: ["rohani-ilaj", "nazar-e-bad-ka-ilaj", "islamic-consultation"],
@@ -269,10 +268,10 @@ export const pages: Page[] = [
     label: "Marriage Delays",
     h1: "When Rishtas Keep Getting Delayed",
     urdu: "رشتے میں رکاوٹ",
-    title: "Rishta Delays and Marriage Obstacles: Islamic Help",
+    title: "Rishta Delays: Islamic Perspective and Guidance",
     description:
       "Rishta mein rukawat? Look at practical and spiritual reasons for marriage delays, learn Quranic duas for a good spouse and get calm family guidance.",
-    image: img("07/BROKEN-HEART-01.webp?v=2", "Istikhara for a broken heart"),
+    image: img("07/BROKEN-HEART-01.webp?v=3", "Istikhara for a broken heart"),
     body: `
 <p>Waiting for the right proposal is painful, and relatives' comments make it harder. A delay is not proof of a curse or of any fault in you.</p>
 <h2>Practical reasons for delay</h2>
@@ -281,7 +280,7 @@ export const pages: Page[] = [
 <li>Proposals that are not followed up.</li>
 <li>Family disagreement about what they want.</li>
 </ul>
-<h2>Spiritual steps</h2>
+<h2>Worship and dua</h2>
 <p>Keep your prayers, seek forgiveness often and make dua in your own words. The dua of Musa عليه السلام, asking Allah for whatever good He sends (${ayah("28:24")}), and the dua for comforting spouses (${ayah("25:74")}) are widely read.</p>
 <h2>Family guidance</h2>
 <p>Agree together on what truly matters: faith, character and kindness. Pray <a href="/istikhara-for-marriage/">istikhara</a> when a real proposal arrives.</p>`,
@@ -294,12 +293,12 @@ export const pages: Page[] = [
     slug: "husband-wife-problems",
     kind: "service",
     label: "Husband and Wife Problems",
-    h1: "Bringing Peace Back Between Husband and Wife",
+    h1: "Guidance for Husband and Wife Disagreements",
     urdu: "میاں بیوی کے مسائل",
     title: "Husband Wife Problems: Islamic Guidance",
     description:
       "Islamic guidance for husband wife problems: common causes of conflict, duas for love and mercy, calmer conversations and help with in-law tension.",
-    image: img("07/istikhara-home-problems-01.webp?v=2", "Istikhara for home problems"),
+    image: img("07/istikhara-home-problems-01.webp?v=3", "Istikhara for home problems"),
     body: `
 <p>Every marriage has disagreements. What matters is how you handle them. Islam places love and mercy at the heart of marriage (${ayah("30:21")}).</p>
 <h2>Common causes of conflict</h2>
@@ -315,7 +314,7 @@ export const pages: Page[] = [
 <h2>Your safety comes first</h2>
 <p>If there is violence or threats, contact the police or local emergency services and someone you trust. No wazifa or advice should keep you in danger.</p>`,
     faqs: [
-      ["Can you help if only one of us wants to talk?", "Yes. One person can ask for guidance, but lasting change usually needs both."],
+      ["Can you help if only one of us wants to talk?", "Yes. One person can ask for guidance. We cannot promise any change in the other person."],
     ],
     related: ["family-disputes", "islamic-consultation", "wazaif-and-duas"],
   },
@@ -323,12 +322,12 @@ export const pages: Page[] = [
     slug: "family-disputes",
     kind: "service",
     label: "Family Disputes",
-    h1: "Healing Family Rifts the Islamic Way",
+    h1: "Family Disagreements: An Islamic Approach",
     urdu: "خاندانی جھگڑوں کا حل",
     title: "Family Disputes and Reconciliation in Islam",
     description:
-      "Family problems solution in Islam: guidance for sibling, inheritance and parent-child disputes, with duas and practical steps towards reconciliation.",
-    image: img("07/family-problems-01.webp?v=2", "Istikhara for family disputes"),
+      "Islamic guidance on sibling, inheritance and parent-child disagreements, with duas and practical steps you can try towards reconciliation.",
+    image: img("07/family-problems-01.webp?v=3", "Istikhara for family disputes"),
     body: `
 <p>The believers are brothers, and the Quran asks us to make peace between them (${ayah("49:10")}). That starts at home.</p>
 <h2>Sibling and inheritance disputes</h2>
@@ -351,20 +350,20 @@ export const pages: Page[] = [
     slug: "wazaif-and-duas",
     kind: "service",
     label: "Wazaif and Duas",
-    h1: "Authentic Wazaif and Duas for Everyday Needs",
+    h1: "Wazaif and Duas for Everyday Life",
     urdu: "قرآنی وظائف اور دعائیں",
     title: "Wazaif and Duas from the Quran and Sunnah",
     description:
-      "Quranic duas and wazaif for rizq, marriage, health and protection, with simple advice on building a daily routine you can actually keep.",
+      "Quranic duas many Muslims read about provision, family and wellbeing, with simple advice on building a daily routine. No result is promised.",
     body: `
-<p>A <strong>wazifa</strong> is a regular recitation or dua. The best ones come from the Quran and Sunnah. They are acts of worship, not formulas that force a result.</p>
-<h2>Dua for rizq</h2>
-<p>Seek forgiveness often, which the Quran links with provision (${ayah("71:10-12")}).</p>
+<p>A <strong>wazifa</strong> is a regular recitation or dua. The ones listed here refer to the Quran and Sunnah. They are acts of worship, not formulas that force a result.</p>
+<h2>Seeking forgiveness</h2>
+<p>Many Muslims seek forgiveness often, reflecting on these verses (${ayah("71:10-12")}).</p>
 <h2>Dua for marriage and family</h2>
 <p><span class="urdu" lang="ar" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</span> (${ayah("25:74")})</p>
-<h2>Dua for health</h2>
-<p>The dua of Ayyub عليه السلام (${ayah("21:83")}), read alongside proper medical treatment.</p>
-<h2>Dua for protection</h2>
+<h2>A dua in times of illness</h2>
+<p>The dua of Ayyub عليه السلام (${ayah("21:83")}), is read by many. It is not a treatment, so follow your doctor.</p>
+<h2>Daily recitation</h2>
 <p>Ayat al-Kursi and the last three surahs of the Quran.</p>
 <h2>Keeping your routine consistent</h2>
 <p>Choose a short routine, attach it to a daily prayer and understand what you are saying. Small and regular is better than long and abandoned.</p>`,
@@ -377,11 +376,11 @@ export const pages: Page[] = [
     slug: "islamic-consultation",
     kind: "service",
     label: "Islamic Consultation",
-    h1: "Speak Privately About Your Matter Online",
+    h1: "Talk Through Your Matter Online",
     urdu: "آن لائن اسلامی مشاورت",
-    title: "Private Online Islamic Consultation | Istikhara Today",
+    title: "Online Islamic Consultation | Istikhara Today",
     description:
-      "Private online Islamic consultation by phone or WhatsApp about marriage, family, work and spiritual concerns. Learn what we help with and how to book.",
+      "Online Islamic consultation by phone or WhatsApp about marriage, family, work and spiritual concerns. Learn what we help with and how to book.",
     body: `
 <p>Sometimes you need to talk a matter through before you decide. Reach us by phone or WhatsApp from wherever you live.</p>
 <h2>Topics we advise on</h2>
@@ -405,7 +404,7 @@ export const pages: Page[] = [
     title: "How to Pray Istikhara: Steps and Dua | Istikhara Today",
     description:
       "Pray Salat al-Istikhara step by step: wudu, two rakats and the istikhara dua in Arabic with transliteration and meaning, plus answers to common questions.",
-    image: img("06/salat-al-Istikhara.webp?v=2", "Salat al-Istikhara steps", 900),
+    image: img("06/salat-al-Istikhara.webp?v=3", "Salat al-Istikhara steps", 900),
     body: `
 <p><strong>In short:</strong> make wudu, pray two voluntary rakats, then recite the istikhara dua and name your matter.</p>
 <h2>The evidence</h2>
@@ -490,7 +489,7 @@ export const pages: Page[] = [
 <ul>
 <li>Guidance based on the Quran and Sunnah, with sources where we quote them.</li>
 <li>No guarantees and no fear-based pressure.</li>
-<li>Respect for your privacy and your right to decide.</li>
+<li>Respect for your right to decide.</li>
 </ul>
 <p>Read our <a href="/disclaimer/">disclaimer</a> to understand the limits of this service.</p>`,
     related: ["how-it-works", "contact"],
@@ -557,6 +556,6 @@ export const pages: Page[] = [
       "Istikhara and rohani ilaj guidance does not replace medical, mental health, legal or financial advice, and no outcome is promised. Read the full disclaimer.",
     body: `
 <p>Guidance on this website and in our messages is religious and general. It is not medical, mental health, legal or financial advice.</p>
-<p>Healing and outcomes are from Allah. We promise none. In an emergency, or if you are at risk of harm, contact your local emergency services.</p>`,
+<p>We do not promise healing or any other outcome. In an emergency, or if you are at risk of harm, contact your local emergency services.</p>`,
   },
 ];

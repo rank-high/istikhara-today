@@ -23,7 +23,7 @@ export default function HomeSections() {
           <h1>Online Istikhara and Rohani Ilaj</h1>
           <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور روحانی علاج</p>
           <p className="hero-lead">
-            Facing a decision or a difficulty? Seek Allah&apos;s guidance with calm, honest advice by phone or WhatsApp, for
+            Facing a decision or a difficulty? Get religious advice about istikhara and dua by phone or WhatsApp, for
             Muslims in Pakistan and abroad.
           </p>
           <div className="cta-row">
@@ -74,9 +74,9 @@ export default function HomeSections() {
         <div className="container prose prose-home">
           <h2>Why contact us</h2>
           <ul>
-            <li>Guidance rooted in the Quran and Sunnah.</li>
+            <li>Advice that refers to the Quran and Sunnah.</li>
             <li>No guarantees, no fear tactics and no decisions made for you.</li>
-            <li>Direct contact by phone or WhatsApp.</li>
+            <li>Contact by phone or WhatsApp.</li>
           </ul>
           <Faq items={homeFaqs} />
         </div>
