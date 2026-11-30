@@ -20,7 +20,7 @@ const services: [string, string][] = [
   ["Istikhara for business issues", "کاروباری امور کے لئے استخارہ"],
 ];
 
-const AUDIO = "/uploads/2021/04/Istikhara-Dua.mp3";
+const AUDIO = "/uploads/2021/04/Istikhara-Dua.mp3?v=2";
 
 export default function HomeSections({ article }: { article: string }) {
   const [before, after = ""] = article.split("<!--audio-->");

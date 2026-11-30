@@ -8,6 +8,8 @@ RewriteEngine On
 # force https
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# old banner file name
+RewriteRule ^uploads/2021/07/istikhara.uk.webp$ /uploads/2021/07/istikharatoday.com.webp [R=301,L]
 # old WordPress menu link
 RewriteRule ^contact-us/?$ /contact-for-istikhara/ [L,R=301]
 # old WordPress home slug
