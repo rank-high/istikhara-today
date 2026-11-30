@@ -13,14 +13,11 @@ export const site = {
   name: "istikharatoday.com",
   tagline: "Online Istikhara in UK, USA & Canada",
   url: "https://istikharatoday.com",
-  expert: "Peer Syed Sahab",
-  expertUrdu: "پیر سید صاحب",
   expertTitleUrdu: "ماہرِعملیات، تعویزات و فلکیات",
   // Phone and WhatsApp numbers were removed on request; the Call and WhatsApp buttons open the
   // Contact page. To use real numbers again, set e.g. "tel:+44..." and "https://wa.me/44...".
   callHref: "/contact-for-istikhara/",
   whatsappHref: "/contact-for-istikhara/",
-  youtube: "https://youtu.be/gJRzm3lAG7c",
   logo: "/uploads/2021/04/istikhara-logo.webp",
 };
 

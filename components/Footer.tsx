@@ -9,8 +9,6 @@ export default function Footer() {
         <div className="f-brand">
           <img src={site.logo} alt="istikharatoday.com logo" width={96} height={96} loading="lazy" />
           <p className="urdu f-urdu" lang="ur" dir="rtl">{site.expertTitleUrdu}</p>
-          <p className="urdu f-urdu" lang="ur" dir="rtl">{site.expertUrdu}</p>
-          <p className="f-name">{site.expert}</p>
         </div>
         <nav aria-label="Services">
           <h2>Our Services</h2>
@@ -33,7 +31,6 @@ export default function Footer() {
           <ul>
             <li>Pakistan</li>
             <li><Link href={`/${contactSlug}/`}>Contact form &amp; details</Link></li>
-            <li><a href={site.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>
           </ul>
         </div>
       </div>

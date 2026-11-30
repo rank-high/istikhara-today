@@ -23,7 +23,7 @@ export default function PageView({ page }: { page: Page }) {
         <aside className="pg-aside">
           <div className="pg-card pg-help">
             <h2>Need istikhara now?</h2>
-            <p>Speak to {site.expert} directly for guidance.</p>
+            <p>Speak to our expert directly for guidance.</p>
             <a className="btn" href={site.callHref}>Call Now</a>
             <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
           </div>
