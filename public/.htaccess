@@ -1,0 +1,25 @@
+# Static Next.js export (istikhara.today)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# force https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# old WordPress menu link
+RewriteRule ^contact-us/?$ /contact-for-istikhara/ [L,R=301]
+# old WordPress home slug
+RewriteRule ^get-no-1-online-istikhara-service-in-the-uk-istikhara-uk/?$ / [L,R=301]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/svg+xml "access plus 6 months"
+ExpiresByType audio/mpeg "access plus 6 months"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

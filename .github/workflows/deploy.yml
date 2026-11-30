@@ -12,6 +12,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build static site
+        run: |
+          npm ci
+          npm run build
+          test -f out/index.html
+
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
@@ -27,7 +39,7 @@ jobs:
             set net:timeout 30;
             set net:max-retries 5;
             set net:reconnect-interval-base 5;
-            mirror -R --verbose -x '^\.git' ./ ./;
+            mirror -R --verbose out/ ./;
             rm -r -f .git .github;
             bye
           "
