@@ -30,7 +30,8 @@ export default function Footer() {
           <h2>Contact</h2>
           <ul>
             <li>Pakistan</li>
-            <li><Link href={`/${contactSlug}/`}>Contact form &amp; details</Link></li>
+            <li><a href={site.callHref}>{site.phone}</a></li>
+            <li><a href={site.whatsappHref}>WhatsApp</a></li>
           </ul>
         </div>
       </div>

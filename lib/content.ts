@@ -14,10 +14,9 @@ export const site = {
   tagline: "Online Istikhara in UK, USA & Canada",
   url: "https://istikharatoday.com",
   expertTitleUrdu: "ماہرِعملیات، تعویزات و فلکیات",
-  // Phone and WhatsApp numbers were removed on request; the Call and WhatsApp buttons open the
-  // Contact page. To use real numbers again, set e.g. "tel:+44..." and "https://wa.me/44...".
-  callHref: "/contact-for-istikhara/",
-  whatsappHref: "/contact-for-istikhara/",
+  phone: "+92 320 0455167",
+  callHref: "tel:+923200455167",
+  whatsappHref: "https://wa.me/923200455167",
   logo: "/uploads/2021/04/istikhara-logo.webp",
 };
 
