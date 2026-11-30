@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageView from "@/components/PageView";
-import { allPages, getPage } from "@/lib/content";
+import { allPages, getPage, site } from "@/lib/content";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return allPages.filter((p) => p.slug).map((p) => ({ slug: p.slug }));
+  return allPages.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const page = getPage(slug);
   if (!page) return {};
+  const image = page.image?.src ?? "/uploads/2021/07/istikharatoday.com.webp";
   return {
-    title: page.seoTitle || `${page.title} | istikharatoday.com`,
-    description: page.description || undefined,
+    title: page.title,
+    description: page.description,
     alternates: { canonical: `/${page.slug}/` },
+    openGraph: { title: page.title, description: page.description, url: `/${page.slug}/`, siteName: site.brand, type: "website", images: [`${site.url}${image}`] },
   };
 }
 

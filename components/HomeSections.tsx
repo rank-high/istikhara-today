@@ -1,53 +1,66 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import CtaBand from "./CtaBand";
+import Faq from "./Faq";
 import ServiceGallery from "./ServiceGallery";
-import { contactSlug, servicePages, site } from "@/lib/content";
+import { servicePages, site } from "@/lib/content";
 
-// "Our Services" list from the WordPress home page (English + Urdu)
-const services: [string, string][] = [
-  ["Online istikhara", "آن لائن استخارہ"],
-  ["Marriage istikhara", "شادی کے لئیے استخارہ"],
-  ["Job istikhara", "نوکری استخارہ"],
-  ["Divorce istikhara", "طلاق کے مسائل کے لئیے استخارہ"],
-  ["Istikhara for court issues", "عدالت کے مسئلے کے لئے استخارہ"],
-  ["Istikhara for love marriage", "پسند کی شادی کے لئے استخارہ"],
-  ["Istikhara for treatment", "علاج کے لئے استخارہ"],
-  ["Istikhara to get rid of an enemy", "استخارہ دشمن سے چھٹکارا حاصل کرنے کے لئے"],
-  ["Istikhara to pass an examination", "استخارہ امتحان پاس کرنے کے لئے"],
-  ["Family problems istikhara", "خاندانی مسائل استخارہ"],
-  ["Istikhara to find lost things", "کھوئی ہوئی چیزیں حاصل کرنے کے لئے استخارہ"],
-  ["Istikhara for business issues", "کاروباری امور کے لئے استخارہ"],
+export const homeFaqs: [string, string][] = [
+  ["What is online istikhara?", "Guidance by phone or WhatsApp for someone who wants to seek Allah's direction on a decision. We encourage you to pray your own istikhara too."],
+  ["Do I have to see a dream?", "No. The hadith of istikhara does not mention a dream."],
+  ["Which matters can I ask about?", "Marriage, family, work, business, study and other permissible decisions."],
+  ["Does rohani ilaj replace a doctor?", "No. It sits alongside medical care and never replaces it."],
+  ["Can I contact you from abroad?", "Yes. Send a WhatsApp message with your country and a suitable time."],
+  ["Are results guaranteed?", "No. Outcomes are from Allah, and we do not promise them."],
 ];
 
-const AUDIO = "/uploads/2021/04/Istikhara-Dua.mp3?v=2";
-
-export default function HomeSections({ article }: { article: string }) {
-  const [before, after = ""] = article.split("<!--audio-->");
+export default function HomeSections() {
   return (
     <>
       <section className="hero">
         <div className="container hero-inner">
           <img className="bismillah" src="/uploads/2021/05/bismillah-1.svg" alt="Bismillah ir-Rahman ir-Raheem" width={360} height={90} />
-          <p className="eyebrow">Get our best online</p>
-          <h1>Istikhara Service</h1>
+          <h1>Online Istikhara and Rohani Ilaj</h1>
+          <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور روحانی علاج</p>
           <p className="hero-lead">
-            When you are in trouble or facing a lot of difficulties, do istikhara. We are here to help you and suggest the
-            best solution, for clients across the UK, USA and Canada.
+            Facing a decision or a difficulty? Seek Allah&apos;s guidance with calm, honest advice by phone or WhatsApp, for
+            Muslims in Pakistan and abroad.
           </p>
           <div className="cta-row">
-            <a className="btn" href={site.callHref}>Contact NOW!</a>
+            <a className="btn" href={site.callHref}>Call Now</a>
             <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
           </div>
         </div>
       </section>
 
-      <section className="verse">
+      <section className="section">
+        <div className="container prose prose-home">
+          <h2>How it works</h2>
+          <ol>
+            <li><strong>Contact us</strong> on WhatsApp or by phone.</li>
+            <li><strong>Share your matter</strong> in Urdu, Roman Urdu or English.</li>
+            <li><strong>Receive guidance</strong>, duas and next steps.</li>
+          </ol>
+          <h2>What is istikhara?</h2>
+          <p>
+            Istikhara means asking Allah for what is good. It is two rakats of voluntary prayer followed by a dua that the
+            Prophet ﷺ taught his companions. It is not fortune telling. Read{" "}
+            <Link href="/salat-al-istikhara/">how to pray Salat al-Istikhara step by step</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section alt" id="ourservices">
         <div className="container">
-          <p className="verse-ar" lang="ar" dir="rtl">یُلْقِی الرُّوْحَ مِنْ اَمْرِہٖ عَلٰی مَنْ یَّشَآءُ مِنْ عِبَادِہٖ لِیُنْذِرَ یَوْمَ التَّلَاقِ</p>
-          <p className="urdu" lang="ur" dir="rtl">اللہ اپنا بھید اپنے نیک بندوں کو عطا کرتا ہے</p>
-          <p className="verse-en">He instills the Spirit in whomever He wills from among His servants so that He may warn.</p>
-          <p className="urdu" lang="ur" dir="rtl">وہ القا کرتا ہے روح کو اپنے امر میں سے جس پر چاہتا ہے اپنے بندوں میں سے تا کہ وہ خبردار کر دے</p>
+          <h2 className="band-title">Our Services</h2>
+          <div className="svc-cards">
+            {servicePages.map((p) => (
+              <Link key={p.slug} href={`/${p.slug}/`} className="svc-card">
+                <span>{p.label}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -57,43 +70,15 @@ export default function HomeSections({ article }: { article: string }) {
         </div>
       </section>
 
-      <section className="section alt" id="ourservices">
-        <div className="container">
-          <h2 className="band-title">Our Services</h2>
-          <ul className="svc-list">
-            {services.map(([en, ur]) => (
-              <li key={en}>
-                <strong>{en}</strong>
-                <span className="urdu" lang="ur" dir="rtl">{ur}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="svc-cards">
-            {servicePages.map((p) => (
-              <Link key={p.slug} href={`/${p.slug}/`} className="svc-card">
-                <span>{p.title}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            ))}
-            <Link href={`/${contactSlug}/`} className="svc-card svc-card-alt">
-              <span>Ask for your istikhara</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="section alt">
         <div className="container prose prose-home">
-          <div dangerouslySetInnerHTML={{ __html: before }} />
-          {after && (
-            <>
-              <audio className="dua-audio" controls preload="none" src={AUDIO}>
-                <a href={AUDIO}>Download the Istikhara Dua (MP3)</a>
-              </audio>
-              <div dangerouslySetInnerHTML={{ __html: after }} />
-            </>
-          )}
+          <h2>Why contact us</h2>
+          <ul>
+            <li>Guidance rooted in the Quran and Sunnah.</li>
+            <li>No guarantees, no fear tactics and no decisions made for you.</li>
+            <li>Direct contact by phone or WhatsApp.</li>
+          </ul>
+          <Faq items={homeFaqs} />
         </div>
       </section>
 

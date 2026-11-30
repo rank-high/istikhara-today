@@ -1,34 +1,24 @@
-import pages from "@/content/pages.json";
+import { pages, type Page } from "@/content/pages";
 
-export type Page = {
-  id: number;
-  slug: string;
-  title: string;
-  seoTitle: string;
-  description: string;
-  html: string;
-};
+export type { Page };
 
 export const site = {
   name: "istikharatoday.com",
-  tagline: "Online Istikhara in UK, USA & Canada",
+  tagline: "Online Istikhara and Rohani Ilaj",
+  brand: "Istikhara Today",
   url: "https://istikharatoday.com",
-  expertTitleUrdu: "ماہرِعملیات، تعویزات و فلکیات",
+  taglineUrdu: "آن لائن استخارہ اور روحانی علاج",
   phone: "+92 320 0455167",
   callHref: "tel:+923200455167",
   whatsappHref: "https://wa.me/923200455167",
   logo: "/uploads/2021/04/istikhara-logo.webp",
 };
 
-export const allPages = pages as Page[];
-export const getPage = (slug: string) => allPages.find((p) => p.slug === slug);
+export const allPages = pages;
+export const getPage = (slug: string) => pages.find((p) => p.slug === slug);
+export const servicePages = pages.filter((p) => p.kind === "service");
 
-// order matches the WordPress "Services" menu
-export const servicePages = ["istikhara-for-love-marriage", "black-magic-removal", "rohani-ilaj", "salat-al-istikhara"]
-  .map(getPage)
-  .filter((p): p is Page => Boolean(p));
-
-export const contactSlug = "contact-for-istikhara";
+export const contactSlug = "contact";
 
 // the ten service graphics from the WordPress image carousel
 export const serviceGraphics = [

@@ -8,7 +8,7 @@ export default function Header() {
     <header className="site-header">
       <div className="topbar">
         <div className="container topbar-inner">
-          <span lang="ur" dir="rtl" className="urdu">{site.expertTitleUrdu}</span>
+          <span lang="ur" dir="rtl" className="urdu">{site.taglineUrdu}</span>
           <a href={site.callHref}>Contact for Istikhara</a>
         </div>
       </div>
@@ -24,16 +24,18 @@ export default function Header() {
         <label htmlFor="nav-toggle" className="burger" aria-hidden="true">☰</label>
         <nav aria-label="Main" className="nav-wrap">
           <ul className="nav">
-            <li><Link href="/">Istikhara in UK</Link></li>
+            <li><Link href="/">Home</Link></li>
             <li className="has-sub">
               <span tabIndex={0}>Services</span>
-              <ul className="sub">
+              <ul className="sub sub-wide">
                 {servicePages.map((p) => (
-                  <li key={p.slug}><Link href={`/${p.slug}/`}>{p.title}</Link></li>
+                  <li key={p.slug}><Link href={`/${p.slug}/`}>{p.label}</Link></li>
                 ))}
               </ul>
             </li>
-            <li><Link href="/about-us/">About Us</Link></li>
+            <li><Link href="/salat-al-istikhara/">Guide</Link></li>
+            <li><Link href="/faq/">FAQ</Link></li>
+            <li><Link href="/about/">About</Link></li>
             <li><Link href={`/${contactSlug}/`}>Contact Us</Link></li>
           </ul>
         </nav>

@@ -1,15 +1,32 @@
 import type { Metadata } from "next";
-import HomeSections from "@/components/HomeSections";
-import { getPage } from "@/lib/content";
+import HomeSections, { homeFaqs } from "@/components/HomeSections";
+import JsonLd from "@/components/JsonLd";
+import { site } from "@/lib/content";
 
-const home = getPage("");
+const title = "Online Istikhara and Rohani Ilaj | Istikhara Today";
+const description =
+  "Online istikhara and rohani ilaj guidance for marriage, family, work and spiritual concerns. Contact Istikhara Today by phone or WhatsApp.";
 
 export const metadata: Metadata = {
-  title: { absolute: home?.seoTitle || "Online Istikhara in UK | istikharatoday.com" },
-  description: home?.description,
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: site.brand, type: "website", images: [`${site.url}/uploads/2021/07/istikharatoday.com.webp`] },
 };
 
 export default function Home() {
-  return <HomeSections article={home?.html ?? ""} />;
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@graph": [
+            { "@type": "Organization", "@id": `${site.url}/#org`, name: site.brand, url: `${site.url}/`, logo: `${site.url}${site.logo}`, telephone: "+923200455167" },
+            { "@type": "WebSite", name: site.brand, url: `${site.url}/` },
+            { "@type": "FAQPage", mainEntity: homeFaqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+          ],
+        }}
+      />
+      <HomeSections />
+    </>
+  );
 }

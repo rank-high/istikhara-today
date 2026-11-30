@@ -11,9 +11,8 @@ const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--font-urdu", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Online Istikhara in UK | istikharatoday.com", template: "%s" },
-  description:
-    "Get the No.1 online Istikhara service in the UK, USA and Canada. Istikhara for marriage, love marriage, job, family problems, Rohani Ilaj and black magic removal.",
+  title: "Online Istikhara and Rohani Ilaj | Istikhara Today",
+  description: "Online istikhara and rohani ilaj guidance by phone and WhatsApp.",
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
 };
 

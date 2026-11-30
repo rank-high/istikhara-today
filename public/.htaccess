@@ -10,8 +10,10 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # old banner file name
 RewriteRule ^uploads/2021/07/istikhara.uk.webp$ /uploads/2021/07/istikharatoday.com.webp [R=301,L]
-# old WordPress menu link
-RewriteRule ^contact-us/?$ /contact-for-istikhara/ [L,R=301]
+# renamed pages
+RewriteRule ^black-magic-removal/?$ /kala-jadu-se-hifazat/ [L,R=301]
+RewriteRule ^about-us/?$ /about/ [L,R=301]
+RewriteRule ^(contact-for-istikhara|contact-us)/?$ /contact/ [L,R=301]
 # old WordPress home slug
 RewriteRule ^get-no-1-online-istikhara-service-in-the-uk-istikhara-uk/?$ / [L,R=301]
 </IfModule>

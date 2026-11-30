@@ -8,13 +8,13 @@ export default function Footer() {
       <div className="container f-grid">
         <div className="f-brand">
           <img src={site.logo} alt="istikharatoday.com logo" width={96} height={96} loading="lazy" />
-          <p className="urdu f-urdu" lang="ur" dir="rtl">{site.expertTitleUrdu}</p>
+          <p className="urdu f-urdu" lang="ur" dir="rtl">{site.taglineUrdu}</p>
         </div>
         <nav aria-label="Services">
           <h2>Our Services</h2>
           <ul>
             {servicePages.map((p) => (
-              <li key={p.slug}><Link href={`/${p.slug}/`}>{p.title}</Link></li>
+              <li key={p.slug}><Link href={`/${p.slug}/`}>{p.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -22,7 +22,13 @@ export default function Footer() {
           <h2>Quick Links</h2>
           <ul>
             <li><Link href="/">Home</Link></li>
-            <li><Link href="/about-us/">About Us</Link></li>
+            <li><Link href="/about/">About Us</Link></li>
+            <li><Link href="/how-it-works/">How It Works</Link></li>
+            <li><Link href="/salat-al-istikhara/">How to Pray Istikhara</Link></li>
+            <li><Link href="/faq/">FAQ</Link></li>
+            <li><Link href="/privacy/">Privacy Policy</Link></li>
+            <li><Link href="/terms/">Terms of Use</Link></li>
+            <li><Link href="/disclaimer/">Disclaimer</Link></li>
             <li><Link href={`/${contactSlug}/`}>Contact Us</Link></li>
           </ul>
         </nav>
