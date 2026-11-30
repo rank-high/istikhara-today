@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container f-grid">
         <div className="f-brand">
-          <img src={site.logo} alt="istikhara.today logo" width={96} height={96} loading="lazy" />
+          <img src={site.logo} alt="istikharatoday.com logo" width={96} height={96} loading="lazy" />
           <p className="urdu f-urdu" lang="ur" dir="rtl">{site.expertTitleUrdu}</p>
           <p className="urdu f-urdu" lang="ur" dir="rtl">{site.expertUrdu}</p>
           <p className="f-name">{site.expert}</p>
@@ -39,7 +39,7 @@ export default function Footer() {
       </div>
       <div className="f-bottom">
         <div className="container">
-          <p>Copyright © {new Date().getFullYear()} istikhara.today</p>
+          <p>Copyright © {new Date().getFullYear()} istikharatoday.com</p>
         </div>
       </div>
     </footer>

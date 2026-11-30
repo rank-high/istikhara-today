@@ -10,9 +10,9 @@ export type Page = {
 };
 
 export const site = {
-  name: "istikhara.today",
+  name: "istikharatoday.com",
   tagline: "Online Istikhara in UK, USA & Canada",
-  url: "https://istikhara.today",
+  url: "https://istikharatoday.com",
   expert: "Peer Syed Sahab",
   expertUrdu: "پیر سید صاحب",
   expertTitleUrdu: "ماہرِعملیات، تعویزات و فلکیات",
@@ -36,7 +36,7 @@ export const contactSlug = "contact-for-istikhara";
 
 // the ten service graphics from the WordPress image carousel
 export const serviceGraphics = [
-  { src: "/uploads/2021/07/istikhara.uk.webp", alt: "Online istikhara with istikhara.today" },
+  { src: "/uploads/2021/07/istikhara.uk.webp", alt: "Online istikhara with istikharatoday.com" },
   { src: "/uploads/2021/07/LOVE-MARRIAGE-01.webp", alt: "Istikhara for love marriage" },
   { src: "/uploads/2021/07/istikhara-for-black-magic-01.webp", alt: "Istikhara for black magic" },
   { src: "/uploads/2021/07/istikhara-for-job-01.webp", alt: "Istikhara for job" },

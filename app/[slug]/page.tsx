@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const page = getPage(slug);
   if (!page) return {};
   return {
-    title: page.seoTitle || `${page.title} | istikhara.today`,
+    title: page.seoTitle || `${page.title} | istikharatoday.com`,
     description: page.description || undefined,
     alternates: { canonical: `/${page.slug}/` },
   };

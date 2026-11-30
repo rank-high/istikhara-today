@@ -1,4 +1,4 @@
-# Static Next.js export (istikhara.today)
+# Static Next.js export (istikharatoday.com)
 Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html

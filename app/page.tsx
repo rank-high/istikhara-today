@@ -5,7 +5,7 @@ import { getPage } from "@/lib/content";
 const home = getPage("");
 
 export const metadata: Metadata = {
-  title: { absolute: home?.seoTitle || "Online Istikhara in UK | istikhara.today" },
+  title: { absolute: home?.seoTitle || "Online Istikhara in UK | istikharatoday.com" },
   description: home?.description,
   alternates: { canonical: "/" },
 };
