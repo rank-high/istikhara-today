@@ -36,14 +36,14 @@ export const contactSlug = "contact-for-istikhara";
 
 // the ten service graphics from the WordPress image carousel
 export const serviceGraphics = [
-  { src: "/uploads/2021/07/istikhara.uk.webp", alt: "Online istikhara with istikharatoday.com" },
-  { src: "/uploads/2021/07/LOVE-MARRIAGE-01.webp", alt: "Istikhara for love marriage" },
-  { src: "/uploads/2021/07/istikhara-for-black-magic-01.webp", alt: "Istikhara for black magic" },
-  { src: "/uploads/2021/07/istikhara-for-job-01.webp", alt: "Istikhara for job" },
-  { src: "/uploads/2021/07/family-problems-01.webp", alt: "Istikhara for family problems" },
-  { src: "/uploads/2021/07/istikhara-home-problems-01.webp", alt: "Istikhara for home problems" },
-  { src: "/uploads/2021/07/BROKEN-HEART-01.webp", alt: "Istikhara for a broken heart" },
-  { src: "/uploads/2021/07/CHILD-PROBLEMS-01.webp", alt: "Istikhara for child problems" },
-  { src: "/uploads/2021/07/court-01.webp", alt: "Istikhara for court cases" },
-  { src: "/uploads/2021/07/Amulet-01.webp", alt: "Taweez and amulets" },
+  { src: "/uploads/2021/07/istikharatoday.com.webp", alt: "Online istikhara with istikharatoday.com" },
+  { src: "/uploads/2021/07/LOVE-MARRIAGE-01.webp?v=2", alt: "Istikhara for love marriage" },
+  { src: "/uploads/2021/07/istikhara-for-black-magic-01.webp?v=2", alt: "Istikhara for black magic" },
+  { src: "/uploads/2021/07/istikhara-for-job-01.webp?v=2", alt: "Istikhara for job" },
+  { src: "/uploads/2021/07/family-problems-01.webp?v=2", alt: "Istikhara for family problems" },
+  { src: "/uploads/2021/07/istikhara-home-problems-01.webp?v=2", alt: "Istikhara for home problems" },
+  { src: "/uploads/2021/07/BROKEN-HEART-01.webp?v=2", alt: "Istikhara for a broken heart" },
+  { src: "/uploads/2021/07/CHILD-PROBLEMS-01.webp?v=2", alt: "Istikhara for child problems" },
+  { src: "/uploads/2021/07/court-01.webp?v=2", alt: "Istikhara for court cases" },
+  { src: "/uploads/2021/07/Amulet-01.webp?v=2", alt: "Taweez and amulets" },
 ];
