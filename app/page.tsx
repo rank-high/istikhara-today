@@ -3,9 +3,9 @@ import HomeSections, { homeFaqs } from "@/components/HomeSections";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/content";
 
-const title = "Online Istikhara and Rohani Ilaj | Istikhara Today";
+const title = "Online Istikhara and Islamic Guidance | Istikhara Today";
 const description =
-  "Online istikhara and rohani ilaj guidance for marriage, family, work and spiritual concerns. Contact Istikhara Today by phone or WhatsApp.";
+  "Online istikhara and Islamic guidance about marriage, family, work and other decisions. Contact Istikhara Today by phone or WhatsApp.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

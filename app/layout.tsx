@@ -11,8 +11,8 @@ const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--font-urdu", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Online Istikhara and Rohani Ilaj | Istikhara Today",
-  description: "Online istikhara and rohani ilaj guidance by phone and WhatsApp.",
+  title: "Online Istikhara and Islamic Guidance | Istikhara Today",
+  description: "Online istikhara and Islamic guidance by phone and WhatsApp.",
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
 };
 

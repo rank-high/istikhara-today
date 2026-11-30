@@ -9,7 +9,7 @@ export const homeFaqs: [string, string][] = [
   ["What is online istikhara?", "Guidance by phone or WhatsApp for someone who wants to seek Allah's direction on a decision. We encourage you to pray your own istikhara too."],
   ["Do I have to see a dream?", "No. The hadith of istikhara does not mention a dream."],
   ["Which matters can I ask about?", "Marriage, family, work, business, study and other permissible decisions."],
-  ["Does rohani ilaj replace a doctor?", "No. It sits alongside medical care and never replaces it."],
+  ["Is this medical advice?", "No. It is religious guidance and does not replace a doctor."],
   ["Can I contact you from abroad?", "Yes. Send a WhatsApp message with your country and a suitable time."],
   ["Are results guaranteed?", "No. Outcomes are from Allah, and we do not promise them."],
 ];
@@ -20,8 +20,8 @@ export default function HomeSections() {
       <section className="hero">
         <div className="container hero-inner">
           <img className="bismillah" src="/uploads/2021/05/bismillah-1.svg" alt="Bismillah ir-Rahman ir-Raheem" width={360} height={90} />
-          <h1>Online Istikhara and Rohani Ilaj</h1>
-          <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور روحانی علاج</p>
+          <h1>Online Istikhara and Islamic Guidance</h1>
+          <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور اسلامی رہنمائی</p>
           <p className="hero-lead">
             Facing a decision or a difficulty? Get religious advice about istikhara and dua by phone or WhatsApp, for
             Muslims in Pakistan and abroad.

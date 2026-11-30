@@ -4,10 +4,10 @@ export type { Page };
 
 export const site = {
   name: "istikharatoday.com",
-  tagline: "Online Istikhara and Rohani Ilaj",
+  tagline: "Online Istikhara and Islamic Guidance",
   brand: "Istikhara Today",
   url: "https://istikharatoday.com",
-  taglineUrdu: "آن لائن استخارہ اور روحانی علاج",
+  taglineUrdu: "آن لائن استخارہ اور اسلامی رہنمائی",
   phone: "+92 320 0455167",
   callHref: "tel:+923200455167",
   whatsappHref: "https://wa.me/923200455167",
@@ -24,9 +24,7 @@ export const contactSlug = "contact";
 export const serviceGraphics = [
   { src: "/uploads/2021/07/istikharatoday.com.webp?v=3", alt: "Online istikhara with istikharatoday.com" },
   { src: "/uploads/2021/07/LOVE-MARRIAGE-01.webp?v=3", alt: "Istikhara for love marriage" },
-  { src: "/uploads/2021/07/istikhara-for-job-01.webp?v=3", alt: "Istikhara for job" },
+  { src: "/uploads/2021/07/istikhara-for-job-01.webp?v=4", alt: "Istikhara for job" },
   { src: "/uploads/2021/07/family-problems-01.webp?v=3", alt: "Istikhara for family problems" },
   { src: "/uploads/2021/07/istikhara-home-problems-01.webp?v=3", alt: "Istikhara for home problems" },
-  { src: "/uploads/2021/07/BROKEN-HEART-01.webp?v=3", alt: "Istikhara for a broken heart" },
-  { src: "/uploads/2021/07/court-01.webp?v=3", alt: "Istikhara for court cases" },
 ];

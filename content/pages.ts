@@ -144,7 +144,7 @@ export const pages: Page[] = [
     title: "Istikhara for Business, Job and Property Decisions",
     description:
       "Istikhara for a job offer, business partnership, property purchase or study abroad. Seek guidance and pair it with sensible checks before you commit.",
-    image: img("07/istikhara-for-job-01.webp?v=3", "Istikhara for job problems"),
+    image: img("07/istikhara-for-job-01.webp?v=4", "Istikhara for job problems"),
     body: `
 <p>Work and money decisions affect your whole household. <strong>Istikhara for business</strong>, a job or property asks Allah for guidance alongside your own careful checking.</p>
 <h2>Job offers and career changes</h2>
@@ -164,103 +164,32 @@ export const pages: Page[] = [
     related: ["online-istikhara", "wazaif-and-duas", "islamic-consultation"],
   },
   {
-    slug: "rohani-ilaj",
+    slug: "quran-and-dua-guidance",
     kind: "service",
-    label: "Rohani Ilaj",
-    h1: "Rohani Ilaj Through Quran and Sunnah",
-    urdu: "روحانی علاج",
-    title: "Rohani Ilaj: Quran and Dua Based Spiritual Guidance",
+    label: "Quran and Dua Guidance",
+    h1: "Guidance on Quran Recitation and Daily Duas",
+    urdu: "قرآن اور دعا سے متعلق رہنمائی",
+    title: "Quran and Dua Guidance Online | Istikhara Today",
     description:
-      "Spiritual guidance with Quran recitation, duas and daily adhkar. It is not medical treatment. Learn what ruqyah involves and when to see a doctor.",
-    image: img("07/rohani-ilaj.webp?v=3", "Rohani ilaj with the Quran", 900),
+      "Religious guidance on Quran recitation, daily duas and morning and evening adhkar by phone or WhatsApp. This is faith based advice, not medical treatment.",
+    image: img("07/quran-and-dua.webp", "Hand holding the Quran", 900),
     body: `
-<p><strong>Rohani ilaj</strong> is the practice of Quran recitation, dua and turning to Allah in times of difficulty (see ${ayah("17:82")}). It is an act of faith and not a medical treatment.</p>
-<h2>What permissible ruqyah looks like</h2>
+<p>Many people turn to the Quran and to dua in difficult times. We offer religious guidance on what to read and how to build a daily habit.</p>
+<h2>What we can help with</h2>
 <ul>
-<li>It uses the Quran, Allah's names or authentic duas.</li>
-<li>Its words are clear and understandable, with no charms in unknown language.</li>
-<li>It relies on Allah alone.</li>
+<li>Choosing surahs and duas to read regularly.</li>
+<li>Understanding the meaning of what you recite.</li>
+<li>Building a routine around the five daily prayers.</li>
 </ul>
-<p>Walk away from anyone who asks for animal sacrifice to a spirit, strange objects, private photos or secrecy from your family.</p>
-<h2>Common concerns people share</h2>
-<p>Restlessness, bad dreams, repeated setbacks, tension at home, fear of <a href="/nazar-e-bad-ka-ilaj/">nazar</a> or <a href="/kala-jadu-se-hifazat/">sihr</a>. Many of these also have ordinary causes, so keep an open mind.</p>
-<h2>How an online session works</h2>
-<ol>
-<li>Tell us what you are experiencing and since when.</li>
-<li>We suggest recitations and a daily routine suited to your situation.</li>
-<li>You follow it and let us know how you are doing.</li>
-</ol>
-<h2>Rohani ilaj alongside medical care</h2>
-<p>Spiritual care does not replace a doctor or a mental health professional. Do not stop prescribed medicine. Seek urgent help for severe pain, thoughts of self-harm or sudden changes in behaviour.</p>
-<h2>A daily routine</h2>
-<p>Pray the five daily prayers, recite Ayat al-Kursi (${ayah("2:255")}), read Surah al-Falaq and an-Nas, and keep the morning and evening adhkar.</p>`,
+<h2>A simple daily routine</h2>
+<p>Pray the five daily prayers, recite Ayat al-Kursi (${ayah("2:255")}), read Surah al-Falaq and an-Nas, and keep the morning and evening adhkar.</p>
+<h2>What this is not</h2>
+<p>This is not medical or psychological treatment. See a qualified doctor or mental health professional about any symptom, and do not stop prescribed medicine. In an emergency, contact your local emergency services.</p>`,
     faqs: [
-      ["How long does rohani ilaj take?", "There is no fixed time and no promised result."],
-      ["Can I do ruqyah myself?", "Yes. Reciting al-Fatiha, Ayat al-Kursi and the last two surahs over yourself is something any Muslim can do."],
+      ["Can I read these duas myself?", "Yes. Any Muslim can recite them. You do not need our permission or service to do so."],
+      ["Do you promise any result?", "No. We do not promise any outcome."],
     ],
-    related: ["nazar-e-bad-ka-ilaj", "kala-jadu-se-hifazat", "wazaif-and-duas"],
-  },
-  {
-    slug: "nazar-e-bad-ka-ilaj",
-    kind: "service",
-    label: "Evil Eye Duas",
-    h1: "Evil Eye (Nazar-e-Bad): Beliefs and Quranic Duas",
-    urdu: "نظرِ بد سے متعلق دعائیں",
-    title: "Nazar-e-Bad (Evil Eye): Duas from Quran and Sunnah",
-    description:
-      "What Muslims believe about nazar-e-bad, the Quranic recitations and duas many read, and why health concerns should always be checked by a doctor.",
-    body: `
-<p>The evil eye is acknowledged in authentic hadith. People concerned about <strong>nazar-e-bad</strong> turn to recitation, dua and trust in Allah.</p>
-<h2>Concerns people describe</h2>
-<p>Unexplained tiredness, restlessness, a child crying more than usual or sudden setbacks. These are not signs of any proven cause. Check health and everyday causes first.</p>
-<h2>Children, home and business</h2>
-<p>Say <em>"MashaAllah, BarakAllah"</em> when you admire something. Avoid showing off blessings unnecessarily. For a sick or very unsettled baby, see a doctor promptly.</p>
-<h2>Masnoon recitations</h2>
-<ul>
-<li>Surah al-Falaq and Surah an-Nas (${ayah("113:1")}, ${ayah("114:1")}).</li>
-<li>Ayat al-Kursi (${ayah("2:255")}).</li>
-<li>The Prophet's dua for children: <span class="urdu" lang="ar" dir="rtl">أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ</span> (Sahih al-Bukhari 3371). Adjust the wording for one child or several.</li>
-</ul>
-<h2>A daily routine</h2>
-<p>Keep your prayers, recite the morning and evening adhkar and blow gently over yourself after the last three surahs before sleep.</p>`,
-    faqs: [
-      ["Can I read these duas myself?", "Yes. Any Muslim can recite the surahs and duas above. You can also ask a trustworthy person to guide you."],
-      ["What about black threads or charms?", "We do not offer or recommend them. Do not believe that an object has power of its own."],
-    ],
-    related: ["rohani-ilaj", "kala-jadu-se-hifazat", "wazaif-and-duas"],
-  },
-  {
-    slug: "kala-jadu-se-hifazat",
-    kind: "service",
-    label: "Questions About Sihr",
-    h1: "Kala Jadu and Sihr: What Islam Teaches",
-    urdu: "سحر سے متعلق اسلامی تعلیمات",
-    title: "Sihr (Black Magic): What Islam Teaches",
-    description:
-      "Questions about kala jadu or sihr? Read what the Quran says, why to see a doctor about symptoms and how to avoid people who exploit this fear.",
-        body: `
-<p>The Quran mentions sihr and also teaches that it can harm no one except by Allah's permission (${ayah("2:102")}). Stay calm and do not assume that sihr is the cause of a problem.</p>
-<h2>Stress or sihr? When to see a doctor</h2>
-<p>Poor sleep, anxiety, anger, voices or constant bad luck can have medical, psychological or practical causes. See a doctor or mental health professional first, and continue spiritual care alongside.</p>
-<h2>Surahs many people recite</h2>
-<ul>
-<li>Surah al-Fatiha and Ayat al-Kursi.</li>
-<li>The last two verses of Surah al-Baqarah (${ayah("2:285-286")}).</li>
-<li>Surah al-Ikhlas, al-Falaq and an-Nas.</li>
-<li>Many people also read <em>Manzil</em>, a well-known collection of Quranic passages.</li>
-</ul>
-<h2>Avoiding fake amils</h2>
-<ul>
-<li>Do not trust anyone who promises instant or guaranteed results.</li>
-<li>Do not pay growing fees to "remove" a danger they announced.</li>
-<li>Never accuse a relative of doing jadu on someone's word.</li>
-<li>Never share intimate photos, passwords or bank details.</li>
-</ul>`,
-    faqs: [
-      ["How do I know if I am affected?", "There is no reliable list of symptoms that proves it. Rule out medical causes and continue your usual prayers and recitation."],
-      ["Can you tell me who did it?", "No. We do not name or accuse anyone. That causes harm and cannot be verified."],
-    ],
-    related: ["rohani-ilaj", "nazar-e-bad-ka-ilaj", "islamic-consultation"],
+    related: ["wazaif-and-duas", "salat-al-istikhara", "islamic-consultation"],
   },
   {
     slug: "rishta-mein-rukawat",
@@ -271,9 +200,8 @@ export const pages: Page[] = [
     title: "Rishta Delays: Islamic Perspective and Guidance",
     description:
       "Rishta mein rukawat? Look at practical and spiritual reasons for marriage delays, learn Quranic duas for a good spouse and get calm family guidance.",
-    image: img("07/BROKEN-HEART-01.webp?v=3", "Istikhara for a broken heart"),
     body: `
-<p>Waiting for the right proposal is painful, and relatives' comments make it harder. A delay is not proof of a curse or of any fault in you.</p>
+<p>Waiting for the right proposal is painful, and relatives' comments make it harder. A delay does not mean there is any fault in you.</p>
 <h2>Practical reasons for delay</h2>
 <ul>
 <li>Expectations about income, looks, caste or location that rule out good people.</li>
@@ -370,7 +298,7 @@ export const pages: Page[] = [
     faqs: [
       ["Do I need permission to read a wazifa?", "Quranic duas and authentic adhkar are open to every Muslim."],
     ],
-    related: ["rohani-ilaj", "rishta-mein-rukawat", "salat-al-istikhara"],
+    related: ["quran-and-dua-guidance", "rishta-mein-rukawat", "salat-al-istikhara"],
   },
   {
     slug: "islamic-consultation",
@@ -461,16 +389,16 @@ export const pages: Page[] = [
     slug: "faq",
     kind: "info",
     label: "FAQ",
-    h1: "Istikhara and Rohani Ilaj: Common Questions",
-    title: "Istikhara and Rohani Ilaj FAQ | Istikhara Today",
+    h1: "Istikhara: Common Questions",
+    title: "Istikhara FAQ: Common Questions | Istikhara Today",
     description:
-      "Answers to common questions about istikhara, dreams, repeating the prayer, rohani ilaj, privacy and how online guidance works.",
+      "Answers to common questions about istikhara, dreams, repeating the prayer, privacy, contacting us and how online guidance works.",
     body: `<p>Short answers to what people ask most.</p>`,
     faqs: [
       ["What does istikhara mean?", "Asking Allah for what is good."],
       ["Is istikhara compulsory?", "No. It is a Sunnah prayer."],
       ["Will I see a colour or a dream?", "Not necessarily. Do not treat colours or dreams as proof."],
-      ["Does rohani ilaj replace medicine?", "No. Keep seeing your doctor and taking prescribed treatment."],
+      ["Is your guidance medical advice?", "No. Keep seeing your doctor and taking prescribed medicine."],
       ["How do I contact you?", "By phone or WhatsApp on +92 320 0455167."],
     ],
     related: ["salat-al-istikhara", "how-it-works"],
@@ -482,7 +410,7 @@ export const pages: Page[] = [
     h1: "About Istikhara Today",
     title: "About Us | Istikhara Today",
     description:
-      "Istikhara Today offers online istikhara guidance, rohani ilaj advice and Islamic consultation by phone and WhatsApp. Read what we do and what we avoid.",
+      "Istikhara Today offers online istikhara guidance, dua guidance and Islamic consultation by phone and WhatsApp. Read what we do and what we avoid.",
     body: `
 <p>Istikhara Today helps people seek guidance through istikhara, dua and Islamic advice, wherever they live.</p>
 <h2>What we stand for</h2>
@@ -502,7 +430,7 @@ export const pages: Page[] = [
     urdu: "استخارہ کے لیے رابطہ کریں",
     title: "Contact for Istikhara on WhatsApp | Istikhara Today",
     description:
-      "Contact Istikhara Today by phone or WhatsApp on +92 320 0455167 for istikhara guidance, rohani ilaj advice or Islamic consultation.",
+      "Contact Istikhara Today by phone or WhatsApp on +92 320 0455167 for istikhara guidance, dua guidance or Islamic consultation.",
     body: `
 <p><strong>Call or WhatsApp:</strong> <a href="tel:+923200455167">+92 320 0455167</a> | <a href="https://wa.me/923200455167">Message on WhatsApp</a></p>
 <h2>What to include in your message</h2>
@@ -553,7 +481,7 @@ export const pages: Page[] = [
     h1: "Disclaimer",
     title: "Disclaimer | Istikhara Today",
     description:
-      "Istikhara and rohani ilaj guidance does not replace medical, mental health, legal or financial advice, and no outcome is promised. Read the full disclaimer.",
+      "Our religious guidance does not replace medical, mental health, legal or financial advice, and no outcome is promised. Read the full disclaimer.",
     body: `
 <p>Guidance on this website and in our messages is religious and general. It is not medical, mental health, legal or financial advice.</p>
 <p>We do not promise healing or any other outcome. In an emergency, or if you are at risk of harm, contact your local emergency services.</p>`,

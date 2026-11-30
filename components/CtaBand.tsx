@@ -5,7 +5,7 @@ export default function CtaBand() {
     <section className="cta-band">
       <div className="container">
         <h2>Want to discuss? Contact us</h2>
-        <p>Call or message us about istikhara, rohani ilaj or another matter.</p>
+        <p>Call or message us about istikhara or another matter.</p>
         <div className="cta-row">
           <a className="btn" href={site.callHref}>Call Now</a>
           <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
