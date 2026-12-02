@@ -465,9 +465,9 @@ p { margin: 0 0 1em; }
 .review small { color: var(--muted); }
 .review-note { text-align: center; color: #e8d8c0; font-size: .9rem; margin: 1.2rem 0 0; }
 
-/* Footer: full-width disclaimer bar and underline form fields */
-.site-footer { padding-top: 0; }
-.f-disclaimer-bar { background: #fff; color: var(--text); padding: 1.2rem 0; margin-bottom: 3rem; }
+/* Footer: full-width disclaimer bar at bottom and underline form fields */
+.site-footer { padding-top: 3.5rem; }
+.f-disclaimer-bar { background: #fff; color: var(--text); padding: 1.2rem 0; margin-top: 1.5rem; margin-bottom: 0; }
 .f-disclaimer-bar .f-disclaimer { max-width: 1160px; margin: 0 auto; padding: 0 1.2rem; border: 0; border-radius: 0; background: transparent; }
 .qc-form input, .qc-form textarea { background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.45); border-radius: 0; padding-left: 0; }
 .qc-form input:focus, .qc-form textarea:focus { outline: 0; border-bottom-color: var(--gold); box-shadow: 0 2px 0 var(--gold); }
