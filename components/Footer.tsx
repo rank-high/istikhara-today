@@ -1,16 +1,35 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import Icon from "./Icons";
+import QuickContactForm from "./QuickContactForm";
 import { contactSlug, servicePages, site } from "@/lib/content";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <div className="container">
+        <div className="f-disclaimer">
+          <strong>Disclaimer</strong>
+          <p>
+            We offer religious guidance only. No outcome is guaranteed, and we do not predict the future. Our advice does not
+            replace medical, mental health, legal or financial advice. Please consult qualified professionals on those
+            matters. <Link href="/disclaimer/">Read the full disclaimer</Link>
+          </p>
+        </div>
+      </div>
+
       <div className="container f-grid">
         <div className="f-brand">
           <img src={site.logo} alt="istikharatoday.com logo" width={72} height={72} loading="lazy" />
           <p className="f-name">Istikhara Today</p>
           <p className="f-about">Religious guidance by phone and WhatsApp, with no guaranteed outcomes.</p>
           <p className="urdu f-urdu" lang="ur" dir="rtl">{site.taglineUrdu}</p>
+          <h2>Contact</h2>
+          <ul className="f-contact">
+            <li><Icon name="phone" /> <a href={site.callHref}>{site.phone}</a></li>
+            <li><Icon name="chat" /> <a href={site.whatsappHref}>Message on WhatsApp</a></li>
+            <li><Icon name="globe" /> Pakistan, serving Muslims worldwide</li>
+          </ul>
         </div>
         <nav aria-label="Services">
           <h2>Our Services</h2>
@@ -27,20 +46,18 @@ export default function Footer() {
             <li><Link href="/about/">About Us</Link></li>
             <li><Link href="/how-it-works/">How It Works</Link></li>
             <li><Link href="/salat-al-istikhara/">How to Pray Istikhara</Link></li>
+            <li><Link href="/guides/">Guides</Link></li>
             <li><Link href="/faq/">FAQ</Link></li>
             <li><Link href="/privacy/">Privacy Policy</Link></li>
             <li><Link href="/terms/">Terms of Use</Link></li>
+            <li><Link href="/refund-policy/">Refund Policy</Link></li>
             <li><Link href="/disclaimer/">Disclaimer</Link></li>
             <li><Link href={`/${contactSlug}/`}>Contact Us</Link></li>
           </ul>
         </nav>
-        <div>
-          <h2>Contact</h2>
-          <ul>
-            <li>Pakistan</li>
-            <li><a href={site.callHref}>{site.phone}</a></li>
-            <li><a href={site.whatsappHref}>WhatsApp</a></li>
-          </ul>
+        <div className="f-form">
+          <h2>Send us a message</h2>
+          <QuickContactForm number="923200455167" />
         </div>
       </div>
       <div className="f-bottom">

@@ -7,10 +7,12 @@ import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import { site } from "@/lib/content";
 
-const heading = Fraunces({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+// Only the Latin fonts are preloaded. The Arabic and Urdu faces are large (the Urdu one is about 240 KB), so they
+// load on demand when a page actually shows that script, with a system fallback in the meantime.
+const heading = Fraunces({ subsets: ["latin"], weight: ["600"], variable: "--font-heading", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--font-arabic", display: "swap" });
-const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-urdu", display: "swap" });
+const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--font-arabic", display: "swap", preload: false });
+const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-urdu", display: "swap", preload: false });
 
 export const viewport: Viewport = {
   width: "device-width",

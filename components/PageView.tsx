@@ -4,7 +4,10 @@ import CtaBand from "./CtaBand";
 import Faq from "./Faq";
 import JsonLd from "./JsonLd";
 import PageBody from "./PageBody";
-import { getPage, servicePages, site, type Page } from "@/lib/content";
+import Icon from "./Icons";
+import GuideCard from "./GuideCard";
+import { guidesFor, popularGuides } from "@/content/guides";
+import { getPage, servicePages, site, whatsappFor, type Page } from "@/lib/content";
 
 function schema(page: Page) {
   const url = `${site.url}/${page.slug}/`;
@@ -49,8 +52,38 @@ export default function PageView({ page }: { page: Page }) {
           {page.image && (
             <img src={page.image.src} alt={page.image.alt} width={page.image.size} height={page.image.size} decoding="async" />
           )}
-          <PageBody html={page.body} />
+          <PageBody html={page.body} path={`/${page.slug}/`} />
+          {page.kind === "service" && (
+            <div className="inline-cta">
+              <div>
+                <h2>Need guidance on {page.label.toLowerCase()}?</h2>
+                <p>Message us in Urdu, Roman Urdu or English. Ask about timing and any fee before you start.</p>
+              </div>
+              <div className="cta-row">
+                <a className="btn btn-wa" href={whatsappFor(page.label)}>Message on WhatsApp</a>
+                <a className="btn btn-gold" href={site.callHref}><Icon name="phone" /> Call now</a>
+              </div>
+            </div>
+          )}
           {page.faqs && <Faq items={page.faqs} />}
+          {page.kind === "service" && (
+            <div className="inline-cta inline-cta-soft">
+              <div>
+                <h2>Still unsure?</h2>
+                <p>Learn how to pray istikhara yourself first, or talk your matter through with us.</p>
+              </div>
+              <div className="cta-row">
+                <Link className="btn btn-maroon" href="/salat-al-istikhara/">How to pray istikhara</Link>
+                <a className="btn btn-wa" href={whatsappFor(page.label)}>Ask on WhatsApp</a>
+              </div>
+            </div>
+          )}
+          {guidesFor(page.slug).length > 0 && (
+            <>
+              <h2>Guides on this topic</h2>
+              <div className="guide-grid">{guidesFor(page.slug).slice(0, 4).map((g) => <GuideCard key={g.slug} guide={g} />)}</div>
+            </>
+          )}
           {related.length > 0 && (
             <>
               <h2>Related pages</h2>
@@ -72,6 +105,14 @@ export default function PageView({ page }: { page: Page }) {
             <p>Message or call us about your matter.</p>
             <a className="btn" href={site.callHref}>Call Now</a>
             <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
+          </div>
+          <div className="pg-card">
+            <h2>Popular guides</h2>
+            <ul className="pg-links">
+              {popularGuides().map((g) => (
+                <li key={g.slug}><Link href={`/guides/${g.slug}/`}>{g.h1}</Link></li>
+              ))}
+            </ul>
           </div>
           <div className="pg-card">
             <h2>Our services</h2>

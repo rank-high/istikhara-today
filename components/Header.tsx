@@ -29,6 +29,7 @@ export default function Header() {
               </ul>
             </li>
             <li><Link href="/salat-al-istikhara/">How to Pray</Link></li>
+            <li><Link href="/guides/">Guides</Link></li>
             <li><Link href="/faq/">FAQ</Link></li>
             <li><Link href="/about/">About</Link></li>
             <li><Link href={`/${contactSlug}/`}>Contact</Link></li>

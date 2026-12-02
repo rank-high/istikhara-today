@@ -32,7 +32,7 @@ export const pages: Page[] = [
     title: "Online Istikhara Service for Your Decisions | Istikhara Today",
     description:
       "Online istikhara guidance for marriage, work, family and other decisions. Learn what istikhara is, what to send us and how to get started on WhatsApp.",
-    image: img("07/istikharatoday.com.webp?v=3", "Online istikhara for home, marriage and job problems"),
+    image: img("07/istikharatoday.com.webp?v=3", "Online istikhara guidance for home, marriage and job decisions"),
     body: `
 <p><strong>Online istikhara</strong> helps you seek Allah's guidance on a decision when you cannot meet a knowledgeable person face to face. You contact us by phone or WhatsApp, explain your matter, and receive religious advice to consider.</p>
 <h2>What istikhara is and why the Prophet ﷺ taught it</h2>
@@ -144,7 +144,7 @@ export const pages: Page[] = [
     title: "Istikhara for Business, Job and Property Decisions",
     description:
       "Istikhara for a job offer, business partnership, property purchase or study abroad. Seek guidance and pair it with sensible checks before you commit.",
-    image: img("07/istikhara-for-job-01.webp?v=4", "Istikhara for job problems"),
+    image: img("07/istikhara-for-job-01.webp?v=4", "Istikhara guidance for job decisions"),
     body: `
 <p>Work and money decisions affect your whole household. <strong>Istikhara for business</strong>, a job or property asks Allah for guidance alongside your own careful checking.</p>
 <h2>Job offers and career changes</h2>
@@ -226,7 +226,7 @@ export const pages: Page[] = [
     title: "Marriage Guidance in Islam: Calmer Homes | Istikhara Today",
     description:
       "Islamic guidance for couples: common causes of disagreement, duas for love and mercy, calmer conversations and ways to handle in-law tension. No outcome is promised.",
-    image: img("07/istikhara-home-problems-01.webp?v=3", "Istikhara for home problems"),
+    image: img("07/istikhara-home-problems-01.webp?v=3", "Istikhara guidance for family and home decisions"),
     body: `
 <p>Every marriage has disagreements. What matters is how you handle them. Islam places love and mercy at the heart of marriage (${ayah("30:21")}).</p>
 <h2>Common causes of conflict</h2>
@@ -255,7 +255,7 @@ export const pages: Page[] = [
     title: "Family Disputes and Reconciliation in Islam",
     description:
       "Islamic guidance on sibling, inheritance and parent-child disagreements, with duas and practical steps you can try towards reconciliation.",
-    image: img("07/family-problems-01.webp?v=3", "Istikhara for family disputes"),
+    image: img("07/family-problems-01.webp?v=3", "Istikhara guidance for family disagreements"),
     body: `
 <p>The believers are brothers, and the Quran asks us to make peace between them (${ayah("49:10")}). That starts at home.</p>
 <h2>Sibling and inheritance disputes</h2>
@@ -449,13 +449,45 @@ export const pages: Page[] = [
     description:
       "How Istikhara Today handles the information you share by phone or WhatsApp, what this website collects and how to ask for your details to be deleted.",
     body: `
-<p>This website has no contact forms or user accounts.</p>
+<p>This website has no user accounts. The "Send us a message" form in the footer does not store or send your details to us. It opens WhatsApp with your message ready to send, and only what you send from WhatsApp reaches us.</p>
 <h2>What you share with us</h2>
 <p>When you call or message us, we receive your number and what you tell us. We use it to reply to you and give guidance. We do not sell it.</p>
 <h2>Other services</h2>
 <p>WhatsApp messages are also subject to WhatsApp's own privacy policy. Our hosting provider may record technical logs such as IP addresses to run and protect the site.</p>
 <h2>Your choices</h2>
 <p>You can ask us to delete the details you shared by messaging <a href="https://wa.me/923200455167">+92 320 0455167</a>.</p>`,
+  },
+  {
+    slug: "refund-policy",
+    kind: "info",
+    label: "Refund Policy",
+    h1: "Refund Policy",
+    title: "Refund Policy | Istikhara Today",
+    description:
+      "When a payment for an Istikhara Today consultation can be refunded, when it cannot, and how to ask for a refund by WhatsApp.",
+    body: `
+<p>We want you to know what you are paying for before you pay. Last updated: 2 December 2026.</p>
+<h2>Before you pay</h2>
+<ul>
+<li>We tell you the fee, what you will receive and when, before any payment.</li>
+<li>Nothing is charged without your agreement.</li>
+<li>Never send card numbers, passwords or identity documents in a message.</li>
+</ul>
+<h2>When you can get a refund</h2>
+<ul>
+<li>You paid, and we did not reply or give you the guidance within the time we agreed.</li>
+<li>You were charged twice, or the wrong amount.</li>
+<li>You cancel before we have started on your matter.</li>
+</ul>
+<h2>When a refund is not given</h2>
+<ul>
+<li>Once we have given you guidance or advice, because it cannot be taken back.</li>
+<li>Because the outcome was not what you hoped for. We never promise an outcome, and istikhara is a prayer for guidance.</li>
+</ul>
+<h2>How to ask for a refund</h2>
+<p>Message us on <a href="https://wa.me/923200455167">WhatsApp</a> within 7 days of paying. Include your name, the date and amount you paid, and your payment receipt. We will reply with our decision, and approved refunds go back to the method you paid with.</p>
+<h2>Questions</h2>
+<p>Read our <a href="/terms/">Terms of Use</a> and <a href="/disclaimer/">Disclaimer</a>, or <a href="/contact/">contact us</a>.</p>`,
   },
   {
     slug: "terms",

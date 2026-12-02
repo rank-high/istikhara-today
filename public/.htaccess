@@ -23,8 +23,35 @@ RewriteRule ^rishta-mein-rukawat/?$ /waiting-for-a-rishta/ [L,R=301]
 RewriteRule ^get-no-1-online-istikhara-service-in-the-uk-istikhara-uk/?$ / [L,R=301]
 </IfModule>
 
+# Compress text responses (Brotli when the server offers it, otherwise gzip)
+<IfModule mod_brotli.c>
+AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Hashed build files never change, so browsers can keep them for a year
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(webp|svg|png|ico|mp3)$">
+Header set Cache-Control "public, max-age=15552000"
+</FilesMatch>
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
 <IfModule mod_expires.c>
 ExpiresActive On
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType image/x-icon "access plus 6 months"
+ExpiresByType image/vnd.microsoft.icon "access plus 6 months"
 ExpiresByType image/webp "access plus 6 months"
 ExpiresByType image/svg+xml "access plus 6 months"
 ExpiresByType audio/mpeg "access plus 6 months"

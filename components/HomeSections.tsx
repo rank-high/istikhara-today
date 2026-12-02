@@ -3,7 +3,9 @@ import Link from "next/link";
 import CtaBand from "./CtaBand";
 import Faq from "./Faq";
 import Icon, { serviceIcon } from "./Icons";
+import GuideCard from "./GuideCard";
 import ServiceGallery from "./ServiceGallery";
+import { guides } from "@/content/guides";
 import { featuredSlugs, getPage, servicePages, serviceSummary, site, type Page } from "@/lib/content";
 
 export const homeFaqs: [string, string][] = [
@@ -27,9 +29,16 @@ const reasons = [
   ["globe", "From anywhere", "Pakistan, the UK, the Gulf, North America: reach us by phone or WhatsApp."],
 ];
 
-function TopicCard({ page, big }: { page: Page; big?: boolean }) {
+// Outlined question cards (Urdu first), each leading to the matching page.
+const questions: { ur: string; en: string; href: string }[] = [
+  { ur: "شادی کا فیصلہ کرنے سے پہلے استخارہ کیسے کریں؟", en: "How do I pray istikhara before a marriage decision?", href: "/istikhara-for-marriage/" },
+  { ur: "نوکری یا کاروبار کے فیصلے سے پہلے اللہ سے خیر مانگیں۔", en: "Seek Allah's guidance before a job or business choice.", href: "/istikhara-for-business-career/" },
+  { ur: "گھر اور خاندان کے معاملات میں صبر، دعا اور مشورہ۔", en: "Patience, dua and consultation in family matters.", href: "/family-disputes/" },
+];
+
+function TopicCard({ page }: { page: Page }) {
   return (
-    <Link href={`/${page.slug}/`} className={big ? "topic topic-big" : "topic"}>
+    <Link href={`/${page.slug}/`} className="topic topic-big">
       <span className="topic-icon"><Icon name={serviceIcon[page.slug] ?? "prayer"} /></span>
       <span className="topic-title">{page.label}</span>
       <span className="topic-text">{serviceSummary[page.slug]}</span>
@@ -40,7 +49,6 @@ function TopicCard({ page, big }: { page: Page; big?: boolean }) {
 
 export default function HomeSections() {
   const featured = featuredSlugs.map(getPage).filter((p): p is Page => Boolean(p));
-  const others = servicePages.filter((p) => !featuredSlugs.includes(p.slug));
   return (
     <>
       <section className="hero">
@@ -76,7 +84,7 @@ export default function HomeSections() {
       <section className="section pull-up">
         <div className="container">
           <div className="topic-grid topic-grid-4">
-            {featured.map((p) => <TopicCard key={p.slug} page={p} big />)}
+            {featured.map((p) => <TopicCard key={p.slug} page={p} />)}
           </div>
         </div>
       </section>
@@ -120,19 +128,45 @@ export default function HomeSections() {
         </div>
       </section>
 
-      <section className="section" id="ourservices">
+      {/* Our Services: dark band with image and service list, then outlined question cards */}
+      <section className="section section-dark services" id="ourservices">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow eyebrow-dark">Guidance by topic</p>
-            <h2>More ways we can help</h2>
+          <h2 className="line-title">Our Services</h2>
+          <div className="svc-split">
+            <figure className="svc-photo">
+              <img src="/uploads/2021/07/quran-and-dua.webp" alt="Hand holding the Quran" width={900} height={900} loading="lazy" decoding="async" />
+            </figure>
+            <div className="svc-panel">
+              <h3>Online istikhara and Islamic guidance</h3>
+              <p>
+                Religious advice by phone and WhatsApp on marriage, family, work and daily life. We share duas and
+                practical points, and we never promise an outcome.
+              </p>
+              <ul className="svc-rows">
+                {servicePages.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/${p.slug}/`}>
+                      <span className="svc-row-icon"><Icon name={serviceIcon[p.slug] ?? "prayer"} /></span>
+                      <span className="svc-row-title">{p.label}</span>
+                      <Icon name="arrow" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="topic-grid">
-            {others.map((p) => <TopicCard key={p.slug} page={p} />)}
+          <div className="q-cards">
+            {questions.map((q) => (
+              <Link key={q.href} href={q.href} className="q-card">
+                <span className="urdu" lang="ur" dir="rtl">{q.ur}</span>
+                <span className="q-en">{q.en}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section alt">
+      <section className="section">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow eyebrow-dark">Why Istikhara Today</p>
@@ -152,17 +186,33 @@ export default function HomeSections() {
 
       <section className="section section-dark">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Our services</p>
-            <h2>Istikhara for every kind of decision</h2>
-          </div>
+          <h2 className="line-title">Our Featured Services</h2>
           <ServiceGallery />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow-dark">Learn</p>
+            <h2>Istikhara guides</h2>
+            <p>Short, sourced answers to common questions.</p>
+          </div>
+          <div className="guide-grid">
+            {["what-is-istikhara", "how-istikhara-dua-word-by-word", "do-you-need-a-dream-after-istikhara"].map((s) => guides.find((g) => g.slug === s)).filter((g): g is (typeof guides)[number] => Boolean(g)).map((g) => <GuideCard key={g.slug} guide={g} />)}
+          </div>
+          <p className="guides-all"><Link className="btn btn-maroon" href="/guides/">See all guides</Link></p>
         </div>
       </section>
 
       <section className="section alt">
         <div className="container faq-wrap">
           <Faq items={homeFaqs} />
+          <p className="note">
+            <strong>Disclaimer:</strong> We offer religious guidance only. No outcome is guaranteed, and we do not predict
+            the future. It does not replace medical, mental health, legal or financial advice. In an emergency, contact your
+            local emergency services. <Link href="/disclaimer/">Read the full disclaimer</Link>
+          </p>
         </div>
       </section>
 
