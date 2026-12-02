@@ -3,6 +3,7 @@ import Link from "next/link";
 import CtaBand from "./CtaBand";
 import Faq from "./Faq";
 import Icon, { serviceIcon } from "./Icons";
+import ServiceGallery from "./ServiceGallery";
 import { featuredSlugs, getPage, servicePages, serviceSummary, site, type Page } from "@/lib/content";
 
 export const homeFaqs: [string, string][] = [
@@ -150,6 +151,16 @@ export default function HomeSections() {
       </section>
 
       <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow-dark">Our services</p>
+            <h2>Istikhara for every kind of decision</h2>
+          </div>
+          <ServiceGallery />
+        </div>
+      </section>
+
+      <section className="section alt">
         <div className="container faq-wrap">
           <Faq items={homeFaqs} />
         </div>

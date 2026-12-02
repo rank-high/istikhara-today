@@ -38,9 +38,9 @@ export const featuredSlugs = ["online-istikhara", "istikhara-for-marriage", "ist
 
 // the ten service graphics from the WordPress image carousel
 export const serviceGraphics = [
-  { src: "/uploads/2021/07/istikharatoday.com.webp?v=3", alt: "Online istikhara with istikharatoday.com" },
-  { src: "/uploads/2021/07/LOVE-MARRIAGE-01.webp?v=3", alt: "Istikhara for love marriage" },
-  { src: "/uploads/2021/07/istikhara-for-job-01.webp?v=4", alt: "Istikhara for job" },
-  { src: "/uploads/2021/07/family-problems-01.webp?v=3", alt: "Istikhara for family problems" },
-  { src: "/uploads/2021/07/istikhara-home-problems-01.webp?v=3", alt: "Istikhara for home problems" },
+  { src: "/uploads/2021/07/istikharatoday.com.webp?v=3", alt: "Online istikhara with istikharatoday.com", href: "/online-istikhara/" },
+  { src: "/uploads/2021/07/LOVE-MARRIAGE-01.webp?v=3", alt: "Istikhara for love marriage", href: "/istikhara-for-love-marriage/" },
+  { src: "/uploads/2021/07/istikhara-for-job-01.webp?v=4", alt: "Istikhara for job", href: "/istikhara-for-business-career/" },
+  { src: "/uploads/2021/07/family-problems-01.webp?v=3", alt: "Istikhara for family problems", href: "/family-disputes/" },
+  { src: "/uploads/2021/07/istikhara-home-problems-01.webp?v=3", alt: "Istikhara for home problems", href: "/marriage-guidance/" },
 ];

@@ -191,6 +191,21 @@ p { margin: 0 0 1em; }
   .topic-grid-4 .topic-more { display: none; }
 }
 
+/* image slideshow */
+.slider { position: relative; }
+.slider-track { list-style: none; margin: 0; padding: 0 0 .4rem; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-track li { flex: 0 0 calc((100% - 3rem) / 4); scroll-snap-align: start; min-width: 0; }
+.slider-track a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.slider-track img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .3s; }
+.slider-track a:hover img { transform: scale(1.03); }
+.slider-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--maroon); color: var(--gold); font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: grid; place-items: center; padding: 0 0 .2rem; }
+.slider-btn:hover { background: var(--maroon-soft); }
+.slider-prev { left: -.6rem; }
+.slider-next { right: -.6rem; }
+@media (max-width: 900px) { .slider-track li { flex-basis: calc((100% - 1rem) / 2); } }
+@media (max-width: 520px) { .slider-track li { flex-basis: 78%; } .slider-prev { left: .3rem; } .slider-next { right: .3rem; } }
+
 /* FAQ accordion */
 .faq-wrap { max-width: 820px; }
 .faq h2 { text-align: center; margin-bottom: 1.4rem; }
