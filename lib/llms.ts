@@ -54,7 +54,9 @@ ${info.map(pageLine).join("\n")}
 ${legal.map(pageLine).join("\n")}
 
 ## Contact
-- Phone and WhatsApp: ${site.phone}
+- Scholar: ${site.scholar}
+- Pakistan (${site.addressPk}) — Phone and WhatsApp: ${site.phone}
+- United Kingdom (${site.addressUk}) — Phone and WhatsApp: ${site.phoneUk}
 - Website: ${site.url}/
 
 ## Optional

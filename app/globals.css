@@ -81,9 +81,12 @@ p { margin: 0 0 1em; }
 .nav > li { position: relative; }
 .nav a, .nav span { display: flex; align-items: center; min-height: 44px; color: var(--maroon); text-decoration: none; padding: .4rem .85rem; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: .98rem; }
 .nav a:hover, .nav span:hover, .nav span:focus { background: var(--cream); outline: none; }
-.nav .nav-cta { margin-left: .5rem; }
-.nav .nav-cta a { color: #fff; padding: .55rem 1.2rem; }
-.nav .nav-cta a:hover { background: var(--wa-dark); }
+.nav .nav-cta { margin-left: .4rem; }
+.nav .nav-cta a { padding: .5rem 1rem; white-space: nowrap; }
+.nav .nav-cta .btn-wa { color: #fff; }
+.nav .nav-cta .btn-wa:hover { background: var(--wa-dark); }
+.nav .nav-cta .btn-gold { color: var(--maroon-dark); }
+.nav .nav-cta .btn-gold:hover { background: #ece46a; }
 .has-sub > span::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: .5rem; }
 .sub { list-style: none; margin: 0; padding: .6rem; position: absolute; top: 100%; left: 0; min-width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); display: none; }
 .sub a { font-weight: 500; }
@@ -389,18 +392,20 @@ p { margin: 0 0 1em; }
 @media (max-width: 1000px) { .site-footer .f-grid { grid-template-columns: 1fr 1fr; } .f-form { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .site-footer .f-grid { grid-template-columns: 1fr; } .qc-row { grid-template-columns: 1fr; } .qc-form .btn { justify-self: stretch; } }
 
-/* contact bar: bottom bar on phones, one round button on desktop */
-.contact-bar { position: fixed; z-index: 50; display: flex; gap: .6rem; }
-.contact-bar a { display: flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; font-weight: 700; border-radius: 999px; min-height: 52px; }
-.bar-wa { background: var(--wa); color: #fff; flex: 2; }
+/* contact bar: bottom bar on phones, stacked WhatsApp buttons on desktop */
+.contact-bar { position: fixed; z-index: 50; display: flex; gap: .45rem; }
+.contact-bar a { display: flex; align-items: center; justify-content: center; gap: .35rem; text-decoration: none; font-weight: 700; font-size: .88rem; border-radius: 999px; min-height: 48px; white-space: nowrap; }
+.bar-wa { background: var(--wa); color: #fff; flex: 1; }
+.bar-wa-uk { background: var(--gold); color: var(--maroon-dark); }
 .bar-call { background: var(--maroon); color: var(--gold); border: 2px solid var(--gold-deep); flex: 1; }
-.contact-bar svg { width: 22px; height: 22px; }
+.contact-bar svg { width: 18px; height: 18px; flex: none; }
 @media (max-width: 860px) {
-  .contact-bar { left: 0; right: 0; bottom: 0; padding: .6rem max(.8rem, env(safe-area-inset-right)) calc(.6rem + env(safe-area-inset-bottom)) max(.8rem, env(safe-area-inset-left)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+  .contact-bar { left: 0; right: 0; bottom: 0; padding: .5rem max(.5rem, env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom)) max(.5rem, env(safe-area-inset-left)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+  .contact-bar a { padding: 0 .45rem; font-size: .8rem; }
 }
 @media (min-width: 861px) {
   .contact-bar { right: 20px; bottom: 20px; flex-direction: column; }
-  .contact-bar a { box-shadow: 0 8px 22px rgba(0,0,0,.25); padding: 0 1.2rem; }
+  .contact-bar a { box-shadow: 0 8px 22px rgba(0,0,0,.25); padding: 0 1.1rem; min-height: 50px; }
   .bar-call { display: none; }
 }
 

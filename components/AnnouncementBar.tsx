@@ -21,8 +21,8 @@ export default function AnnouncementBar() {
       <div className="container announce-inner">
         <p>
           <span className="announce-dot" aria-hidden="true" />
-          Istikhara guidance in Urdu and English. Ask about timing and fees before you start.{" "}
-          <a href={site.whatsappHref}>Message us on WhatsApp</a>
+          Istikhara guidance with {site.scholar} in Urdu and English.{" "}
+          <a href={site.whatsappHref}>WhatsApp PK</a> · <a href={site.whatsappUkHref}>WhatsApp UK</a>
         </p>
         <button
           type="button"

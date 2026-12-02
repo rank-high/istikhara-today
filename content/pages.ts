@@ -399,7 +399,7 @@ export const pages: Page[] = [
       ["Is istikhara compulsory?", "No. It is a Sunnah prayer."],
       ["Will I see a colour or a dream?", "Not necessarily. Do not treat colours or dreams as proof."],
       ["Is your guidance medical advice?", "No. Keep seeing your doctor and taking prescribed medicine."],
-      ["How do I contact you?", "By phone or WhatsApp on +92 320 0455167."],
+      ["How do I contact you?", "By phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or +44 7478 65735327 (Manchester, United Kingdom)."],
     ],
     related: ["salat-al-istikhara", "how-it-works"],
   },
@@ -412,7 +412,8 @@ export const pages: Page[] = [
     description:
       "Istikhara Today offers online istikhara guidance, dua guidance and Islamic consultation by phone and WhatsApp. Read what we do and what we avoid.",
     body: `
-<p>Istikhara Today helps people seek guidance through istikhara, dua and Islamic advice, wherever they live.</p>
+<p>Istikhara Today, led by Islamic scholar <strong>Haider Shah</strong>, helps people seek guidance through istikhara, dua and Islamic advice, wherever they live.</p>
+<p>We serve individuals and families from our offices in <strong>Lahore, Pakistan</strong> and <strong>Manchester, United Kingdom</strong>, as well as online worldwide by phone and WhatsApp.</p>
 <h2>What we stand for</h2>
 <ul>
 <li>Guidance based on the Quran and Sunnah, with sources where we quote them.</li>
@@ -430,9 +431,11 @@ export const pages: Page[] = [
     urdu: "استخارہ کے لیے رابطہ کریں",
     title: "Contact for Istikhara on WhatsApp | Istikhara Today",
     description:
-      "Contact Istikhara Today by phone or WhatsApp on +92 320 0455167 for istikhara guidance, dua guidance or Islamic consultation.",
+      "Contact Haider Shah at Istikhara Today by phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or +44 7478 65735327 (Manchester, United Kingdom).",
     body: `
-<p><strong>Call or WhatsApp:</strong> <a href="tel:+923200455167">+92 320 0455167</a> | <a href="https://wa.me/923200455167">Message on WhatsApp</a></p>
+<p><strong>Scholar:</strong> Haider Shah</p>
+<p><strong>Pakistan (Lahore, Pakistan) — Call or WhatsApp:</strong> <a href="tel:+923029290111">+92 302 9290111</a> | <a href="https://wa.me/923029290111">Message on WhatsApp (PK)</a></p>
+<p><strong>United Kingdom (Manchester, United Kingdom) — Call or WhatsApp:</strong> <a href="tel:+44747865735327">+44 7478 65735327</a> (07478 65735327) | <a href="https://wa.me/44747865735327">Message on WhatsApp (UK)</a></p>
 <h2>What to include in your message</h2>
 <ul>
 <li>Your first name and country.</li>
@@ -455,7 +458,7 @@ export const pages: Page[] = [
 <h2>Other services</h2>
 <p>WhatsApp messages are also subject to WhatsApp's own privacy policy. Our hosting provider may record technical logs such as IP addresses to run and protect the site.</p>
 <h2>Your choices</h2>
-<p>You can ask us to delete the details you shared by messaging <a href="https://wa.me/923200455167">+92 320 0455167</a>.</p>`,
+<p>You can ask us to delete the details you shared by messaging <a href="https://wa.me/923029290111">+92 302 9290111</a> (Pakistan) or <a href="https://wa.me/44747865735327">+44 7478 65735327</a> (UK).</p>`,
   },
   {
     slug: "refund-policy",

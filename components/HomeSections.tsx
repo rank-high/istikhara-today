@@ -56,18 +56,21 @@ export default function HomeSections() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Islamic guidance, online</p>
+            <p className="eyebrow">Islamic guidance with {site.scholar}</p>
             <h1>Seek Allah&apos;s guidance before you decide</h1>
             <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور اسلامی رہنمائی</p>
             <p className="hero-lead">
-              Learn how to pray istikhara, then ask for religious advice on marriage, family, work and other choices.
-              By phone or WhatsApp, in Urdu or English.
+              Learn how to pray istikhara, then ask {site.scholar} for religious advice on marriage, family, work and other choices.
+              By phone or WhatsApp from Pakistan or the UK, in Urdu or English.
             </p>
             <div className="cta-row">
-              <a className="btn btn-wa btn-lg" href={site.whatsappHref}>Message on WhatsApp</a>
-              <a className="btn btn-outline btn-lg" href={site.callHref}><Icon name="phone" /> Call now</a>
+              <a className="btn btn-wa btn-lg" href={site.whatsappHref}>WhatsApp PK</a>
+              <a className="btn btn-gold btn-lg" href={site.whatsappUkHref}>WhatsApp UK</a>
+              <a className="btn btn-outline btn-lg" href={site.callHref}><Icon name="phone" /> Call PK</a>
+              <a className="btn btn-outline btn-lg" href={site.callUkHref}><Icon name="phone" /> Call UK</a>
             </div>
             <ul className="trust">
+              <li>Guided by {site.scholar}</li>
               <li>Urdu, Roman Urdu and English</li>
               <li>Quran and Sunnah sources</li>
               <li>No guaranteed outcomes</li>

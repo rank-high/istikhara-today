@@ -6,17 +6,29 @@ export const site = {
   name: "istikharatoday.com",
   tagline: "Online Istikhara and Islamic Guidance",
   brand: "Istikhara Today",
+  scholar: "Haider Shah",
   url: "https://istikharatoday.com",
   taglineUrdu: "آن لائن استخارہ اور اسلامی رہنمائی",
-  phone: "+92 320 0455167",
-  callHref: "tel:+923200455167",
-  whatsappHref: "https://wa.me/923200455167",
+  phone: "+92 302 9290111",
+  phoneRaw: "923029290111",
+  callHref: "tel:+923029290111",
+  whatsappHref: "https://wa.me/923029290111",
+  addressPk: "Lahore, Pakistan",
+  phoneUk: "+44 7478 65735327",
+  phoneUkLocal: "07478 65735327",
+  phoneUkRaw: "44747865735327",
+  callUkHref: "tel:+44747865735327",
+  whatsappUkHref: "https://wa.me/44747865735327",
+  addressUk: "Manchester, United Kingdom",
   logo: "/uploads/2021/04/istikhara-logo.webp",
 };
 
-// WhatsApp link with a ready-typed first message about a topic.
+// WhatsApp links with a ready-typed first message about a topic.
 export const whatsappFor = (topic: string) =>
   `${site.whatsappHref}?text=${encodeURIComponent(`Assalamu alaikum, I would like guidance about: ${topic}`)}`;
+
+export const whatsappUkFor = (topic: string) =>
+  `${site.whatsappUkHref}?text=${encodeURIComponent(`Assalamu alaikum, I would like guidance about: ${topic}`)}`;
 
 export const allPages = pages;
 export const getPage = (slug: string) => pages.find((p) => p.slug === slug);

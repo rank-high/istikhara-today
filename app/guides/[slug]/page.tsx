@@ -67,7 +67,7 @@ function GuideView({ guide }: { guide: Guide }) {
       datePublished: guide.updated,
       dateModified: guide.updated,
       inLanguage: "en",
-      author: { "@id": `${site.url}/#org` },
+      author: { "@type": "Person", name: site.scholar },
       publisher: { "@id": `${site.url}/#org` },
     },
   ];
@@ -87,7 +87,7 @@ function GuideView({ guide }: { guide: Guide }) {
             {cat && (<> <span aria-hidden="true">/</span> <Link href={`/guides/${cat.slug}/`}>{cat.label}</Link></>)}
           </nav>
           <h1>{guide.h1}</h1>
-          <p className="guide-byline">Updated {date(guide.updated)} · {guide.minutes} min read · {site.brand}</p>
+          <p className="guide-byline">Updated {date(guide.updated)} · {guide.minutes} min read · {site.scholar}, {site.brand}</p>
         </div>
       </section>
 
@@ -122,9 +122,11 @@ function GuideView({ guide }: { guide: Guide }) {
         <aside className="pg-aside">
           <div className="pg-card pg-help">
             <h2>Need istikhara guidance?</h2>
-            <p>Message or call us about your matter.</p>
-            <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
-            <a className="btn btn-gold" href={site.callHref}><Icon name="phone" /> Call now</a>
+            <p>Message or call {site.scholar} about your matter.</p>
+            <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp PK</a>
+            <a className="btn btn-gold" href={site.whatsappUkHref}>WhatsApp UK</a>
+            <a className="btn btn-outline" href={site.callHref}><Icon name="phone" /> Call PK</a>
+            <a className="btn btn-outline" href={site.callUkHref}><Icon name="phone" /> Call UK</a>
           </div>
           <div className="pg-card">
             <h2>Popular guides</h2>

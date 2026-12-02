@@ -43,7 +43,8 @@ export default function Header() {
             <li><Link href="/faq/">FAQ</Link></li>
             <li><Link href="/about/">About</Link></li>
             <li><Link href={`/${contactSlug}/`}>Contact</Link></li>
-            <li className="nav-cta"><a className="btn btn-wa" href={site.whatsappHref}>WhatsApp</a></li>
+            <li className="nav-cta"><a className="btn btn-wa" href={site.whatsappHref}>WhatsApp PK</a></li>
+            <li className="nav-cta"><a className="btn btn-gold" href={site.whatsappUkHref}>WhatsApp UK</a></li>
           </ul>
         </nav>
       </div>

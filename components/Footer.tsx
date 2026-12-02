@@ -24,13 +24,16 @@ export default function Footer() {
         <div className="f-brand">
           <img src={site.logo} alt="istikharatoday.com logo" width={72} height={72} loading="lazy" />
           <p className="f-name">Istikhara Today</p>
-          <p className="f-about">Religious guidance by phone and WhatsApp, with no guaranteed outcomes.</p>
+          <p className="f-about">Islamic scholar: <strong>{site.scholar}</strong>. Religious guidance by phone and WhatsApp, with no guaranteed outcomes.</p>
           <p className="urdu f-urdu" lang="ur" dir="rtl">{site.taglineUrdu}</p>
-          <h2>Contact</h2>
+          <h2>Contact &amp; Offices</h2>
           <ul className="f-contact">
-            <li><Icon name="phone" /> <a href={site.callHref}>{site.phone}</a></li>
-            <li><Icon name="chat" /> <a href={site.whatsappHref}>Message on WhatsApp</a></li>
-            <li><Icon name="globe" /> Pakistan, serving Muslims worldwide</li>
+            <li><Icon name="globe" /> <strong>{site.addressPk}</strong></li>
+            <li><Icon name="phone" /> <a href={site.callHref}>Call PK: {site.phone}</a></li>
+            <li><Icon name="chat" /> <a href={site.whatsappHref}>WhatsApp PK: {site.phone}</a></li>
+            <li><Icon name="globe" /> <strong>{site.addressUk}</strong></li>
+            <li><Icon name="phone" /> <a href={site.callUkHref}>Call UK: {site.phoneUk}</a></li>
+            <li><Icon name="chat" /> <a href={site.whatsappUkHref}>WhatsApp UK: {site.phoneUk}</a></li>
           </ul>
         </div>
         <nav aria-label="Services">
@@ -59,7 +62,7 @@ export default function Footer() {
         </nav>
         <div className="f-form">
           <h2>Send us a message</h2>
-          <QuickContactForm number="923200455167" />
+          <QuickContactForm pkNumber={site.phoneRaw} ukNumber={site.phoneUkRaw} />
         </div>
       </div>
       <div className="f-bottom">

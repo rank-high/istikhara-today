@@ -7,7 +7,7 @@ import PageBody from "./PageBody";
 import Icon from "./Icons";
 import GuideCard from "./GuideCard";
 import { guidesFor, popularGuides } from "@/content/guides";
-import { getPage, servicePages, site, whatsappFor, type Page } from "@/lib/content";
+import { getPage, servicePages, site, whatsappFor, whatsappUkFor, type Page } from "@/lib/content";
 
 function schema(page: Page) {
   const url = `${site.url}/${page.slug}/`;
@@ -60,8 +60,10 @@ export default function PageView({ page }: { page: Page }) {
                 <p>Message us in Urdu, Roman Urdu or English. Ask about timing and any fee before you start.</p>
               </div>
               <div className="cta-row">
-                <a className="btn btn-wa" href={whatsappFor(page.label)}>Message on WhatsApp</a>
-                <a className="btn btn-gold" href={site.callHref}><Icon name="phone" /> Call now</a>
+                <a className="btn btn-wa" href={whatsappFor(page.label)}>WhatsApp PK</a>
+                <a className="btn btn-gold" href={whatsappUkFor(page.label)}>WhatsApp UK</a>
+                <a className="btn btn-outline" href={site.callHref}><Icon name="phone" /> Call PK</a>
+                <a className="btn btn-outline" href={site.callUkHref}><Icon name="phone" /> Call UK</a>
               </div>
             </div>
           )}
@@ -102,9 +104,11 @@ export default function PageView({ page }: { page: Page }) {
         <aside className="pg-aside">
           <div className="pg-card pg-help">
             <h2>Need istikhara guidance?</h2>
-            <p>Message or call us about your matter.</p>
-            <a className="btn" href={site.callHref}>Call Now</a>
-            <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
+            <p>Message or call {site.scholar} about your matter.</p>
+            <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp PK</a>
+            <a className="btn btn-gold" href={site.whatsappUkHref}>WhatsApp UK</a>
+            <a className="btn btn-outline" href={site.callHref}><Icon name="phone" /> Call PK</a>
+            <a className="btn btn-outline" href={site.callUkHref}><Icon name="phone" /> Call UK</a>
           </div>
           <div className="pg-card">
             <h2>Popular guides</h2>

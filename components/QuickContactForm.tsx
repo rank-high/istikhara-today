@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 // No server needed: the form builds a WhatsApp message and opens it. Nothing is stored by this site.
-export default function QuickContactForm({ number }: { number: string }) {
+export default function QuickContactForm({ pkNumber, ukNumber }: { pkNumber: string; ukNumber: string }) {
   const [sent, setSent] = useState(false);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function sendTo(e: React.FormEvent<HTMLFormElement>, number: string) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const name = String(f.get("name") ?? "").trim();
@@ -15,6 +15,12 @@ export default function QuickContactForm({ number }: { number: string }) {
     const text = `Assalamu alaikum, my name is ${name}${country ? ` (${country})` : ""}. ${message}`;
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     setSent(true);
+  }
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const number = submitter?.dataset.number === "uk" ? ukNumber : pkNumber;
+    sendTo(e, number);
   }
 
   return (
@@ -33,7 +39,10 @@ export default function QuickContactForm({ number }: { number: string }) {
         <span>Your message</span>
         <textarea name="message" rows={3} required placeholder="Tell us briefly what you need guidance on" />
       </label>
-      <button type="submit" className="btn btn-wa">Send on WhatsApp</button>
+      <div className="cta-row">
+        <button type="submit" data-number="pk" className="btn btn-wa">WhatsApp PK</button>
+        <button type="submit" data-number="uk" className="btn btn-gold">WhatsApp UK</button>
+      </div>
       <p className="qc-note">
         {sent
           ? "WhatsApp should have opened with your message. Press send there to finish."
