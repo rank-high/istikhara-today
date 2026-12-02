@@ -399,7 +399,7 @@ export const pages: Page[] = [
       ["Is istikhara compulsory?", "No. It is a Sunnah prayer."],
       ["Will I see a colour or a dream?", "Not necessarily. Do not treat colours or dreams as proof."],
       ["Is your guidance medical advice?", "No. Keep seeing your doctor and taking prescribed medicine."],
-      ["How do I contact you?", "By phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or +44 7478 65735327 (Manchester, United Kingdom)."],
+      ["How do I contact you?", "By phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or +44 7865 735327 (Manchester, United Kingdom)."],
     ],
     related: ["salat-al-istikhara", "how-it-works"],
   },
@@ -431,11 +431,11 @@ export const pages: Page[] = [
     urdu: "استخارہ کے لیے رابطہ کریں",
     title: "Contact for Istikhara on WhatsApp | Istikhara Today",
     description:
-      "Contact Haider Shah at Istikhara Today by phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or +44 7478 65735327 (Manchester, United Kingdom).",
+      "Contact Haider Shah at Istikhara Today by phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or +44 7865 735327 (Manchester, United Kingdom).",
     body: `
 <p><strong>Scholar:</strong> Haider Shah</p>
 <p><strong>Pakistan (Lahore, Pakistan) — Call or WhatsApp:</strong> <a href="tel:+923029290111">+92 302 9290111</a> | <a href="https://wa.me/923029290111">Message on WhatsApp (PK)</a></p>
-<p><strong>United Kingdom (Manchester, United Kingdom) — Call or WhatsApp:</strong> <a href="tel:+44747865735327">+44 7478 65735327</a> (07478 65735327) | <a href="https://wa.me/44747865735327">Message on WhatsApp (UK)</a></p>
+<p><strong>United Kingdom (Manchester, United Kingdom) — Call or WhatsApp:</strong> <a href="tel:+447865735327">+44 7865 735327</a> (07865 735327) | <a href="https://wa.me/447865735327">Message on WhatsApp (UK)</a></p>
 <h2>What to include in your message</h2>
 <ul>
 <li>Your first name and country.</li>
@@ -458,7 +458,7 @@ export const pages: Page[] = [
 <h2>Other services</h2>
 <p>WhatsApp messages are also subject to WhatsApp's own privacy policy. Our hosting provider may record technical logs such as IP addresses to run and protect the site.</p>
 <h2>Your choices</h2>
-<p>You can ask us to delete the details you shared by messaging <a href="https://wa.me/923029290111">+92 302 9290111</a> (Pakistan) or <a href="https://wa.me/44747865735327">+44 7478 65735327</a> (UK).</p>`,
+<p>You can ask us to delete the details you shared by messaging <a href="https://wa.me/923029290111">+92 302 9290111</a> (Pakistan) or <a href="https://wa.me/447865735327">+44 7865 735327</a> (UK).</p>`,
   },
   {
     slug: "refund-policy",

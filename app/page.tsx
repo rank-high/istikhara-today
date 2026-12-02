@@ -35,7 +35,7 @@ export default function Home() {
               ],
               contactPoint: [
                 { "@type": "ContactPoint", contactType: "customer support", telephone: "+923029290111", areaServed: "PK", availableLanguage: ["Urdu", "English"] },
-                { "@type": "ContactPoint", contactType: "customer support", telephone: "+44747865735327", areaServed: "GB", availableLanguage: ["Urdu", "English"] },
+                { "@type": "ContactPoint", contactType: "customer support", telephone: "+447865735327", areaServed: "GB", availableLanguage: ["Urdu", "English"] },
               ],
             },
             { "@type": "WebSite", name: site.brand, url: `${site.url}/` },
