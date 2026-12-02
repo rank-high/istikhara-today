@@ -100,7 +100,7 @@ export const pages: Page[] = [
       ["Should both families do istikhara?", "Anyone with a part in the decision may pray it. The two people marrying should pray it for themselves."],
       ["What if I have two proposals?", "Pray istikhara about one clearly named option at a time, and compare character and religion honestly."],
     ],
-    related: ["istikhara-for-love-marriage", "rishta-mein-rukawat", "salat-al-istikhara"],
+    related: ["istikhara-for-love-marriage", "waiting-for-a-rishta", "salat-al-istikhara"],
   },
   {
     slug: "istikhara-for-love-marriage",
@@ -133,7 +133,7 @@ export const pages: Page[] = [
       ["Does the other person need to know?", "Istikhara is your own prayer. Marriage itself needs the other person's free and informed consent."],
       ["What if the result seems negative?", "Take it seriously, get advice and do not force the matter. Ask Allah to give you something better and contentment with it."],
     ],
-    related: ["istikhara-for-marriage", "rishta-mein-rukawat", "family-disputes"],
+    related: ["istikhara-for-marriage", "waiting-for-a-rishta", "family-disputes"],
   },
   {
     slug: "istikhara-for-business-career",
@@ -192,14 +192,14 @@ export const pages: Page[] = [
     related: ["wazaif-and-duas", "salat-al-istikhara", "islamic-consultation"],
   },
   {
-    slug: "rishta-mein-rukawat",
+    slug: "waiting-for-a-rishta",
     kind: "service",
-    label: "Marriage Delays",
-    h1: "When Rishtas Keep Getting Delayed",
-    urdu: "رشتے میں رکاوٹ",
-    title: "Rishta Delays: Islamic Perspective and Guidance",
+    label: "Waiting for a Rishta",
+    h1: "Waiting for the Right Rishta: Patience, Dua and Practical Steps",
+    urdu: "رشتے کے انتظار میں رہنمائی",
+    title: "Waiting for a Rishta: Islamic Guidance and Duas",
     description:
-      "Rishta mein rukawat? Look at practical and spiritual reasons for marriage delays, learn Quranic duas for a good spouse and get calm family guidance.",
+      "Waiting for the right rishta? Read practical and spiritual advice, Quranic duas for a good spouse and calm guidance for your family. No outcome is promised.",
     body: `
 <p>Waiting for the right proposal is painful, and relatives' comments make it harder. A delay does not mean there is any fault in you.</p>
 <h2>Practical reasons for delay</h2>
@@ -218,14 +218,14 @@ export const pages: Page[] = [
     related: ["istikhara-for-marriage", "istikhara-for-love-marriage", "wazaif-and-duas"],
   },
   {
-    slug: "husband-wife-problems",
+    slug: "marriage-guidance",
     kind: "service",
-    label: "Husband and Wife Problems",
-    h1: "Guidance for Husband and Wife Disagreements",
-    urdu: "میاں بیوی کے مسائل",
-    title: "Husband Wife Problems: Islamic Guidance",
+    label: "Marriage Guidance",
+    h1: "Islamic Guidance for Marriage Difficulties",
+    urdu: "ازدواجی زندگی میں رہنمائی",
+    title: "Marriage Guidance in Islam: Calmer Homes | Istikhara Today",
     description:
-      "Islamic guidance for husband wife problems: common causes of conflict, duas for love and mercy, calmer conversations and help with in-law tension.",
+      "Islamic guidance for couples: common causes of disagreement, duas for love and mercy, calmer conversations and ways to handle in-law tension. No outcome is promised.",
     image: img("07/istikhara-home-problems-01.webp?v=3", "Istikhara for home problems"),
     body: `
 <p>Every marriage has disagreements. What matters is how you handle them. Islam places love and mercy at the heart of marriage (${ayah("30:21")}).</p>
@@ -272,7 +272,7 @@ export const pages: Page[] = [
     faqs: [
       ["What if the other side refuses to talk?", "Keep your own conduct fair, leave the door open and protect yourself from harm."],
     ],
-    related: ["husband-wife-problems", "islamic-consultation", "online-istikhara"],
+    related: ["marriage-guidance", "islamic-consultation", "online-istikhara"],
   },
   {
     slug: "wazaif-and-duas",
@@ -298,7 +298,7 @@ export const pages: Page[] = [
     faqs: [
       ["Do I need permission to read a wazifa?", "Quranic duas and authentic adhkar are open to every Muslim."],
     ],
-    related: ["quran-and-dua-guidance", "rishta-mein-rukawat", "salat-al-istikhara"],
+    related: ["quran-and-dua-guidance", "waiting-for-a-rishta", "salat-al-istikhara"],
   },
   {
     slug: "islamic-consultation",
@@ -319,7 +319,7 @@ export const pages: Page[] = [
 <p>Send a WhatsApp message with your country and a few times that suit you. Our number is in Pakistan, so mention your local time zone.</p>
 <h2>When to see another professional</h2>
 <p>For legal, medical, mental health or financial matters, also consult a qualified professional.</p>`,
-    related: ["online-istikhara", "husband-wife-problems", "family-disputes"],
+    related: ["online-istikhara", "marriage-guidance", "family-disputes"],
   },
 
   /* ---------------------------------------------------------------- guide and trust pages */

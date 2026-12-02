@@ -30,6 +30,12 @@ export default function HomeSections() {
             <a className="btn" href={site.callHref}>Call Now</a>
             <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
           </div>
+          <ul className="trust">
+            <li>Urdu, Roman Urdu and English</li>
+            <li>Phone and WhatsApp</li>
+            <li>Quran and Sunnah sources</li>
+            <li>No guaranteed outcomes</li>
+          </ul>
         </div>
       </section>
 

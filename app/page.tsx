@@ -20,7 +20,7 @@ export default function Home() {
       <JsonLd
         data={{
           "@graph": [
-            { "@type": "Organization", "@id": `${site.url}/#org`, name: site.brand, url: `${site.url}/`, logo: `${site.url}${site.logo}`, telephone: "+923200455167" },
+            { "@type": "Organization", "@id": `${site.url}/#org`, name: site.brand, url: `${site.url}/`, logo: `${site.url}${site.logo}`, telephone: "+923200455167", areaServed: "Worldwide", contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: "+923200455167", availableLanguage: ["Urdu", "English"] } },
             { "@type": "WebSite", name: site.brand, url: `${site.url}/` },
             { "@type": "FAQPage", mainEntity: homeFaqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
           ],

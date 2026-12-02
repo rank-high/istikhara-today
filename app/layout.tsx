@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Artifika, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -8,6 +8,12 @@ import { site } from "@/lib/content";
 
 const heading = Artifika({ weight: "400", subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--font-urdu", display: "swap" });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#4e0303",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
