@@ -10,10 +10,7 @@ export default function Header() {
       <div className="container header-inner">
         <Link href="/" className="brand">
           <img src={site.logo} alt="" width={44} height={44} />
-          <span>
-            Istikhara Today
-            <small lang="ur" className="urdu">{site.taglineUrdu}</small>
-          </span>
+          <span>Istikhara Today</span>
         </Link>
         <CloseMenuOnNavigate />
         <input type="checkbox" id="nav-toggle" className="nav-toggle" aria-label="Toggle menu" />

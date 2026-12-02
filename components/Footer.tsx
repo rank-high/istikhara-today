@@ -25,7 +25,6 @@ export default function Footer() {
           <img src={site.logo} alt="istikharatoday.com logo" width={72} height={72} loading="lazy" />
           <p className="f-name">Istikhara Today</p>
           <p className="f-about">Islamic scholar: <strong>{site.scholar}</strong>. Religious guidance by phone and WhatsApp, with no guaranteed outcomes.</p>
-          <p className="urdu f-urdu" lang="ur" dir="rtl">{site.taglineUrdu}</p>
           <h2>Contact &amp; Offices</h2>
           <ul className="f-contact">
             <li><Icon name="globe" /> <strong>{site.addressPk}</strong></li>
