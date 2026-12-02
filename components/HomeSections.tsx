@@ -5,6 +5,8 @@ import Faq from "./Faq";
 import Icon, { serviceIcon } from "./Icons";
 import GuideCard from "./GuideCard";
 import ServiceGallery from "./ServiceGallery";
+import ServiceCards from "./ServiceCards";
+import Reviews from "./Reviews";
 import { guides } from "@/content/guides";
 import { featuredSlugs, getPage, servicePages, serviceSummary, site, type Page } from "@/lib/content";
 
@@ -166,6 +168,8 @@ export default function HomeSections() {
         </div>
       </section>
 
+      <ServiceCards />
+
       <section className="section">
         <div className="container">
           <div className="section-head">
@@ -190,6 +194,8 @@ export default function HomeSections() {
           <ServiceGallery />
         </div>
       </section>
+
+      <Reviews />
 
       <section className="section">
         <div className="container">

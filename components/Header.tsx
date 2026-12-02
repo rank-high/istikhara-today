@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import CloseMenuOnNavigate from "./CloseMenuOnNavigate";
-import { contactSlug, servicePages, site } from "@/lib/content";
+import Icon, { serviceIcon } from "./Icons";
+import { contactSlug, servicePages, serviceSummary, site } from "@/lib/content";
 
 export default function Header() {
   return (
@@ -24,7 +25,16 @@ export default function Header() {
               <span tabIndex={0}>Services</span>
               <ul className="sub sub-wide">
                 {servicePages.map((p) => (
-                  <li key={p.slug}><Link href={`/${p.slug}/`}>{p.label}</Link></li>
+                  <li key={p.slug}>
+                    <Link href={`/${p.slug}/`} className="sub-link">
+                      <span className="sub-icon"><Icon name={serviceIcon[p.slug] ?? "prayer"} /></span>
+                      <span className="sub-text">
+                        <b>{p.label}</b>
+                        <small>{serviceSummary[p.slug]}</small>
+                      </span>
+                      <Icon name="arrow" />
+                    </Link>
+                  </li>
                 ))}
               </ul>
             </li>
