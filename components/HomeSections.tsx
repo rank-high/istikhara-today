@@ -150,10 +150,10 @@ export default function HomeSections() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-dark">
         <div className="container">
           <div className="section-head">
-            <p className="eyebrow eyebrow-dark">Our services</p>
+            <p className="eyebrow">Our services</p>
             <h2>Istikhara for every kind of decision</h2>
           </div>
           <ServiceGallery />
