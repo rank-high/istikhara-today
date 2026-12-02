@@ -20,6 +20,22 @@ export const servicePages = pages.filter((p) => p.kind === "service");
 
 export const contactSlug = "contact";
 
+// One-line card text for each service page.
+export const serviceSummary: Record<string, string> = {
+  "online-istikhara": "Seek guidance on any permissible decision by phone or WhatsApp.",
+  "istikhara-for-marriage": "Weigh a rishta proposal with prayer, facts and family advice.",
+  "istikhara-for-love-marriage": "Approach a pasand ki shadi the halal way, with respect for family.",
+  "istikhara-for-business-career": "Jobs, partnerships, property and study abroad, with sensible checks.",
+  "quran-and-dua-guidance": "What to recite, how to understand it and how to build a daily routine.",
+  "waiting-for-a-rishta": "Patience, duas and practical steps while you wait for the right proposal.",
+  "marriage-guidance": "Calmer conversations, duas and Islamic advice for married life.",
+  "family-disputes": "Reconciliation steps for sibling, parent and inheritance disagreements.",
+  "wazaif-and-duas": "Authentic duas from the Quran and Sunnah, with sources.",
+  "islamic-consultation": "Talk a matter through with us before you decide.",
+};
+
+export const featuredSlugs = ["online-istikhara", "istikhara-for-marriage", "istikhara-for-love-marriage", "istikhara-for-business-career"];
+
 // the ten service graphics from the WordPress image carousel
 export const serviceGraphics = [
   { src: "/uploads/2021/07/istikharatoday.com.webp?v=3", alt: "Online istikhara with istikharatoday.com" },

@@ -7,7 +7,9 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container f-grid">
         <div className="f-brand">
-          <img src={site.logo} alt="istikharatoday.com logo" width={96} height={96} loading="lazy" />
+          <img src={site.logo} alt="istikharatoday.com logo" width={72} height={72} loading="lazy" />
+          <p className="f-name">Istikhara Today</p>
+          <p className="f-about">Religious guidance by phone and WhatsApp, with no guaranteed outcomes.</p>
           <p className="urdu f-urdu" lang="ur" dir="rtl">{site.taglineUrdu}</p>
         </div>
         <nav aria-label="Services">

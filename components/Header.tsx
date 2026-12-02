@@ -6,22 +6,17 @@ import { contactSlug, servicePages, site } from "@/lib/content";
 export default function Header() {
   return (
     <header className="site-header">
-      <div className="topbar">
-        <div className="container topbar-inner">
-          <span lang="ur" dir="rtl" className="urdu">{site.taglineUrdu}</span>
-          <a href={site.callHref}>Contact for Istikhara</a>
-        </div>
-      </div>
       <div className="container header-inner">
         <Link href="/" className="brand">
-          <img src={site.logo} alt="" width={52} height={52} />
+          <img src={site.logo} alt="" width={44} height={44} />
           <span>
-            Istikhara<small>{site.name}</small>
+            Istikhara Today
+            <small lang="ur" className="urdu">{site.taglineUrdu}</small>
           </span>
         </Link>
         <CloseMenuOnNavigate />
         <input type="checkbox" id="nav-toggle" className="nav-toggle" aria-label="Toggle menu" />
-        <label htmlFor="nav-toggle" className="burger" aria-hidden="true">☰</label>
+        <label htmlFor="nav-toggle" className="burger" aria-hidden="true"><i /><i /><i /></label>
         <nav aria-label="Main" className="nav-wrap">
           <ul className="nav">
             <li><Link href="/">Home</Link></li>
@@ -33,10 +28,11 @@ export default function Header() {
                 ))}
               </ul>
             </li>
-            <li><Link href="/salat-al-istikhara/">Guide</Link></li>
+            <li><Link href="/salat-al-istikhara/">How to Pray</Link></li>
             <li><Link href="/faq/">FAQ</Link></li>
             <li><Link href="/about/">About</Link></li>
-            <li><Link href={`/${contactSlug}/`}>Contact Us</Link></li>
+            <li><Link href={`/${contactSlug}/`}>Contact</Link></li>
+            <li className="nav-cta"><a className="btn btn-wa" href={site.whatsappHref}>WhatsApp</a></li>
           </ul>
         </nav>
       </div>

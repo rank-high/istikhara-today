@@ -2,8 +2,8 @@
 import Link from "next/link";
 import CtaBand from "./CtaBand";
 import Faq from "./Faq";
-import ServiceGallery from "./ServiceGallery";
-import { servicePages, site } from "@/lib/content";
+import Icon, { serviceIcon } from "./Icons";
+import { featuredSlugs, getPage, servicePages, serviceSummary, site, type Page } from "@/lib/content";
 
 export const homeFaqs: [string, string][] = [
   ["What is online istikhara?", "Guidance by phone or WhatsApp for someone who wants to seek Allah's direction on a decision. We encourage you to pray your own istikhara too."],
@@ -14,76 +14,143 @@ export const homeFaqs: [string, string][] = [
   ["Are results guaranteed?", "No. Outcomes are from Allah, and we do not promise them."],
 ];
 
+const steps = [
+  ["Message or call us", "Use WhatsApp or phone. Ask about timing and any fee before you start."],
+  ["Share your matter", "Explain your decision in Urdu, Roman Urdu or English. Share only what is needed."],
+  ["Receive guidance", "We reply with duas, Islamic advice and practical points to think about."],
+];
+
+const reasons = [
+  ["book", "Sources you can check", "We cite the Quran and Sunnah, and link to the references."],
+  ["shield", "No guarantees, no fear", "We never promise outcomes, predict the future or decide for you."],
+  ["globe", "From anywhere", "Pakistan, the UK, the Gulf, North America: reach us by phone or WhatsApp."],
+];
+
+function TopicCard({ page, big }: { page: Page; big?: boolean }) {
+  return (
+    <Link href={`/${page.slug}/`} className={big ? "topic topic-big" : "topic"}>
+      <span className="topic-icon"><Icon name={serviceIcon[page.slug] ?? "prayer"} /></span>
+      <span className="topic-title">{page.label}</span>
+      <span className="topic-text">{serviceSummary[page.slug]}</span>
+      <span className="topic-more">Read more <Icon name="arrow" /></span>
+    </Link>
+  );
+}
+
 export default function HomeSections() {
+  const featured = featuredSlugs.map(getPage).filter((p): p is Page => Boolean(p));
+  const others = servicePages.filter((p) => !featuredSlugs.includes(p.slug));
   return (
     <>
       <section className="hero">
-        <div className="container hero-inner">
-          <img className="bismillah" src="/uploads/2021/05/bismillah-1.svg" alt="Bismillah ir-Rahman ir-Raheem" width={360} height={90} />
-          <h1>Online Istikhara and Islamic Guidance</h1>
-          <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور اسلامی رہنمائی</p>
-          <p className="hero-lead">
-            Facing a decision or a difficulty? Get religious advice about istikhara and dua by phone or WhatsApp, for
-            Muslims in Pakistan and abroad.
-          </p>
-          <div className="cta-row">
-            <a className="btn" href={site.callHref}>Call Now</a>
-            <a className="btn btn-wa" href={site.whatsappHref}>WhatsApp us</a>
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">Islamic guidance, online</p>
+            <h1>Seek Allah&apos;s guidance before you decide</h1>
+            <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور اسلامی رہنمائی</p>
+            <p className="hero-lead">
+              Learn how to pray istikhara, then ask for religious advice on marriage, family, work and other choices.
+              By phone or WhatsApp, in Urdu or English.
+            </p>
+            <div className="cta-row">
+              <a className="btn btn-wa btn-lg" href={site.whatsappHref}>Message on WhatsApp</a>
+              <a className="btn btn-outline btn-lg" href={site.callHref}><Icon name="phone" /> Call now</a>
+            </div>
+            <ul className="trust">
+              <li>Urdu, Roman Urdu and English</li>
+              <li>Quran and Sunnah sources</li>
+              <li>No guaranteed outcomes</li>
+            </ul>
           </div>
-          <ul className="trust">
-            <li>Urdu, Roman Urdu and English</li>
-            <li>Phone and WhatsApp</li>
-            <li>Quran and Sunnah sources</li>
-            <li>No guaranteed outcomes</li>
-          </ul>
+          <aside className="hero-card" aria-label="The istikhara dua">
+            <img className="bismillah" src="/uploads/2021/05/bismillah-1.svg" alt="Bismillah ir-Rahman ir-Raheem" width={280} height={70} />
+            <p className="hero-card-ar" lang="ar" dir="rtl">اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ</p>
+            <p className="hero-card-en">&ldquo;O Allah, I ask You for what is good by Your knowledge, and for ability by Your power.&rdquo;</p>
+            <p className="hero-card-ref">From the istikhara dua, Sahih al-Bukhari 1162</p>
+            <Link className="btn btn-gold" href="/salat-al-istikhara/">Learn how to pray istikhara</Link>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section pull-up">
+        <div className="container">
+          <div className="topic-grid topic-grid-4">
+            {featured.map((p) => <TopicCard key={p.slug} page={p} big />)}
+          </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="container prose prose-home">
-          <h2>How it works</h2>
-          <ol>
-            <li><strong>Contact us</strong> on WhatsApp or by phone.</li>
-            <li><strong>Share your matter</strong> in Urdu, Roman Urdu or English.</li>
-            <li><strong>Receive guidance</strong>, duas and next steps.</li>
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow-dark">Simple process</p>
+            <h2>How it works</h2>
+          </div>
+          <ol className="steps">
+            {steps.map(([t, d], i) => (
+              <li key={t}>
+                <span className="step-no">{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
           </ol>
-          <h2>What is istikhara?</h2>
-          <p>
-            Istikhara means asking Allah for what is good. It is two rakats of voluntary prayer followed by a dua that the
-            Prophet ﷺ taught his companions. It is not fortune telling. Read{" "}
-            <Link href="/salat-al-istikhara/">how to pray Salat al-Istikhara step by step</Link>.
-          </p>
         </div>
       </section>
 
-      <section className="section alt" id="ourservices">
+      <section className="section section-split alt">
+        <div className="container split">
+          <div>
+            <p className="eyebrow eyebrow-dark">The basics</p>
+            <h2>What is istikhara?</h2>
+            <p>
+              Istikhara means asking Allah for what is good. It is two rakats of voluntary prayer followed by a dua that the
+              Prophet ﷺ taught his companions. It is not fortune telling, and it does not reveal the unseen.
+            </p>
+            <p>You do not need a dream for it to count. Pray, gather facts, ask wise people and then decide.</p>
+            <Link className="btn btn-maroon" href="/salat-al-istikhara/">Step-by-step guide</Link>
+          </div>
+          <ul className="check-list">
+            <li>Make wudu and pray two voluntary rakats</li>
+            <li>Recite the istikhara dua and name your matter</li>
+            <li>Consult people who know the situation</li>
+            <li>Choose the option that becomes clear, and trust Allah</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" id="ourservices">
         <div className="container">
-          <h2 className="band-title">Our Services</h2>
-          <div className="svc-cards">
-            {servicePages.map((p) => (
-              <Link key={p.slug} href={`/${p.slug}/`} className="svc-card">
-                <span>{p.label}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
+          <div className="section-head">
+            <p className="eyebrow eyebrow-dark">Guidance by topic</p>
+            <h2>More ways we can help</h2>
+          </div>
+          <div className="topic-grid">
+            {others.map((p) => <TopicCard key={p.slug} page={p} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow-dark">Why Istikhara Today</p>
+            <h2>Clear, honest and respectful</h2>
+          </div>
+          <div className="reasons">
+            {reasons.map(([icon, t, d]) => (
+              <div key={t} className="reason">
+                <span className="topic-icon"><Icon name={icon} /></span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="container">
-          <ServiceGallery />
-        </div>
-      </section>
-
-      <section className="section alt">
-        <div className="container prose prose-home">
-          <h2>Why contact us</h2>
-          <ul>
-            <li>Advice that refers to the Quran and Sunnah.</li>
-            <li>No guarantees, no fear tactics and no decisions made for you.</li>
-            <li>Contact by phone or WhatsApp.</li>
-          </ul>
+        <div className="container faq-wrap">
           <Faq items={homeFaqs} />
         </div>
       </section>
