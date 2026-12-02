@@ -56,19 +56,6 @@ export default function Footer() {
           <p>Copyright © {new Date().getFullYear()} istikharatoday.com</p>
         </div>
       </div>
-
-      <div className="f-disclaimer-bar">
-        <div className="f-disclaimer">
-          <strong>Disclaimer</strong>
-          <p>
-            We respect all religious beliefs and practices and share general religious knowledge only. We make no claims
-            about any outcome, and the views we mention are not endorsements. Please use your own informed judgment, and
-            consult qualified religious leaders on matters of faith and qualified professionals on medical, mental health,
-            legal or financial matters. All payments are final: see our <Link href="/refund-policy/">refund policy</Link>.{" "}
-            <Link href="/disclaimer/">Read the full disclaimer</Link>
-          </p>
-        </div>
-      </div>
     </footer>
   );
 }

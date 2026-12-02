@@ -55,10 +55,11 @@ export default function HomeSections() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Islamic guidance with {site.scholar}</p>
+            <p className="eyebrow">Online Istikhara &amp; Islamic Guidance</p>
             <h1>Seek Allah&apos;s guidance before you decide</h1>
+            <p className="hero-scholar">Scholar {site.scholar}</p>
             <p className="hero-lead">
-              Learn how to pray istikhara, then ask {site.scholar} for religious advice on marriage, family, work and other choices.
+              Learn how to pray istikhara, then consult Scholar {site.scholar} for religious advice on marriage, family, work and other choices.
               By phone or WhatsApp from Pakistan or the UK, in Urdu or English.
             </p>
             <div className="hero-cta-grid">
@@ -68,7 +69,7 @@ export default function HomeSections() {
               <a className="btn btn-outline btn-lg" href={site.callUkHref}><Icon name="phone" /> Call UK</a>
             </div>
             <ul className="trust">
-              <li>Guided by {site.scholar}</li>
+              <li>Scholar {site.scholar}</li>
               <li>Urdu, Roman Urdu and English</li>
               <li>Quran and Sunnah sources</li>
               <li>No guaranteed outcomes</li>
