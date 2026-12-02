@@ -11,9 +11,11 @@ export default function Footer() {
         <div className="f-disclaimer">
           <strong>Disclaimer</strong>
           <p>
-            We offer religious guidance only. No outcome is guaranteed, and we do not predict the future. Our advice does not
-            replace medical, mental health, legal or financial advice. Please consult qualified professionals on those
-            matters. <Link href="/disclaimer/">Read the full disclaimer</Link>
+            We respect all religious beliefs and practices and share general religious knowledge only. We make no claims
+            about any outcome, and the views we mention are not endorsements. Please use your own informed judgment, and
+            consult qualified religious leaders on matters of faith and qualified professionals on medical, mental health,
+            legal or financial matters. All payments are final: see our <Link href="/refund-policy/">refund policy</Link>.{" "}
+            <Link href="/disclaimer/">Read the full disclaimer</Link>
           </p>
         </div>
       </div>

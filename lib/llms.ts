@@ -36,7 +36,7 @@ export function llmsIndex(): string {
 - It gives religious guidance and dua. It does not predict the future and does not guarantee any outcome.
 - It is not medical, mental health, legal or financial advice.
 - Istikhara is a prayer the person with the decision prays themselves; others can advise and make dua.
-- Fees are agreed with the visitor before any service begins. See the refund policy.
+- Fees are told to the visitor before any payment. All payments are final and refunds are not offered (see the refund policy).
 
 ## Guides
 ${guides.map(guideLine).join("\n")}

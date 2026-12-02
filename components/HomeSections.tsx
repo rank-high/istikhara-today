@@ -209,9 +209,10 @@ export default function HomeSections() {
         <div className="container faq-wrap">
           <Faq items={homeFaqs} />
           <p className="note">
-            <strong>Disclaimer:</strong> We offer religious guidance only. No outcome is guaranteed, and we do not predict
-            the future. It does not replace medical, mental health, legal or financial advice. In an emergency, contact your
-            local emergency services. <Link href="/disclaimer/">Read the full disclaimer</Link>
+            <strong>Disclaimer:</strong> We share general religious knowledge only and make no claims about any outcome. The
+            views we mention are not endorsements. Please use your own informed judgment and consult qualified religious
+            leaders or professionals. All payments are final (<Link href="/refund-policy/">refund policy</Link>).{" "}
+            <Link href="/disclaimer/">Read the full disclaimer</Link>
           </p>
         </div>
       </section>

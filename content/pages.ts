@@ -461,33 +461,32 @@ export const pages: Page[] = [
     slug: "refund-policy",
     kind: "info",
     label: "Refund Policy",
-    h1: "Refund Policy",
-    title: "Refund Policy | Istikhara Today",
+    h1: "Refund Policy: All Payments Are Final",
+    title: "Refund Policy: All Payments Are Final | Istikhara Today",
     description:
-      "When a payment for an Istikhara Today consultation can be refunded, when it cannot, and how to ask for a refund by WhatsApp.",
+      "Istikhara Today does not offer refunds. Fees are told to you before you pay, and all payments are final. Read the policy before you pay for a consultation.",
     body: `
-<p>We want you to know what you are paying for before you pay. Last updated: 2 December 2026.</p>
-<h2>Before you pay</h2>
+<p><strong>In short:</strong> we do not offer refunds. Every fee is told to you before you pay, and a payment is final once it is made. Last updated: 2 December 2026.</p>
+<h2>Why we do not refund</h2>
 <ul>
-<li>We tell you the fee, what you will receive and when, before any payment.</li>
-<li>Nothing is charged without your agreement.</li>
-<li>Never send card numbers, passwords or identity documents in a message.</li>
+<li>Our service is religious guidance and advice. Once it has been given, it cannot be taken back.</li>
+<li>We never promise an outcome. Istikhara is a prayer for guidance, and the result is with Allah. An outcome that is not what you hoped for is not a reason for a refund.</li>
+<li>Time is spent on your matter from the moment you ask us to begin.</li>
 </ul>
-<h2>When you can get a refund</h2>
+<h2>What you know before you pay</h2>
 <ul>
-<li>You paid, and we did not reply or give you the guidance within the time we agreed.</li>
-<li>You were charged twice, or the wrong amount.</li>
-<li>You cancel before we have started on your matter.</li>
+<li>We tell you the fee, and what you will receive, before you pay anything.</li>
+<li>Nothing is charged without your agreement. You are free to ask questions or to decide not to proceed before you pay.</li>
+<li>Free guidance is available on this website: read <a href="/salat-al-istikhara/">how to pray istikhara</a> and our <a href="/guides/">guides</a> first if you wish.</li>
 </ul>
-<h2>When a refund is not given</h2>
-<ul>
-<li>Once we have given you guidance or advice, because it cannot be taken back.</li>
-<li>Because the outcome was not what you hoped for. We never promise an outcome, and istikhara is a prayer for guidance.</li>
-</ul>
-<h2>How to ask for a refund</h2>
-<p>Message us on <a href="https://wa.me/923200455167">WhatsApp</a> within 7 days of paying. Include your name, the date and amount you paid, and your payment receipt. We will reply with our decision, and approved refunds go back to the method you paid with.</p>
+<h2>Before you decide to pay</h2>
+<p>Please read this policy, our <a href="/terms/">Terms of Use</a> and our <a href="/disclaimer/">Disclaimer</a>. By paying, you confirm that you understand and accept that all payments are final.</p>
+<h2>Where the law gives you rights</h2>
+<p>This policy does not remove any right you have under the consumer law of your country. If the law where you live requires a refund in your situation, we will follow it.</p>
+<h2>Keep your details safe</h2>
+<p>Never send card numbers, passwords or identity documents in a message. Pay only through the method we give you in the conversation.</p>
 <h2>Questions</h2>
-<p>Read our <a href="/terms/">Terms of Use</a> and <a href="/disclaimer/">Disclaimer</a>, or <a href="/contact/">contact us</a>.</p>`,
+<p>If anything is unclear, <a href="/contact/">contact us</a> before you pay.</p>`,
   },
   {
     slug: "terms",
@@ -502,7 +501,7 @@ export const pages: Page[] = [
 <li>The content is general religious information.</li>
 <li>No result or outcome is guaranteed.</li>
 <li>You remain responsible for your own decisions.</li>
-<li>Agree any fee clearly before a service begins.</li>
+<li>Agree any fee clearly before a service begins. All payments are final, as set out in our <a href="/refund-policy/">refund policy</a>.</li>
 <li>Do not use the service to harm, control or accuse another person.</li>
 </ul>`,
   },
@@ -513,9 +512,18 @@ export const pages: Page[] = [
     h1: "Disclaimer",
     title: "Disclaimer | Istikhara Today",
     description:
-      "Our religious guidance does not replace medical, mental health, legal or financial advice, and no outcome is promised. Read the full disclaimer.",
+      "We share general religious knowledge only and make no claims about any outcome. Views are for information, not endorsement. Read the full disclaimer.",
     body: `
-<p>Guidance on this website and in our messages is religious and general. It is not medical, mental health, legal or financial advice.</p>
-<p>We do not promise healing or any other outcome. In an emergency, or if you are at risk of harm, contact your local emergency services.</p>`,
+<p>Istikhara Today respects all religious beliefs and practices. What we publish and say in our messages is general religious knowledge, shared in good faith from the Quran and Sunnah. It is not a ruling on your own case.</p>
+<h2>No claims about outcomes</h2>
+<p>We make no claim about any specific result. Istikhara and dua are acts of worship, and the outcome is with Allah. We do not predict the future, and we do not promise healing, marriage, work, money or any other outcome.</p>
+<h2>Different views are not endorsements</h2>
+<p>Scholars and schools of thought sometimes differ. Where we mention more than one view, we do so for information. It does not mean that we endorse any one position over another.</p>
+<h2>Use your own informed judgment</h2>
+<p>We encourage you to study, reflect and decide for yourself. Please consult qualified religious leaders on matters of faith, and qualified professionals on medical, mental health, legal and financial matters. Our guidance is never a replacement for them.</p>
+<h2>Payments</h2>
+<p>Any fee is told to you before you pay, and all payments are final. See our <a href="/refund-policy/">refund policy</a>.</p>
+<h2>In an emergency</h2>
+<p>If you or someone else is at risk of harm, contact your local emergency services straight away.</p>`,
   },
 ];
