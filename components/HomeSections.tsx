@@ -58,14 +58,13 @@ export default function HomeSections() {
           <div className="hero-copy">
             <p className="eyebrow">Islamic guidance with {site.scholar}</p>
             <h1>Seek Allah&apos;s guidance before you decide</h1>
-            <p className="urdu hero-urdu" lang="ur" dir="rtl">آن لائن استخارہ اور اسلامی رہنمائی</p>
             <p className="hero-lead">
               Learn how to pray istikhara, then ask {site.scholar} for religious advice on marriage, family, work and other choices.
               By phone or WhatsApp from Pakistan or the UK, in Urdu or English.
             </p>
-            <div className="cta-row">
-              <a className="btn btn-wa btn-lg" href={site.whatsappHref}>WhatsApp PK</a>
-              <a className="btn btn-gold btn-lg" href={site.whatsappUkHref}>WhatsApp UK</a>
+            <div className="hero-cta-grid">
+              <a className="btn btn-wa btn-lg" href={site.whatsappHref}><Icon name="chat" /> WhatsApp PK</a>
+              <a className="btn btn-gold btn-lg" href={site.whatsappUkHref}><Icon name="chat" /> WhatsApp UK</a>
               <a className="btn btn-outline btn-lg" href={site.callHref}><Icon name="phone" /> Call PK</a>
               <a className="btn btn-outline btn-lg" href={site.callUkHref}><Icon name="phone" /> Call UK</a>
             </div>
