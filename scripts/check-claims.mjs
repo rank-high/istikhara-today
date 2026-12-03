@@ -6,10 +6,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const files = ["content/pages.ts", "content/guides.ts", "lib/content.ts", "lib/llms.ts"]
+const files = ["lib/content.ts", "lib/llms.ts"]
   .map((f) => path.join(root, f))
   .concat(
-    ["components", "app"].flatMap((dir) => {
+    ["content", "components", "app"].flatMap((dir) => {
       const walk = (d) =>
         fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
           const p = path.join(d, e.name);

@@ -1,5 +1,7 @@
 // Guides (blog). Each guide is one page at /guides/<slug>/. Categories are hub pages at /guides/<category>/.
 // Original wording, written for this site. Sources are cited where a ruling or hadith is mentioned.
+import { guidesExtra1 } from "./guides-extra-1";
+import { guidesExtra2 } from "./guides-extra-2";
 
 export type Category = {
   slug: string;
@@ -63,9 +65,25 @@ export const categories: Category[] = [
     intro: "Guidance online can help, and it can also be misused. These guides help you tell the difference.",
     service: "islamic-consultation",
   },
+  {
+    slug: "qurani-wazaif-and-duas",
+    label: "Qurani Wazaif & Duas",
+    h1: "Qurani Wazaif, Masnoon Duas and Daily Prayers",
+    description: "Sourced Qurani wazaif, Tahajjud, Salat al-Hajah, Ayat al-Kursi, and morning-evening adhkar from the Quran and authentic Sunnah.",
+    intro: "Authentic daily Quran recitation, Prophetic duas and voluntary prayers—explained cleanly with primary sources and zero unverified claims.",
+    service: "wazaif-and-duas",
+  },
+  {
+    slug: "rohani-care-and-ruqyah",
+    label: "Rohani Care & Ruqyah",
+    h1: "Rohani Ilaj, Self-Ruqyah and Spiritual Peace",
+    description: "Sunnah spiritual care (rohani ilaj), self-ruqyah at home, and Prophetic duas for anxiety and shifa alongside proper medical care.",
+    intro: "Calm, authentic Islamic spiritual care rooted in the Quran and Sunnah—supporting peace of heart alongside licensed medical and practical care.",
+    service: "quran-and-dua-guidance",
+  },
 ];
 
-export const guides: Guide[] = [
+const coreGuides: Guide[] = [
   /* ------------------------------------------------------------ istikhara basics */
   {
     slug: "what-is-istikhara",
@@ -499,6 +517,8 @@ export const guides: Guide[] = [
   },
 ];
 
+export const guides: Guide[] = [...coreGuides, ...guidesExtra1, ...guidesExtra2];
+
 // Most useful guides, linked from every page sidebar to spread internal links.
 export const popularSlugs = [
   "what-is-istikhara",
@@ -513,65 +533,75 @@ export const popularGuides = (exclude?: string) =>
 const SERVICE_GUIDES: Record<string, string[]> = {
   "online-istikhara": [
     "what-is-istikhara",
+    "how-many-days-to-pray-istikhara",
+    "istikhara-during-menstruation",
     "can-someone-else-do-istikhara-for-you",
-    "how-to-choose-a-trustworthy-online-istikhara-service",
-    "do-you-need-a-dream-after-istikhara",
   ],
   "istikhara-for-marriage": [
     "istikhara-between-two-proposals",
     "questions-to-ask-before-accepting-a-rishta",
+    "duas-for-good-rishta-and-spouse",
     "what-to-do-when-istikhara-result-is-unclear",
   ],
   "istikhara-for-love-marriage": [
+    "pasand-ki-shadi-convincing-parents-halal-way",
     "questions-to-ask-before-accepting-a-rishta",
     "istikhara-between-two-proposals",
     "istikhara-vs-dua-vs-mashwara",
   ],
   "istikhara-for-business-career": [
-    "what-to-do-when-istikhara-result-is-unclear",
+    "istikhara-for-job-and-study-abroad",
+    "istikhara-for-business-and-property",
+    "qurani-duas-for-rizq-and-debt-relief",
     "istikhara-vs-dua-vs-mashwara",
-    "best-time-for-istikhara",
   ],
   "quran-and-dua-guidance": [
-    "how-istikhara-dua-word-by-word",
-    "best-time-for-istikhara",
-    "is-istikhara-sunnah-or-wajib",
+    "rohani-ilaj-in-islam-sunnah-guide",
+    "how-to-do-self-ruqyah-at-home",
+    "ayat-al-kursi-and-four-quls-routine",
+    "duas-for-anxiety-and-peace-of-heart",
   ],
   "waiting-for-a-rishta": [
+    "duas-for-good-rishta-and-spouse",
     "questions-to-ask-before-accepting-a-rishta",
     "what-to-do-when-istikhara-result-is-unclear",
-    "do-you-need-a-dream-after-istikhara",
+    "best-times-for-dua-in-islam",
   ],
   "marriage-guidance": [
+    "duas-for-husband-wife-love-and-harmony",
+    "resolving-family-disputes-islamic-way",
+    "duas-for-anxiety-and-peace-of-heart",
     "istikhara-vs-dua-vs-mashwara",
-    "questions-to-ask-before-accepting-a-rishta",
-    "can-someone-else-do-istikhara-for-you",
   ],
   "family-disputes": [
+    "resolving-family-disputes-islamic-way",
+    "duas-for-husband-wife-love-and-harmony",
     "istikhara-vs-dua-vs-mashwara",
-    "can-someone-else-do-istikhara-for-you",
-    "how-to-choose-a-trustworthy-online-istikhara-service",
+    "rohani-ilaj-in-islam-sunnah-guide",
   ],
   "wazaif-and-duas": [
-    "how-istikhara-dua-word-by-word",
-    "is-istikhara-sunnah-or-wajib",
-    "best-time-for-istikhara",
+    "what-is-a-wazifa-in-islam",
+    "surah-yaseen-waqiah-mulk-daily-routine",
+    "qurani-duas-for-rizq-and-debt-relief",
+    "short-morning-evening-adhkar-list",
   ],
   "islamic-consultation": [
     "how-to-choose-a-trustworthy-online-istikhara-service",
     "istikhara-vs-dua-vs-mashwara",
+    "rohani-ilaj-in-islam-sunnah-guide",
     "can-someone-else-do-istikhara-for-you",
   ],
   "salat-al-istikhara": [
     "how-istikhara-dua-word-by-word",
+    "how-many-days-to-pray-istikhara",
     "best-time-for-istikhara",
-    "is-istikhara-sunnah-or-wajib",
-    "do-you-need-a-dream-after-istikhara",
+    "istikhara-during-menstruation",
   ],
   "how-it-works": [
     "can-someone-else-do-istikhara-for-you",
     "how-to-choose-a-trustworthy-online-istikhara-service",
     "what-is-istikhara",
+    "rohani-ilaj-in-islam-sunnah-guide",
   ],
 };
 
