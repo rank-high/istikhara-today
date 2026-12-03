@@ -3,6 +3,11 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Pure static site: block any leftover or probed PHP files (prevents compromised-site flags)
+<FilesMatch "\.ph(p[0-9]?|tml)$">
+Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # force https and canonical non-www host
