@@ -6,6 +6,7 @@ import Icon, { serviceIcon } from "./Icons";
 import GuideCard from "./GuideCard";
 import ServiceGallery from "./ServiceGallery";
 import Reviews from "./Reviews";
+import IstikharaForm from "./IstikharaForm";
 import { guides } from "@/content/guides";
 import { featuredSlugs, getPage, servicePages, serviceSummary, site, type Page } from "@/lib/content";
 
@@ -192,6 +193,19 @@ export default function HomeSections() {
         <div className="container">
           <h2 className="line-title">Our Featured Services</h2>
           <ServiceGallery />
+        </div>
+      </section>
+
+      <section className="section section-cream" id="istikhara-form">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow-dark">Direct WhatsApp Request</p>
+            <h2>Online Istikhara Form</h2>
+            <p>Fill in your details below and submit straight to our Pakistan or UK WhatsApp office.</p>
+          </div>
+          <div className="ist-card">
+            <IstikharaForm />
+          </div>
         </div>
       </section>
 

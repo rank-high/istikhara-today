@@ -6,6 +6,7 @@ import JsonLd from "./JsonLd";
 import PageBody from "./PageBody";
 import Icon from "./Icons";
 import GuideCard from "./GuideCard";
+import IstikharaForm from "./IstikharaForm";
 import { guidesFor, popularGuides } from "@/content/guides";
 import { getPage, servicePages, site, whatsappFor, whatsappUkFor, type Page } from "@/lib/content";
 
@@ -49,8 +50,17 @@ function schema(page: Page) {
   return { "@graph": graph };
 }
 
+const FORM_TOPIC_BY_SLUG: Record<string, string> = {
+  "online-istikhara": "Online Istikhara (General Decision)",
+  "istikhara-for-marriage": "Marriage / Rishta Proposal",
+  "istikhara-for-love-marriage": "Love Marriage (Pasand ki Shadi)",
+  "istikhara-for-business-career": "Business, Job or Career",
+  contact: "Online Istikhara (General Decision)",
+};
+
 export default function PageView({ page }: { page: Page }) {
   const related = (page.related ?? []).map(getPage).filter((p): p is Page => Boolean(p));
+  const formTopic = FORM_TOPIC_BY_SLUG[page.slug];
   return (
     <>
       <JsonLd data={schema(page)} />
@@ -70,6 +80,13 @@ export default function PageView({ page }: { page: Page }) {
             <img src={page.image.src} alt={page.image.alt} width={page.image.size} height={page.image.size} fetchPriority="high" decoding="async" />
           )}
           <PageBody html={page.body} path={`/${page.slug}/`} />
+          {formTopic && (
+            <section className="ist-card ist-card-inline" id="istikhara-form" aria-label="Online Istikhara Form">
+              <h2>Submit Your Istikhara Request via WhatsApp</h2>
+              <p>Complete this short form to open WhatsApp with your details ready to send to {site.scholar}.</p>
+              <IstikharaForm defaultTopic={formTopic} compact />
+            </section>
+          )}
           {page.kind === "service" && (
             <div className="inline-cta">
               <div>

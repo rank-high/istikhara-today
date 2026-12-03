@@ -534,3 +534,80 @@ p { margin: 0 0 1em; }
   .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .cookie-btn { width: 100%; padding: .5rem .75rem; }
 }
+
+/* Online Istikhara WhatsApp submission form */
+.ist-card {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.ist-card-inline {
+  max-width: none;
+  margin: 1.75rem 0;
+  padding: 1.5rem;
+  background: var(--cream);
+}
+.ist-card-inline h2 { margin-top: 0; font-size: 1.35rem; }
+.ist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ist-field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.ist-field-full { grid-column: 1 / -1; }
+.ist-field span {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+.ist-field small { font-weight: 400; color: var(--muted); }
+.ist-field input,
+.ist-field select,
+.ist-field textarea {
+  width: 100%;
+  padding: .7rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: .98rem;
+}
+.ist-field input:focus,
+.ist-field select:focus,
+.ist-field textarea:focus {
+  outline: 0;
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(78, 3, 3, .12);
+}
+.ist-actions { margin-top: 1.15rem; }
+.ist-actions button { cursor: pointer; }
+.ist-note,
+.ist-status {
+  margin: .9rem 0 0;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ist-status {
+  padding: .75rem 1rem;
+  background: #eef8f1;
+  border: 1px solid #b7e2c4;
+  border-radius: 12px;
+  color: #164e2a;
+}
+.ist-status a { color: #124022; font-weight: 700; }
+@media (max-width: 640px) {
+  .ist-card { padding: 1.25rem; }
+  .ist-grid { grid-template-columns: 1fr; }
+  .ist-actions { flex-direction: column; }
+  .ist-actions button { width: 100%; }
+}
