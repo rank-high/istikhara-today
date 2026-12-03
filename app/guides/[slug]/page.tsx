@@ -139,7 +139,7 @@ function GuideView({ guide }: { guide: Guide }) {
           <div className="pg-card">
             <h2>Our services</h2>
             <ul className="pg-links">
-              {servicePages.slice(0, 5).map((p) => (
+              {servicePages.map((p) => (
                 <li key={p.slug}><Link href={`/${p.slug}/`}>{p.label}</Link></li>
               ))}
             </ul>

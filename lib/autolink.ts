@@ -7,6 +7,14 @@ const RULES: Rule[] = [
   { re: /\b(?:Salat al-Istikhara|how to pray istikhara)\b/i, href: "/salat-al-istikhara/" },
   { re: /\bistikhara dua\b/i, href: "/guides/how-istikhara-dua-word-by-word/" },
   { re: /\bwhat is istikhara\b/i, href: "/guides/what-is-istikhara/" },
+  { re: /\b(?:best time for istikhara|best time to pray istikhara|forbidden prayer times?)\b/i, href: "/guides/best-time-for-istikhara/" },
+  { re: /\b(?:sunnah or wajib|istikhara is sunnah)\b/i, href: "/guides/is-istikhara-sunnah-or-wajib/" },
+  { re: /\b(?:someone else do istikhara|istikhara on (?:your|someone'?s) behalf)\b/i, href: "/guides/can-someone-else-do-istikhara-for-you/" },
+  { re: /\b(?:dream after istikhara|see a dream|green or white dream)\b/i, href: "/guides/do-you-need-a-dream-after-istikhara/" },
+  { re: /\b(?:result is unclear|istikhara result|still feel unsure)\b/i, href: "/guides/what-to-do-when-istikhara-result-is-unclear/" },
+  { re: /\b(?:two proposals|between two rishtas|comparing two proposals)\b/i, href: "/guides/istikhara-between-two-proposals/" },
+  { re: /\b(?:before accepting a rishta|questions to ask)\b/i, href: "/guides/questions-to-ask-before-accepting-a-rishta/" },
+  { re: /\b(?:trustworthy online istikhara|choose an online istikhara)\b/i, href: "/guides/how-to-choose-a-trustworthy-online-istikhara-service/" },
   { re: /\bmashwara\b/i, href: "/guides/istikhara-vs-dua-vs-mashwara/" },
   { re: /\blove marriage\b/i, href: "/istikhara-for-love-marriage/" },
   { re: /\bonline istikhara\b/i, href: "/online-istikhara/" },
@@ -17,10 +25,13 @@ const RULES: Rule[] = [
   { re: /\b(?:Ayat al-Kursi|Quran recitation)\b/i, href: "/quran-and-dua-guidance/" },
   { re: /\bmarried life\b/i, href: "/marriage-guidance/" },
   { re: /\bwaiting for (?:a|the right) rishta\b/i, href: "/waiting-for-a-rishta/" },
+  { re: /\bIslamic consultation\b/i, href: "/islamic-consultation/" },
+  { re: /\bhow (?:it|our guidance) works\b/i, href: "/how-it-works/" },
+  { re: /\bfrequently asked questions\b/i, href: "/faq/" },
 ];
 
 const SKIP = new Set(["a", "h1", "h2", "h3", "h4", "h5", "h6", "script", "style", "button", "summary"]);
-const MAX_LINKS = 5;
+const MAX_LINKS = 6;
 
 export function autolink(html: string, selfPath: string): string {
   const used = new Set<string>();

@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "check:claims": "node scripts/check-claims.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "prebuild": "node scripts/check-claims.mjs",
     "build": "next build",
+    "postbuild": "node scripts/check-links.mjs",
     "start": "next start",
     "lint": "eslint"
   },

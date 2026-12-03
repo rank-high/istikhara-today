@@ -509,7 +509,77 @@ export const popularSlugs = [
 export const popularGuides = (exclude?: string) =>
   popularSlugs.filter((s) => s !== exclude).map((s) => guides.find((g) => g.slug === s)).filter((g): g is Guide => Boolean(g));
 
+// Curated topic-to-guide mapping so every service and core info page links to relevant guides.
+const SERVICE_GUIDES: Record<string, string[]> = {
+  "online-istikhara": [
+    "what-is-istikhara",
+    "can-someone-else-do-istikhara-for-you",
+    "how-to-choose-a-trustworthy-online-istikhara-service",
+    "do-you-need-a-dream-after-istikhara",
+  ],
+  "istikhara-for-marriage": [
+    "istikhara-between-two-proposals",
+    "questions-to-ask-before-accepting-a-rishta",
+    "what-to-do-when-istikhara-result-is-unclear",
+  ],
+  "istikhara-for-love-marriage": [
+    "questions-to-ask-before-accepting-a-rishta",
+    "istikhara-between-two-proposals",
+    "istikhara-vs-dua-vs-mashwara",
+  ],
+  "istikhara-for-business-career": [
+    "what-to-do-when-istikhara-result-is-unclear",
+    "istikhara-vs-dua-vs-mashwara",
+    "best-time-for-istikhara",
+  ],
+  "quran-and-dua-guidance": [
+    "how-istikhara-dua-word-by-word",
+    "best-time-for-istikhara",
+    "is-istikhara-sunnah-or-wajib",
+  ],
+  "waiting-for-a-rishta": [
+    "questions-to-ask-before-accepting-a-rishta",
+    "what-to-do-when-istikhara-result-is-unclear",
+    "do-you-need-a-dream-after-istikhara",
+  ],
+  "marriage-guidance": [
+    "istikhara-vs-dua-vs-mashwara",
+    "questions-to-ask-before-accepting-a-rishta",
+    "can-someone-else-do-istikhara-for-you",
+  ],
+  "family-disputes": [
+    "istikhara-vs-dua-vs-mashwara",
+    "can-someone-else-do-istikhara-for-you",
+    "how-to-choose-a-trustworthy-online-istikhara-service",
+  ],
+  "wazaif-and-duas": [
+    "how-istikhara-dua-word-by-word",
+    "is-istikhara-sunnah-or-wajib",
+    "best-time-for-istikhara",
+  ],
+  "islamic-consultation": [
+    "how-to-choose-a-trustworthy-online-istikhara-service",
+    "istikhara-vs-dua-vs-mashwara",
+    "can-someone-else-do-istikhara-for-you",
+  ],
+  "salat-al-istikhara": [
+    "how-istikhara-dua-word-by-word",
+    "best-time-for-istikhara",
+    "is-istikhara-sunnah-or-wajib",
+    "do-you-need-a-dream-after-istikhara",
+  ],
+  "how-it-works": [
+    "can-someone-else-do-istikhara-for-you",
+    "how-to-choose-a-trustworthy-online-istikhara-service",
+    "what-is-istikhara",
+  ],
+};
+
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
 export const guidesIn = (category: string) => guides.filter((g) => g.category === category);
-export const guidesFor = (service: string) => guides.filter((g) => g.service === service);
+export const guidesFor = (service: string) => {
+  const mapped = SERVICE_GUIDES[service];
+  if (mapped) return mapped.map(getGuide).filter((g): g is Guide => Boolean(g));
+  return guides.filter((g) => g.service === service);
+};
