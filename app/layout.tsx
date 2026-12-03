@@ -24,7 +24,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Online Istikhara and Islamic Guidance | Istikhara Today",
   description: "Online istikhara and Islamic guidance by phone and WhatsApp.",
-  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
