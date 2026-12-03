@@ -5,6 +5,7 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import CookieBanner from "@/components/CookieBanner";
 import { site } from "@/lib/content";
 
 // Only the Latin fonts are preloaded. The Arabic and Urdu faces are large (the Urdu one is about 240 KB), so they
@@ -52,15 +53,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-P3W5R3DD"
-        />
-        <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+var c = null;
+try { c = localStorage.getItem('cookie-consent-v1'); } catch (e) {}
+var s = c === 'accepted' ? 'granted' : 'denied';
+gtag('consent', 'default', {
+  analytics_storage: s,
+  ad_storage: s,
+  ad_user_data: s,
+  ad_personalization: s,
+  functionality_storage: 'granted',
+  security_storage: 'granted',
+  wait_for_update: 500
+});
 gtag('js', new Date());`,
           }}
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P3W5R3DD"
         />
       </head>
       <body>
@@ -70,6 +83,7 @@ gtag('js', new Date());`,
         <main id="main">{children}</main>
         <Footer />
         <FloatingContact />
+        <CookieBanner />
       </body>
     </html>
   );
