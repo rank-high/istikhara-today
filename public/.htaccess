@@ -23,6 +23,7 @@ RewriteRule ^about-us/?$ /about/ [L,R=301]
 RewriteRule ^(contact-for-istikhara|contact-us)/?$ /contact/ [L,R=301]
 RewriteRule ^husband-wife-problems/?$ /marriage-guidance/ [L,R=301]
 RewriteRule ^rishta-mein-rukawat/?$ /waiting-for-a-rishta/ [L,R=301]
+RewriteRule ^blog/?$ /guides/ [L,R=301]
 # old WordPress home slug
 RewriteRule ^get-no-1-online-istikhara-service-in-the-uk-istikhara-uk/?$ / [L,R=301]
 </IfModule>

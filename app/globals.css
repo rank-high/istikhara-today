@@ -87,7 +87,7 @@ p { margin: 0 0 1em; }
 .nav .nav-cta .btn-wa:hover { background: var(--wa-dark); }
 .nav .nav-cta .btn-gold { color: var(--maroon-dark); }
 .nav .nav-cta .btn-gold:hover { background: #ece46a; }
-.has-sub > span::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: .5rem; }
+.has-sub > span::after, .has-sub > a::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: .5rem; }
 .sub { list-style: none; margin: 0; padding: .6rem; position: absolute; top: 100%; left: 0; min-width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); display: none; }
 .sub a { font-weight: 500; }
 .has-sub:hover .sub, .has-sub:focus-within .sub { display: block; }
@@ -114,7 +114,7 @@ p { margin: 0 0 1em; }
   .nav .sub a.sub-link { padding: .5rem .4rem; border-bottom: 0; min-height: 52px; }
   .nav .nav-cta { margin: .8rem 0 0; }
   .nav .nav-cta a { justify-content: center; min-height: 52px; border: 0; }
-  .has-sub > span::after { display: none; }
+  .has-sub > span::after, .has-sub > a::after { display: none; }
   .brand small { display: none; }
 }
 

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import CloseMenuOnNavigate from "./CloseMenuOnNavigate";
 import Icon, { serviceIcon } from "./Icons";
+import { categories } from "@/content/guides";
 import { contactSlug, servicePages, serviceSummary, site } from "@/lib/content";
 
 export default function Header() {
@@ -36,7 +37,15 @@ export default function Header() {
               </ul>
             </li>
             <li><Link href="/salat-al-istikhara/">How to Pray</Link></li>
-            <li><Link href="/guides/">Guides</Link></li>
+            <li className="has-sub">
+              <Link href="/guides/">Blog</Link>
+              <ul className="sub">
+                <li><Link href="/guides/">All Blog Posts</Link></li>
+                {categories.map((c) => (
+                  <li key={c.slug}><Link href={`/guides/${c.slug}/`}>{c.label}</Link></li>
+                ))}
+              </ul>
+            </li>
             <li><Link href="/faq/">FAQ</Link></li>
             <li><Link href="/about/">About</Link></li>
             <li><Link href={`/${contactSlug}/`}>Contact</Link></li>

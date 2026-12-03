@@ -37,7 +37,7 @@ export default function Footer() {
             <li><Link href="/about/">About Us</Link></li>
             <li><Link href="/how-it-works/">How It Works</Link></li>
             <li><Link href="/salat-al-istikhara/">How to Pray Istikhara</Link></li>
-            <li><Link href="/guides/">Guides</Link></li>
+            <li><Link href="/guides/">Blog &amp; Guides</Link></li>
             <li><Link href="/faq/">FAQ</Link></li>
             <li><Link href="/privacy/">Privacy Policy</Link></li>
             <li><Link href="/terms/">Terms of Use</Link></li>
