@@ -24,6 +24,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Online Istikhara and Islamic Guidance | Istikhara Today",
   description: "Online istikhara and Islamic guidance by phone and WhatsApp.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
