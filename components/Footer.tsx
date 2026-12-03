@@ -44,6 +44,7 @@ export default function Footer() {
             <li><Link href="/refund-policy/">Refund Policy</Link></li>
             <li><Link href="/disclaimer/">Disclaimer</Link></li>
             <li><Link href={`/${contactSlug}/`}>Contact Us</Link></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
           </ul>
         </nav>
         <div className="f-form">

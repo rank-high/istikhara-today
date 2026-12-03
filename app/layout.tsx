@@ -50,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${heading.variable} ${body.variable} ${naskh.variable} ${nastaliq.variable}`}>
       <head>
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-P3W5R3DD"

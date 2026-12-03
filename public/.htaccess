@@ -5,9 +5,13 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
-# force https
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# force https and canonical non-www host
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.istikharatoday\.com$ [NC]
+RewriteRule ^ https://istikharatoday.com%{REQUEST_URI} [L,R=301]
+# canonicalize /index.html to /
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
 # old banner file name
 RewriteRule ^uploads/2021/07/istikhara.uk.webp$ /uploads/2021/07/istikharatoday.com.webp [R=301,L]
 # withdrawn banners
@@ -42,6 +46,13 @@ Header set Cache-Control "public, max-age=15552000"
 <FilesMatch "\.(html|txt|xml)$">
 Header set Cache-Control "public, max-age=0, must-revalidate"
 </FilesMatch>
+# Explicitly allow search engine indexing on HTML pages (keep 404 out of index)
+<FilesMatch "\.html$">
+Header always set X-Robots-Tag "index, follow"
+</FilesMatch>
+<Files "404.html">
+Header always set X-Robots-Tag "noindex, nofollow"
+</Files>
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
