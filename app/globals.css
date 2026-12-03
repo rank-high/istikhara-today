@@ -433,6 +433,7 @@ p { margin: 0 0 1em; }
 .guide-desc { color: var(--muted); font-size: .93rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .guide-meta { font-size: .82rem; color: var(--gold-deep); font-weight: 600; }
 .guide-byline { margin: .4rem 0 0; color: #e8d8c0; font-size: .92rem; }
+.guide-byline a { color: var(--gold); text-underline-offset: 2px; }
 .short-answer { background: var(--cream); border-left: 4px solid var(--gold-deep); border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; font-size: 1.05rem; max-width: 68ch; }
 .guides-all { text-align: center; margin-top: 1.6rem; }
 .prose .tbl { overflow-x: auto; }

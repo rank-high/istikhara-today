@@ -29,7 +29,7 @@ export const pages: Page[] = [
     label: "Online Istikhara",
     h1: "Online Istikhara: Guidance as You Make a Decision",
     urdu: "آن لائن استخارہ",
-    title: "Online Istikhara Service for Your Decisions | Istikhara Today",
+    title: "Online Istikhara Service & Guidance | Istikhara Today",
     description:
       "Online istikhara guidance for marriage, work, family and other decisions. Learn what istikhara is, what to send us and how to get started on WhatsApp.",
     image: img("07/istikharatoday.com.webp?v=3", "Online istikhara guidance for home, marriage and job decisions"),
@@ -75,7 +75,7 @@ export const pages: Page[] = [
     label: "Istikhara for Marriage",
     h1: "Istikhara for Marriage and Rishta Proposals",
     urdu: "شادی کے لیے استخارہ",
-    title: "Istikhara for Marriage and Rishta Decisions | Istikhara Today",
+    title: "Istikhara for Marriage & Rishta Guidance | Istikhara Today",
     description:
       "Deciding on a rishta? Learn how istikhara for marriage works, what details to share, how to weigh the outcome and what to do when family members disagree.",
     body: `
@@ -225,7 +225,7 @@ export const pages: Page[] = [
     urdu: "ازدواجی زندگی میں رہنمائی",
     title: "Marriage Guidance in Islam: Calmer Homes | Istikhara Today",
     description:
-      "Islamic guidance for couples: common causes of disagreement, duas for love and mercy, calmer conversations and ways to handle in-law tension. No outcome is promised.",
+      "Islamic guidance for couples: common causes of disagreement, duas for love and mercy, calmer conversations and handling in-law tension. No outcome is promised.",
     image: img("07/istikhara-home-problems-01.webp?v=3", "Istikhara guidance for family and home decisions"),
     body: `
 <p>Every marriage has disagreements. What matters is how you handle them. Islam places love and mercy at the heart of marriage (${ayah("30:21")}).</p>
@@ -408,19 +408,22 @@ export const pages: Page[] = [
     kind: "info",
     label: "About Us",
     h1: "About Istikhara Today",
-    title: "About Us | Istikhara Today",
+    title: "About Istikhara Today & Scholar Haider Shah",
     description:
       "Istikhara Today offers online istikhara guidance, dua guidance and Islamic consultation by phone and WhatsApp. Read what we do and what we avoid.",
     body: `
 <p>Istikhara Today, led by Islamic scholar <strong>Haider Shah</strong>, helps people seek guidance through istikhara, dua and Islamic advice, wherever they live.</p>
 <p>We serve individuals and families from our offices in <strong>Lahore, Pakistan</strong> and <strong>Manchester, United Kingdom</strong>, as well as online worldwide by phone and WhatsApp.</p>
-<h2>What we stand for</h2>
+<h2 id="scholar">Scholar Haider Shah &amp; our approach</h2>
+<p>Every guide and consultation at Istikhara Today is reviewed under the supervision of <strong>Haider Shah</strong>. Our approach combines authentic references from the Quran and Sunnah (such as Sahih al-Bukhari for Salat al-Istikhara) with calm, practical consultation (<em>mashwara</em>) so you can weigh marriage, family, career and study decisions clearly.</p>
+<h2>Editorial &amp; ethical standards</h2>
 <ul>
-<li>Guidance based on the Quran and Sunnah, with sources where we quote them.</li>
-<li>No guarantees and no fear-based pressure.</li>
-<li>Respect for your right to decide.</li>
+<li><strong>Primary Islamic sources:</strong> We cite the Quran and authentic Hadith collections wherever we quote a prayer, dua or ruling.</li>
+<li><strong>Honest boundaries:</strong> We make no claim about any future outcome and never use fear-based pressure, occult claims or superstitious promises.</li>
+<li><strong>Respect for your agency:</strong> Istikhara is an act of worship whose outcome rests with Allah alone. You remain free to make your own informed decision alongside family advice and professional medical, legal or financial counsel where needed.</li>
+<li><strong>Clear communication:</strong> We respond in English, Urdu and Roman Urdu, and confirm timing and any applicable fee before any consultation begins.</li>
 </ul>
-<p>Read our <a href="/disclaimer/">disclaimer</a> to understand the limits of this service.</p>`,
+<p>Read our <a href="/how-it-works/">how it works</a> guide, explore our <a href="/guides/">istikhara guides</a>, or review our <a href="/disclaimer/">disclaimer</a> to understand the limits of religious guidance.</p>`,
     related: ["how-it-works", "contact"],
   },
   {
@@ -513,7 +516,7 @@ export const pages: Page[] = [
     kind: "info",
     label: "Disclaimer",
     h1: "Disclaimer",
-    title: "Disclaimer | Istikhara Today",
+    title: "Religious Guidance Disclaimer | Istikhara Today",
     description:
       "We share general religious knowledge only and make no claims about any outcome. Views are for information, not endorsement. Read the full disclaimer.",
     body: `

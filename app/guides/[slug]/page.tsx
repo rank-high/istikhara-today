@@ -17,7 +17,8 @@ export function generateStaticParams() {
   return [...categories.map((c) => ({ slug: c.slug })), ...guides.map((g) => ({ slug: g.slug }))];
 }
 
-const fullTitle = (t: string) => (t.length > 52 ? t : `${t} | ${site.brand}`);
+const fullTitle = (t: string) => (t.length > 42 ? t : `${t} | ${site.brand}`);
+const defaultOgImage = `${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`;
 
 export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -28,7 +29,21 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
       title: { absolute: fullTitle(guide.title) },
       description: guide.description,
       alternates: { canonical: `/guides/${guide.slug}/` },
-      openGraph: { title: guide.title, description: guide.description, url: `/guides/${guide.slug}/`, siteName: site.brand, type: "article", modifiedTime: guide.updated },
+      openGraph: {
+        title: guide.title,
+        description: guide.description,
+        url: `/guides/${guide.slug}/`,
+        siteName: site.brand,
+        type: "article",
+        modifiedTime: guide.updated,
+        images: [defaultOgImage],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: guide.title,
+        description: guide.description,
+        images: [defaultOgImage],
+      },
     };
   }
   if (cat) {
@@ -36,7 +51,8 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
       title: { absolute: fullTitle(cat.h1) },
       description: cat.description,
       alternates: { canonical: `/guides/${cat.slug}/` },
-      openGraph: { title: cat.h1, description: cat.description, url: `/guides/${cat.slug}/`, siteName: site.brand, type: "website" },
+      openGraph: { title: cat.h1, description: cat.description, url: `/guides/${cat.slug}/`, siteName: site.brand, type: "website", images: [defaultOgImage] },
+      twitter: { card: "summary_large_image", title: cat.h1, description: cat.description, images: [defaultOgImage] },
     };
   }
   return {};
@@ -63,11 +79,18 @@ function GuideView({ guide }: { guide: Guide }) {
       "@type": "Article",
       headline: guide.h1,
       description: guide.description,
+      image: defaultOgImage,
       mainEntityOfPage: url,
       datePublished: guide.updated,
       dateModified: guide.updated,
       inLanguage: "en",
-      author: { "@type": "Person", name: site.scholar },
+      author: {
+        "@type": "Person",
+        "@id": `${site.url}/about/#scholar`,
+        name: site.scholar,
+        jobTitle: "Islamic Scholar",
+        url: `${site.url}/about/#scholar`,
+      },
       publisher: { "@id": `${site.url}/#org` },
     },
   ];
@@ -87,7 +110,9 @@ function GuideView({ guide }: { guide: Guide }) {
             {cat && (<> <span aria-hidden="true">/</span> <Link href={`/guides/${cat.slug}/`}>{cat.label}</Link></>)}
           </nav>
           <h1>{guide.h1}</h1>
-          <p className="guide-byline">Updated {date(guide.updated)} · {guide.minutes} min read · {site.scholar}, {site.brand}</p>
+          <p className="guide-byline">
+            Updated {date(guide.updated)} · {guide.minutes} min read · <Link href="/about/#scholar">{site.scholar}</Link>, {site.brand}
+          </p>
         </div>
       </section>
 

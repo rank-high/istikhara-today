@@ -9,7 +9,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand">
-          <img src={site.logo} alt="" width={44} height={44} />
+          <img src={site.logo} alt="" aria-hidden="true" width={44} height={44} fetchPriority="high" />
           <span>Istikhara Today</span>
         </Link>
         <CloseMenuOnNavigate />

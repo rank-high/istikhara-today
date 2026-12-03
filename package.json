@@ -6,6 +6,7 @@
     "dev": "next dev",
     "check:claims": "node scripts/check-claims.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "prebuild": "node scripts/check-claims.mjs",
     "build": "next build",
     "postbuild": "node scripts/check-links.mjs",

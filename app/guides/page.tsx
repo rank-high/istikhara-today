@@ -6,15 +6,17 @@ import JsonLd from "@/components/JsonLd";
 import { categories, guides, guidesIn } from "@/content/guides";
 import { site } from "@/lib/content";
 
-const title = "Istikhara Guides: Method, Dua, Results and Marriage | Istikhara Today";
+const title = "Istikhara Guides: Method, Dua & Results | Istikhara Today";
 const description =
   "Plain-language guides on istikhara: how to pray it, the dua explained, timing, dreams and results, marriage proposals and choosing online guidance.";
+const ogImage = `${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/guides/" },
-  openGraph: { title, description, url: "/guides/", siteName: site.brand, type: "website" },
+  openGraph: { title, description, url: "/guides/", siteName: site.brand, type: "website", images: [ogImage] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
 export default function GuidesHome() {

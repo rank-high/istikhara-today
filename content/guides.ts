@@ -42,8 +42,8 @@ export const categories: Category[] = [
   {
     slug: "istikhara-results",
     label: "Results and Signs",
-    h1: "Understanding Istikhara Results: Dreams, Signs and Next Steps",
-    description: "What to expect after istikhara, whether a dream is needed, and what to do when the answer feels unclear.",
+    h1: "Istikhara Results: Dreams, Signs and Next Steps",
+    description: "What to expect after praying istikhara: whether a dream is required, how ease and obstacles appear, and what to do when results feel unclear.",
     intro: "People often worry about how to read an istikhara result. These guides separate what the Sunnah says from common myths.",
     service: "online-istikhara",
   },
@@ -59,7 +59,7 @@ export const categories: Category[] = [
     slug: "online-guidance",
     label: "Online Guidance",
     h1: "Online Istikhara and Islamic Guidance: What to Know",
-    description: "How to judge an online istikhara service, how it should work, and how it differs from dua and consultation.",
+    description: "How to judge a trustworthy online istikhara service, how ethical Islamic consultation works, and how istikhara differs from dua and mashwara.",
     intro: "Guidance online can help, and it can also be misused. These guides help you tell the difference.",
     service: "islamic-consultation",
   },
@@ -117,7 +117,7 @@ export const guides: Guide[] = [
   {
     slug: "how-istikhara-dua-word-by-word",
     category: "istikhara-basics",
-    title: "The Istikhara Dua Word by Word: Arabic, Transliteration, Meaning",
+    title: "Istikhara Dua Word by Word: Arabic, Meaning & Audio",
     h1: "The Istikhara Dua Explained Phrase by Phrase",
     description:
       "Read the istikhara dua in Arabic with transliteration and a phrase by phrase explanation, so you understand what you are asking for.",
@@ -229,7 +229,7 @@ export const guides: Guide[] = [
   {
     slug: "can-someone-else-do-istikhara-for-you",
     category: "istikhara-basics",
-    title: "Can Someone Else Do Istikhara for You? Parents, Scholars, Online",
+    title: "Can Someone Else Do Istikhara for You? Scholars & Rules",
     h1: "Can Someone Else Pray Istikhara on Your Behalf?",
     description:
       "The Sunnah is to pray istikhara yourself. Learn how parents, scholars and online guidance can help without replacing your own prayer.",
@@ -338,7 +338,7 @@ export const guides: Guide[] = [
     title: "Two Good Proposals, One Decision: Using Istikhara Wisely",
     h1: "Choosing Between Two Marriage Proposals",
     description:
-      "How to use istikhara, consultation and clear criteria when you have two proposals and cannot decide.",
+      "How to use istikhara, trusted mashwara consultation and practical compatibility criteria when choosing between two marriage proposals.",
     updated: "2026-12-02",
     minutes: 5,
     answer:

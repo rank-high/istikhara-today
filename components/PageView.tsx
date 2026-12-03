@@ -23,6 +23,23 @@ function schema(page: Page) {
   if (page.kind === "service") {
     graph.push({ "@type": "Service", name: page.label, description: page.description, url, provider: { "@id": `${site.url}/#org` } });
   }
+  if (page.slug === "about") {
+    graph.push(
+      { "@type": "AboutPage", name: page.h1, description: page.description, url, mainEntity: { "@id": `${site.url}/#org` } },
+      {
+        "@type": "Person",
+        "@id": `${site.url}/about/#scholar`,
+        name: site.scholar,
+        jobTitle: "Islamic Scholar",
+        url: `${site.url}/about/#scholar`,
+        worksFor: { "@id": `${site.url}/#org` },
+        knowsAbout: ["Salat al-Istikhara", "Islamic Consultation", "Marriage Guidance", "Quran and Sunnah Duas"],
+      },
+    );
+  }
+  if (page.slug === "contact") {
+    graph.push({ "@type": "ContactPage", name: page.h1, description: page.description, url, mainEntity: { "@id": `${site.url}/#org` } });
+  }
   if (page.faqs) {
     graph.push({
       "@type": "FAQPage",
@@ -50,7 +67,7 @@ export default function PageView({ page }: { page: Page }) {
       <div className="container pg-layout">
         <article className="prose">
           {page.image && (
-            <img src={page.image.src} alt={page.image.alt} width={page.image.size} height={page.image.size} decoding="async" />
+            <img src={page.image.src} alt={page.image.alt} width={page.image.size} height={page.image.size} fetchPriority="high" decoding="async" />
           )}
           <PageBody html={page.body} path={`/${page.slug}/`} />
           {page.kind === "service" && (

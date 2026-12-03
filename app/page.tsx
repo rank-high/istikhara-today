@@ -25,10 +25,22 @@ export default function Home() {
               "@id": `${site.url}/#org`,
               name: site.brand,
               url: `${site.url}/`,
-              logo: `${site.url}${site.logo}`,
-              founder: { "@type": "Person", name: site.scholar },
+              logo: {
+                "@type": "ImageObject",
+                url: `${site.url}${site.logo}`,
+                width: 512,
+                height: 512,
+              },
+              founder: {
+                "@type": "Person",
+                "@id": `${site.url}/about/#scholar`,
+                name: site.scholar,
+                jobTitle: "Islamic Scholar",
+                url: `${site.url}/about/#scholar`,
+              },
               telephone: "+923029290111",
               areaServed: "Worldwide",
+              knowsAbout: ["Salat al-Istikhara", "Islamic Consultation", "Marriage Guidance", "Quran and Sunnah Duas"],
               address: [
                 { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
                 { "@type": "PostalAddress", addressLocality: "Manchester", addressCountry: "GB" },
@@ -38,7 +50,7 @@ export default function Home() {
                 { "@type": "ContactPoint", contactType: "customer support", telephone: "+447865735327", areaServed: "GB", availableLanguage: ["Urdu", "English"] },
               ],
             },
-            { "@type": "WebSite", name: site.brand, url: `${site.url}/` },
+            { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.brand, url: `${site.url}/`, inLanguage: "en", publisher: { "@id": `${site.url}/#org` } },
             { "@type": "FAQPage", mainEntity: homeFaqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
           ],
         }}

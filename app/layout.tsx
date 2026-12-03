@@ -25,6 +25,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Online Istikhara and Islamic Guidance | Istikhara Today",
   description: "Online istikhara and Islamic guidance by phone and WhatsApp.",
+  openGraph: {
+    siteName: site.brand,
+    locale: "en_GB",
+    type: "website",
+    images: [{ url: `${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`, width: 1200, height: 630, alt: "Istikhara Today — Online Istikhara and Islamic Guidance" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [`${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`],
+  },
   robots: {
     index: true,
     follow: true,
