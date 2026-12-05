@@ -13,6 +13,10 @@ export default function QuickContactForm({ pkNumber, ukNumber }: { pkNumber: str
     const country = String(f.get("country") ?? "").trim();
     const message = String(f.get("message") ?? "").trim();
     const text = `Assalamu alaikum, my name is ${name}${country ? ` (${country})` : ""}. ${message}`;
+    // For GTM. Never add the name, country or message here.
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: "contact_form_submit", contact_office: number === ukNumber ? "uk" : "pk" });
+    }
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     setSent(true);
   }

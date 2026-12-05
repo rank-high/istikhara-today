@@ -213,7 +213,8 @@ p { margin: 0 0 1em; }
 .announce-dot { display: inline-block; width: 9px; height: 9px; margin-right: .6rem; border-radius: 50%; background: var(--wa-dark); animation: ping 1.8s infinite; }
 .announce button { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--maroon-dark); font-size: 1.6rem; cursor: pointer; line-height: 1; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(23,138,69,.7); } 70%, 100% { box-shadow: 0 0 0 10px rgba(23,138,69,0); } }
-@media (max-width: 520px) { .announce { font-size: .85rem; } }
+/* Phones: the bottom contact bar already offers WhatsApp, so the notice only takes up space. */
+@media (max-width: 640px) { .announce { display: none; } }
 
 /* pulse on the main WhatsApp buttons */
 /* Animates opacity of a pseudo-element (composited on the GPU) instead of box-shadow, which repaints every frame. */
@@ -529,10 +530,12 @@ p { margin: 0 0 1em; }
     right: 12px;
     width: auto;
     bottom: calc(74px + env(safe-area-inset-bottom));
-    padding: 1rem 1.05rem;
+    padding: .7rem .8rem;
   }
+  .cookie-title { display: none; }
+  .cookie-text { margin-bottom: .55rem; font-size: .8rem; line-height: 1.4; }
   .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .cookie-btn { width: 100%; padding: .5rem .75rem; }
+  .cookie-btn { width: 100%; padding: .4rem .75rem; }
 }
 
 /* Online Istikhara WhatsApp submission form */

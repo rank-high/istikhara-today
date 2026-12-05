@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import CookieBanner from "@/components/CookieBanner";
-import { site } from "@/lib/content";
+import { shareImage, site } from "@/lib/content";
 
 // Only the Latin fonts are preloaded. The Arabic and Urdu faces are large (the Urdu one is about 240 KB), so they
 // load on demand when a page actually shows that script, with a system fallback in the meantime.
@@ -29,11 +29,11 @@ export const metadata: Metadata = {
     siteName: site.brand,
     locale: "en_GB",
     type: "website",
-    images: [{ url: `${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`, width: 1200, height: 630, alt: "Istikhara Today — Online Istikhara and Islamic Guidance" }],
+    images: [{ url: `${site.url}${shareImage}`, width: 1200, height: 630, alt: "Istikhara Today — Online Istikhara and Islamic Guidance" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: [`${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`],
+    images: [`${site.url}${shareImage}`],
   },
   robots: {
     index: true,

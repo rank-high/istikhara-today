@@ -8,8 +8,9 @@ const LEGAL_SLUGS = new Set(["privacy", "refund-policy", "terms", "disclaimer"])
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestGuideDate = guides.reduce((latest, g) => (g.updated > latest ? g.updated : latest), "2026-12-03");
-  const buildDate = new Date().toISOString().split("T")[0];
-  const siteLastMod = buildDate > latestGuideDate ? buildDate : latestGuideDate;
+  // Stored dates, not the build date, so a redeploy does not make every page look changed.
+  // The home page lists services and guides, so it follows the newest of them.
+  const siteLastMod = allPages.reduce((latest, p) => (p.updated > latest ? p.updated : latest), latestGuideDate);
 
   const home: MetadataRoute.Sitemap = [
     {
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const isService = p.kind === "service";
     return {
       url: `${site.url}/${p.slug}/`,
-      lastModified: siteLastMod,
+      lastModified: p.updated,
       changeFrequency: isLegal ? "yearly" : "monthly",
       priority: isService ? 0.9 : isLegal ? 0.3 : 0.8,
     };

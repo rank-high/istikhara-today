@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageView from "@/components/PageView";
-import { allPages, getPage, site } from "@/lib/content";
+import { allPages, getPage, shareImage, site } from "@/lib/content";
 
 export const dynamicParams = false;
 
@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const { slug } = await params;
   const page = getPage(slug);
   if (!page) return {};
-  const image = page.image?.src ?? "/uploads/2021/07/istikharatoday.com.webp?v=3";
+  // The square collage does not work as a link preview, so those pages use the wide share image.
+  const image = page.image && !page.image.src.includes("/istikharatoday.com.webp") ? page.image.src : shareImage;
   return {
     title: page.title,
     description: page.description,

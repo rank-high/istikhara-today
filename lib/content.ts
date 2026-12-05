@@ -2,6 +2,9 @@ import { pages, type Page } from "@/content/pages";
 
 export type { Page };
 
+// 1200 x 630 link preview image.
+export const shareImage = "/uploads/share-istikhara-today.jpg";
+
 export const site = {
   name: "istikharatoday.com",
   tagline: "Online Istikhara and Islamic Guidance",

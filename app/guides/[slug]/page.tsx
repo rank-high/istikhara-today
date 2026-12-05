@@ -8,7 +8,7 @@ import Icon from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import PageBody from "@/components/PageBody";
 import { categories, getCategory, getGuide, guides, guidesIn, popularGuides, type Guide } from "@/content/guides";
-import { getPage, servicePages, site, whatsappFor } from "@/lib/content";
+import { getPage, servicePages, shareImage, site, whatsappFor } from "@/lib/content";
 
 export const dynamicParams = false;
 
@@ -18,7 +18,7 @@ export function generateStaticParams() {
 }
 
 const fullTitle = (t: string) => (t.length > 42 ? t : `${t} | ${site.brand}`);
-const defaultOgImage = `${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`;
+const defaultOgImage = `${site.url}${shareImage}`;
 
 export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const { slug } = await params;

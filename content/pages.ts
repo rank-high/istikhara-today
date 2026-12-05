@@ -3,6 +3,7 @@
 export type Page = {
   slug: string;
   kind: "service" | "info";
+  updated: string; // YYYY-MM-DD; change only when this page's content changes (sitemap lastmod)
   label: string; // menu and link text
   h1: string;
   urdu?: string;
@@ -25,6 +26,7 @@ export const pages: Page[] = [
   /* ---------------------------------------------------------------- services */
   {
     slug: "online-istikhara",
+    updated: "2026-12-03",
     kind: "service",
     label: "Online Istikhara",
     h1: "Online Istikhara: Guidance as You Make a Decision",
@@ -71,6 +73,7 @@ export const pages: Page[] = [
   },
   {
     slug: "istikhara-for-marriage",
+    updated: "2026-12-03",
     kind: "service",
     label: "Istikhara for Marriage",
     h1: "Istikhara for Marriage and Rishta Proposals",
@@ -104,6 +107,7 @@ export const pages: Page[] = [
   },
   {
     slug: "istikhara-for-love-marriage",
+    updated: "2026-12-02",
     kind: "service",
     label: "Istikhara for Love Marriage",
     h1: "Istikhara for a Love Marriage, Done the Halal Way",
@@ -137,6 +141,7 @@ export const pages: Page[] = [
   },
   {
     slug: "istikhara-for-business-career",
+    updated: "2026-12-02",
     kind: "service",
     label: "Business and Career Istikhara",
     h1: "Istikhara for Career, Business and Money Choices",
@@ -165,6 +170,7 @@ export const pages: Page[] = [
   },
   {
     slug: "quran-and-dua-guidance",
+    updated: "2026-11-30",
     kind: "service",
     label: "Quran and Dua Guidance",
     h1: "Guidance on Quran Recitation and Daily Duas",
@@ -193,6 +199,7 @@ export const pages: Page[] = [
   },
   {
     slug: "waiting-for-a-rishta",
+    updated: "2026-12-02",
     kind: "service",
     label: "Waiting for a Rishta",
     h1: "Waiting for the Right Rishta: Patience, Dua and Practical Steps",
@@ -219,6 +226,7 @@ export const pages: Page[] = [
   },
   {
     slug: "marriage-guidance",
+    updated: "2026-12-03",
     kind: "service",
     label: "Marriage Guidance",
     h1: "Islamic Guidance for Marriage Difficulties",
@@ -248,6 +256,7 @@ export const pages: Page[] = [
   },
   {
     slug: "family-disputes",
+    updated: "2026-12-02",
     kind: "service",
     label: "Family Disputes",
     h1: "Family Disagreements: An Islamic Approach",
@@ -276,6 +285,7 @@ export const pages: Page[] = [
   },
   {
     slug: "wazaif-and-duas",
+    updated: "2026-12-02",
     kind: "service",
     label: "Wazaif and Duas",
     h1: "Wazaif and Duas for Everyday Life",
@@ -302,6 +312,7 @@ export const pages: Page[] = [
   },
   {
     slug: "islamic-consultation",
+    updated: "2026-12-02",
     kind: "service",
     label: "Islamic Consultation",
     h1: "Talk Through Your Matter Online",
@@ -325,6 +336,7 @@ export const pages: Page[] = [
   /* ---------------------------------------------------------------- guide and trust pages */
   {
     slug: "salat-al-istikhara",
+    updated: "2026-11-30",
     kind: "info",
     label: "How to Pray Istikhara",
     h1: "How to Pray Salat al-Istikhara Step by Step",
@@ -368,6 +380,7 @@ export const pages: Page[] = [
   },
   {
     slug: "how-it-works",
+    updated: "2026-11-30",
     kind: "info",
     label: "How It Works",
     h1: "How to Get Istikhara Guidance From Us",
@@ -387,6 +400,7 @@ export const pages: Page[] = [
   },
   {
     slug: "faq",
+    updated: "2026-12-05",
     kind: "info",
     label: "FAQ",
     h1: "Istikhara: Common Questions",
@@ -405,6 +419,7 @@ export const pages: Page[] = [
   },
   {
     slug: "about",
+    updated: "2026-12-03",
     kind: "info",
     label: "About Us",
     h1: "About Istikhara Today",
@@ -428,6 +443,7 @@ export const pages: Page[] = [
   },
   {
     slug: "contact",
+    updated: "2026-12-05",
     kind: "info",
     label: "Contact Us",
     h1: "Contact Us for Istikhara",
@@ -448,6 +464,7 @@ export const pages: Page[] = [
   },
   {
     slug: "privacy",
+    updated: "2026-12-05",
     kind: "info",
     label: "Privacy Policy",
     h1: "Privacy Policy",
@@ -465,6 +482,7 @@ export const pages: Page[] = [
   },
   {
     slug: "refund-policy",
+    updated: "2026-12-02",
     kind: "info",
     label: "Refund Policy",
     h1: "Refund Policy: All Payments Are Final",
@@ -496,6 +514,7 @@ export const pages: Page[] = [
   },
   {
     slug: "terms",
+    updated: "2026-12-02",
     kind: "info",
     label: "Terms of Use",
     h1: "Terms of Use",
@@ -513,6 +532,7 @@ export const pages: Page[] = [
   },
   {
     slug: "disclaimer",
+    updated: "2026-12-03",
     kind: "info",
     label: "Disclaimer",
     h1: "Disclaimer",

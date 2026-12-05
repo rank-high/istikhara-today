@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HomeSections, { homeFaqs } from "@/components/HomeSections";
 import JsonLd from "@/components/JsonLd";
-import { site } from "@/lib/content";
+import { shareImage, site } from "@/lib/content";
 
 const title = "Online Istikhara and Islamic Guidance | Istikhara Today";
 const description =
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: site.brand, type: "website", images: [`${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`] },
+  openGraph: { title, description, url: "/", siteName: site.brand, type: "website", images: [`${site.url}${shareImage}`] },
 };
 
 export default function Home() {

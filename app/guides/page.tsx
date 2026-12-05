@@ -4,12 +4,12 @@ import CtaBand from "@/components/CtaBand";
 import GuideCard from "@/components/GuideCard";
 import JsonLd from "@/components/JsonLd";
 import { categories, guides, guidesIn } from "@/content/guides";
-import { site } from "@/lib/content";
+import { shareImage, site } from "@/lib/content";
 
 const title = "Istikhara Guides: Method, Dua & Results | Istikhara Today";
 const description =
   "Plain-language guides on istikhara: how to pray it, the dua explained, timing, dreams and results, marriage proposals and choosing online guidance.";
-const ogImage = `${site.url}/uploads/2021/07/istikharatoday.com.webp?v=3`;
+const ogImage = `${site.url}${shareImage}`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
