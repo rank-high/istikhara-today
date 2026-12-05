@@ -14,7 +14,7 @@ export const site = {
   callHref: "tel:+923029290111",
   whatsappHref: "https://wa.me/923029290111",
   addressPk: "Lahore, Pakistan",
-  phoneUk: "+44 7865 735327",
+  phoneUk: "07865 735327",
   phoneUkLocal: "07865 735327",
   phoneUkRaw: "447865735327",
   callUkHref: "tel:+447865735327",

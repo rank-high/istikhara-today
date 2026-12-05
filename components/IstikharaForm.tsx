@@ -29,7 +29,7 @@ export default function IstikharaForm({ defaultTopic, compact = false }: Props) 
     const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const isUk = submitter?.dataset.office === "uk";
     const targetNumber = isUk ? site.phoneUkRaw : site.phoneRaw;
-    const office = isUk ? "UK (+44 7865 735327)" : "Pakistan (+92 302 9290111)";
+    const office = isUk ? "UK (07865 735327)" : "Pakistan (+92 302 9290111)";
 
     const f = new FormData(e.currentTarget);
     const name = String(f.get("name") ?? "").trim();
