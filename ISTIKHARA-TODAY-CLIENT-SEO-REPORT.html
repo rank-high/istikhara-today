@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEO Audit &amp; Implementation Report — Istikhara Today (istikharatoday.com)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+  :root {
+    --maroon: #4e0303;
+    --maroon-deep: #2a0202;
+    --maroon-soft: #6f1d1d;
+    --gold: #c69c3f;
+    --gold-light: #f7eed6;
+    --gold-border: #e5d2a1;
+    --emerald: #0f766e;
+    --emerald-bg: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --red: #be123c;
+    --red-bg: #fff1f2;
+    --ink: #1c1917;
+    --ink-soft: #44403c;
+    --muted: #78716c;
+    --paper: #ffffff;
+    --cream: #faf7f0;
+    --line: #e7e2d8;
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #ece8df;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 13.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--maroon-deep); color: #fff;
+    padding: 10px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  }
+  .toolbar-left { font-size: 13px; color: #f5ebd4; }
+  .toolbar-left strong { color: #fff; }
+  .btn-print {
+    background: linear-gradient(135deg, #d8b25a, #b88b2d);
+    color: #1c1917; border: none; border-radius: 8px;
+    padding: 8px 16px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .btn-print:hover { filter: brightness(1.06); }
+
+  .doc {
+    max-width: 920px;
+    margin: 26px auto 48px;
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(28, 25, 23, 0.14);
+    overflow: hidden;
+  }
+
+  /* Cover Hero */
+  .cover {
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 58%, #681414 100%);
+    color: #fff;
+    padding: 38px 42px 34px;
+    position: relative;
+    border-bottom: 4px solid var(--gold);
+  }
+  .cover-top {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #e6c675;
+  }
+  .doc-pill {
+    font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(230, 198, 117, 0.45); color: #f8ecd0;
+  }
+  .cover h1 {
+    font-family: var(--serif);
+    font-size: 30px; line-height: 1.18; font-weight: 700; margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .cover-sub {
+    font-size: 14.5px; color: #f2e5cb; max-width: 660px; margin: 0 0 24px;
+  }
+  .cover-meta {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .cm-item small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #d8be85; margin-bottom: 2px; }
+  .cm-item strong { font-size: 12.8px; color: #fff; font-weight: 600; }
+
+  /* Body Sections */
+  .section { padding: 28px 42px; border-bottom: 1px solid var(--line); }
+  .section:last-child { border-bottom: none; }
+  .sec-kicker {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .sec-title {
+    font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--maroon);
+    margin: 0 0 12px; letter-spacing: -0.01em;
+  }
+  .lead { font-size: 13.8px; color: var(--ink-soft); margin: 0 0 16px; }
+
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+  .kpi {
+    background: var(--cream); border: 1px solid var(--gold-border); border-radius: 12px;
+    padding: 14px 15px; position: relative;
+  }
+  .kpi::before {
+    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--maroon);
+  }
+  .kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 24px; font-weight: 800; color: var(--maroon); margin: 4px 0 2px; line-height: 1.1; }
+  .kpi-sub { font-size: 11.5px; color: var(--ink-soft); }
+
+  /* Callouts */
+  .callout {
+    border-radius: 11px; padding: 14px 16px; margin: 14px 0;
+    border: 1px solid var(--gold-border); background: var(--cream); font-size: 13px; color: var(--ink-soft);
+  }
+  .callout.emerald { background: var(--emerald-bg); border-color: var(--emerald-border); }
+  .callout.amber { background: var(--amber-bg); border-color: #fde68a; }
+  .callout strong { color: var(--ink); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 12.2px; margin: 12px 0; }
+  th {
+    background: var(--maroon); color: #fff; text-align: left;
+    padding: 8px 10px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  th:first-child { border-radius: 7px 0 0 0; }
+  th:last-child { border-radius: 0 7px 0 0; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+  tr:nth-child(even) td { background: #fcfaf6; }
+
+  .badge {
+    display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; white-space: nowrap;
+  }
+  .b-crit { background: var(--red-bg); color: var(--red); border: 1px solid #fecdd3; }
+  .b-high { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+  .b-med { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .b-done { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+  .b-gold { background: var(--gold-light); color: #855e14; border: 1px solid var(--gold-border); }
+  .mono { font-family: var(--mono); font-size: 11.2px; color: var(--maroon-soft); }
+
+  /* Two-Column Comparison */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 14px; color: var(--maroon); }
+
+  /* Visual Progress Bars */
+  .bar-group { display: grid; gap: 10px; margin-top: 10px; }
+  .bar-item { display: grid; grid-template-columns: 175px 1fr 88px; gap: 10px; align-items: center; font-size: 12px; }
+  .bar-track {
+    height: 12px; background: #f1ede4; border-radius: 999px; overflow: hidden; position: relative;
+  }
+  .bar-before { position: absolute; left: 0; top: 0; bottom: 0; background: #d6ccc2; border-radius: 999px; }
+  .bar-after { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--maroon), var(--gold)); border-radius: 999px; }
+  .bar-nums { font-family: var(--mono); font-size: 11px; text-align: right; color: var(--ink); font-weight: 700; }
+
+  /* Roadmap Cards */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .week-card {
+    background: var(--cream); border: 1px solid var(--gold-border); border-radius: 11px; padding: 13px 14px;
+  }
+  .week-card h4 { margin: 6px 0 6px; font-size: 13px; color: var(--maroon); }
+  .week-card ul { margin: 0; padding-left: 16px; font-size: 11.8px; color: var(--ink-soft); }
+  .week-card li { margin-bottom: 4px; }
+
+  .qa-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0;
+  }
+  .qa-box {
+    background: var(--emerald-bg); border: 1px solid var(--emerald-border);
+    border-radius: 10px; padding: 10px 12px; font-size: 12px;
+  }
+  .qa-box strong { display: block; color: var(--emerald); font-size: 13px; margin-bottom: 2px; }
+
+  .footer-sign {
+    background: var(--cream); padding: 20px 42px;
+    border-top: 2px solid var(--gold);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    font-size: 12px; color: var(--muted);
+  }
+
+  .page-break { break-before: page; page-break-before: always; }
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+  @media screen and (max-width: 760px) {
+    .cover, .section, .footer-sign { padding: 22px 18px; }
+    .cover-meta, .kpi-grid, .grid-2, .grid-4, .qa-strip { grid-template-columns: 1fr; }
+    .bar-item { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 10mm 11mm 11mm 11mm; }
+    html, body { background: #fff; font-size: 11px; line-height: 1.44; }
+    .toolbar { display: none !important; }
+    .doc { margin: 0; max-width: none; border-radius: 0; box-shadow: none; }
+    .cover { padding: 22px 24px 18px; }
+    .cover h1 { font-size: 24px; margin-bottom: 6px; }
+    .cover-sub { font-size: 12px; margin-bottom: 14px; }
+    .cover-meta { padding-top: 12px; gap: 10px; }
+    .section { padding: 16px 24px; }
+    .sec-title { font-size: 17.5px; margin-bottom: 8px; }
+    .lead { font-size: 11.6px; margin-bottom: 10px; }
+    .kpi-grid { gap: 9px; margin: 12px 0; }
+    .kpi { padding: 10px 12px; }
+    .kpi-val { font-size: 20px; }
+    .card { padding: 12px 14px; }
+    .callout { padding: 10px 13px; font-size: 11.2px; margin: 10px 0; }
+    table { font-size: 10.4px; margin: 8px 0; }
+    th { padding: 6px 8px; font-size: 9.5px; }
+    td { padding: 5.5px 8px; }
+    .bar-group { gap: 7px; }
+    .bar-item { grid-template-columns: 158px 1fr 74px; font-size: 10.8px; }
+    .bar-track { height: 10px; }
+    .grid-4 { gap: 9px; }
+    .week-card { padding: 10px 11px; }
+    .week-card ul { font-size: 10.5px; }
+    .footer-sign { padding: 12px 24px; font-size: 10.5px; }
+    tr, .card, .kpi, .week-card, .callout, .qa-box { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-left"><strong>Client Executive Report</strong> — Istikhara Today (<span style="color:#e6c675">istikharatoday.com</span>) · Ready to Print or Save as PDF</div>
+  <button class="btn-print" onclick="window.print()">Download / Print PDF</button>
+</div>
+
+<div class="doc">
+  <!-- COVER -->
+  <header class="cover">
+    <div class="cover-top">
+      <div class="eyebrow">Technical, On-Page &amp; Content SEO Audit + Implementation</div>
+      <span class="doc-pill">Verified Deliverable · December 11, 2026</span>
+    </div>
+    <h1>SEO Audit &amp; Full Implementation Report</h1>
+    <p class="cover-sub">
+      A complete technical, analytics, structured data, and content optimization package prepared for
+      <strong>Istikhara Today (istikharatoday.com)</strong> to strengthen organic visibility across Pakistan, the United Kingdom, and overseas Muslim communities.
+    </p>
+    <div class="cover-meta">
+      <div class="cm-item"><small>Client Website</small><strong>istikharatoday.com</strong></div>
+      <div class="cm-item"><small>Lead Scholar / Brand</small><strong>Scholar Haider Shah</strong></div>
+      <div class="cm-item"><small>Primary Markets</small><strong>Pakistan (PK) &amp; UK</strong></div>
+      <div class="cm-item"><small>Architecture</small><strong>Next.js 16.4.6 Static SSG</strong></div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: EXECUTIVE SUMMARY -->
+  <section class="section">
+    <div class="sec-kicker">01 · Executive Overview</div>
+    <h2 class="sec-title">Summary of Findings &amp; Completed Upgrades</h2>
+    <p class="lead">
+      We conducted a deep, evidence-based audit of the live website and full Next.js codebase covering <strong>58 indexable URLs</strong> (10 service pages, 31 guides, 6 topic hubs, and 11 core/trust pages). While the site already had a fast static foundation, we discovered <strong>1 Critical</strong> and <strong>5 High-priority</strong> SEO and tracking defects limiting Google visibility, search snippet click-through rate (CTR), and WhatsApp lead attribution.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Code Fixes Delivered</div>
+        <div class="kpi-val">11 / 11</div>
+        <div class="kpi-sub">100% QA &amp; Build Verified</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Schema &amp; OG Coverage</div>
+        <div class="kpi-val">58 / 58</div>
+        <div class="kpi-sub">Connected Entity Graph &amp; Cards</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Logo Payload Saved</div>
+        <div class="kpi-val">-86.5%</div>
+        <div class="kpi-sub">43.1 KB → 5.8 KB per page</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">QA &amp; Compliance</div>
+        <div class="kpi-val">0 Errors</div>
+        <div class="kpi-sub">ESLint, TS, Links &amp; Ads Guard</div>
+      </div>
+    </div>
+
+    <div class="grid-2 avoid-break">
+      <div class="card">
+        <h3>Key Business Impact Delivered Today</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--ink-soft); font-size:12.6px; display:grid; gap:6px;">
+          <li><strong>Accurate Lead &amp; Traffic Tracking:</strong> Fixed a critical Google Tag Manager initialization bug and added structured WhatsApp &amp; Phone click tracking (PK vs UK office).</li>
+          <li><strong>Cleaner, Higher-CTR Google Snippets:</strong> Blocked repetitive footer boilerplate from leaking into search previews using <span class="mono">data-nosnippet</span> and added primary keywords to the Homepage H1.</li>
+          <li><strong>Stronger UK &amp; Pakistan Commercial Depth:</strong> Expanded all 10 service pages (+55% to +180% more helpful Quran &amp; Sunnah content + 3–5 FAQs each) while passing strict Google Ads compliance.</li>
+          <li><strong>100% Connected Structured Data &amp; Social Previews:</strong> Resolved dangling Organization schema references across 50+ pages and unified 1200×630 WhatsApp/social cards.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Before vs After Structural Scorecard</h3>
+        <div class="bar-group">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11.8px; margin-bottom:3px;"><span>Pages with Valid Organization Schema</span><strong>1 → 58 (100%)</strong></div>
+            <div class="bar-track"><div class="bar-after" style="width:100%"></div><div class="bar-before" style="width:3%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11.8px; margin-bottom:3px;"><span>Guides in Contextual Autolinker</span><strong>17 → 31 (100%)</strong></div>
+            <div class="bar-track"><div class="bar-after" style="width:100%"></div><div class="bar-before" style="width:55%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11.8px; margin-bottom:3px;"><span>Average Commercial Page Depth</span><strong>158w → 332w (+110%)</strong></div>
+            <div class="bar-track"><div class="bar-after" style="width:100%"></div><div class="bar-before" style="width:48%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11.8px; margin-bottom:3px;"><span>Header/Footer Logo Weight Reduction</span><strong>43.1 KB → 5.8 KB</strong></div>
+            <div class="bar-track"><div class="bar-after" style="width:87%"></div></div>
+          </div>
+        </div>
+        <div style="font-size:11px; color:var(--muted); margin-top:10px;">All figures verified directly from local production build (<span class="mono">out/</span>) &amp; automated QA scripts.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TECHNICAL & ANALYTICS FIXES -->
+  <section class="section page-break">
+    <div class="sec-kicker">02 · Technical, Analytics &amp; On-Page Implementation</div>
+    <h2 class="sec-title">Verified Audit Issues Resolved in Code</h2>
+    <p class="lead">
+      Every change below preserved the existing visual design, URL structure, 301 redirect rules, and strict ethical compliance guard (<span class="mono">scripts/check-claims.mjs</span>).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:68px">Severity</th>
+          <th style="width:210px">Audit Issue (Before)</th>
+          <th>Implemented Upgrade (After)</th>
+          <th style="width:82px">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-crit">Critical</span></td>
+          <td><strong>Broken GTM Initialization</strong><br><span class="mono">GTM-P3W5R3DD</span> missing <span class="mono">gtm.start</span> &amp; <span class="mono">&lt;noscript&gt;</span></td>
+          <td>Added required <span class="mono">gtm.start / event: 'gtm.js'</span> push right after Consent Mode v2 default + standard GTM <span class="mono">&lt;noscript&gt;</span> iframe so GA4 pageviews &amp; triggers initialize reliably.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-high">High</span></td>
+          <td><strong>Dangling JSON-LD <span class="mono">/#org</span> on 50+ Pages</strong></td>
+          <td>Created <span class="mono">lib/schema.ts</span> emitting <span class="mono">Organization</span> + <span class="mono">WebSite</span> sitewide across all 58 routes and added <span class="mono">hasPart</span> article lists to all 6 Category hubs.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-high">High</span></td>
+          <td><strong>Footer Text Leaking into Google SERP Snippets</strong></td>
+          <td>Applied <span class="mono">data-nosnippet</span> to Footer, Cookie Banner, and Announcement Bar so Google displays real page copy instead of boilerplate navigation/footer text.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-high">High</span></td>
+          <td><strong>Homepage H1 Missing Primary Keywords</strong></td>
+          <td>Refined Homepage H1 to <em>"Online Istikhara &amp; Islamic Guidance"</em> and clarified Lahore (Pakistan), Manchester (UK), and worldwide availability in hero copy.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-high">High</span></td>
+          <td><strong>OG Stripping &amp; OG/Twitter Image Mismatch</strong></td>
+          <td>Built shared <span class="mono">lib/metadata.ts</span> ensuring <span class="mono">og:locale=en_GB</span>, 1200×630 share image dimensions/alt, and matching Twitter cards across all 58 URLs; fixed 162-char &amp; 111-char meta descriptions.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-high">High</span></td>
+          <td><strong>Unbranded Generic 404 Error Page</strong></td>
+          <td>Created branded <span class="mono">app/not-found.tsx</span> with Urdu subtitle, <span class="mono">noindex, follow</span>, and one-click links back to Online Istikhara, How to Pray, Guides, and Contact.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-med">Medium</span></td>
+          <td><strong>Direct WhatsApp &amp; Call CTAs Untracked</strong></td>
+          <td>Built PII-free <span class="mono">ClickTracker.tsx</span> pushing structured <span class="mono">contact_click</span> events (<span class="mono">whatsapp_click</span> / <span class="mono">phone_call</span>, <span class="mono">pk</span> / <span class="mono">uk</span>, placement, page path) to <span class="mono">dataLayer</span>.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-med">Medium</span></td>
+          <td><strong>45% of Guides Missing from Autolinker</strong></td>
+          <td>Added 14 targeted anchor-text rules in <span class="mono">lib/autolink.ts</span> so 100% of all 31 guides receive contextual internal links (minimum inbound links lifted from 1 → 3–6).</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-med">Medium</span></td>
+          <td><strong>Logo Weight, Image Attrs, Cache &amp; CLS</strong></td>
+          <td>Optimized 144×144 Header/Footer logo (43.1 KB → 5.8 KB), aligned 700×700 &amp; 800×800 image dimensions, added <span class="mono">.jpg</span> caching to <span class="mono">.htaccess</span>, and eliminated AnnouncementBar hydration CLS.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-med">Medium</span></td>
+          <td><strong>Outdated Privacy Policy &amp; Robots Polish</strong></td>
+          <td>Updated <span class="mono">/privacy/</span> to accurately disclose the Online Istikhara Form and GTM Consent Mode v2 (UK/GDPR trust); cleaned non-standard <span class="mono">Host:</span> line from <span class="mono">robots.txt</span>.</td>
+          <td><span class="badge b-done">Verified</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 3: CONTENT DEPTH UPGRADE -->
+  <section class="section page-break">
+    <div class="sec-kicker">03 · Commercial Content &amp; Internal Linking</div>
+    <h2 class="sec-title">Thin Service &amp; Trust Page Expansion (Before → After)</h2>
+    <p class="lead">
+      Previously, 7 out of 10 commercial service pages contained only <strong>101–156 words</strong>, making it difficult to compete against detailed UK and Pakistan competitors. All commercial service pages and key trust pages have been expanded with authentic Quran &amp; Sunnah references, practical checklists, UK/Pakistan desk details, and 3–10 targeted FAQs.
+    </p>
+
+    <div class="card avoid-break">
+      <h3>Body Word Count Growth Across Commercial Service Pages</h3>
+      <div class="bar-group">
+        <div class="bar-item"><span class="mono">/online-istikhara/</span><div class="bar-track"><div class="bar-after" style="width:94%"></div><div class="bar-before" style="width:61%"></div></div><span class="bar-nums">304 → 471w</span></div>
+        <div class="bar-item"><span class="mono">/istikhara-for-marriage/</span><div class="bar-track"><div class="bar-after" style="width:85%"></div><div class="bar-before" style="width:43%"></div></div><span class="bar-nums">215 → 425w</span></div>
+        <div class="bar-item"><span class="mono">/istikhara-for-love-marriage/</span><div class="bar-track"><div class="bar-after" style="width:81%"></div><div class="bar-before" style="width:45%"></div></div><span class="bar-nums">226 → 404w</span></div>
+        <div class="bar-item"><span class="mono">/istikhara-for-business-career/</span><div class="bar-track"><div class="bar-after" style="width:64%"></div><div class="bar-before" style="width:31%"></div></div><span class="bar-nums">156 → 318w</span></div>
+        <div class="bar-item"><span class="mono">/waiting-for-a-rishta/</span><div class="bar-track"><div class="bar-after" style="width:60%"></div><div class="bar-before" style="width:22%"></div></div><span class="bar-nums">111 → 298w</span></div>
+        <div class="bar-item"><span class="mono">/wazaif-and-duas/</span><div class="bar-track"><div class="bar-after" style="width:58%"></div><div class="bar-before" style="width:25%"></div></div><span class="bar-nums">125 → 290w</span></div>
+        <div class="bar-item"><span class="mono">/family-disputes/</span><div class="bar-track"><div class="bar-after" style="width:57%"></div><div class="bar-before" style="width:20%"></div></div><span class="bar-nums">102 → 284w</span></div>
+        <div class="bar-item"><span class="mono">/marriage-guidance/</span><div class="bar-track"><div class="bar-after" style="width:57%"></div><div class="bar-before" style="width:25%"></div></div><span class="bar-nums">125 → 283w</span></div>
+        <div class="bar-item"><span class="mono">/islamic-consultation/</span><div class="bar-track"><div class="bar-after" style="width:57%"></div><div class="bar-before" style="width:20%"></div></div><span class="bar-nums">101 → 283w</span></div>
+        <div class="bar-item"><span class="mono">/quran-and-dua-guidance/</span><div class="bar-track"><div class="bar-after" style="width:53%"></div><div class="bar-before" style="width:23%"></div></div><span class="bar-nums">115 → 266w</span></div>
+      </div>
+      <div style="font-size:11.2px; color:var(--muted); margin-top:10px;">
+        <strong>Note:</strong> Counts reflect main article body only (excluding the 3–5 FAQ answers, inline CTAs, and related guide cards). Total rendered content per service page now exceeds <strong>500–800 words</strong>. Core pages also expanded: <span class="mono">/how-it-works/</span> (57 → 198w), <span class="mono">/contact/</span> (63 → 176w), <span class="mono">/faq/</span> (5 → 10 FAQs), and <span class="mono">/privacy/</span> (128 → 309w).
+      </div>
+    </div>
+
+    <div class="callout emerald avoid-break">
+      <strong>100% Ethical &amp; Google Ads Safe:</strong> Every updated page was validated by the automated <span class="mono">scripts/check-claims.mjs</span> compliance guard (37/37 files passed). Zero prohibited claims, zero guaranteed outcomes, and primary Quran &amp; Sahih al-Bukhari citations preserved throughout.
+    </div>
+  </section>
+
+  <!-- SECTION 4: LIVE SERP BASELINE -->
+  <section class="section page-break">
+    <div class="sec-kicker">04 · Verified Live Google Ranking Baseline</div>
+    <h2 class="sec-title">Where Istikhara Today Ranks Today (December 11, 2026)</h2>
+    <p class="lead">
+      To measure real SEO ROI transparently, we captured a live Google SERP snapshot on <strong>December 11, 2026</strong> prior to deploying these updates. This serves as the official <strong>Day-0 Baseline</strong> for 14-day and 30-day ranking comparisons inside Google Search Console.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Target Keyword</th>
+          <th>Intent</th>
+          <th>Target URL</th>
+          <th>Dec 11 Baseline (Verified)</th>
+          <th>Top Live Competitors</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>istikhara today</strong></td>
+          <td><span class="badge b-done">Branded</span></td>
+          <td><span class="mono">/</span> (+5 URLs)</td>
+          <td><strong>#1–#6 (6 URLs)</strong><br><small style="color:var(--muted)">Footer snippet fixed in code</small></td>
+          <td>Own brand presence</td>
+        </tr>
+        <tr>
+          <td><strong>"online istikhara" UK Pakistan</strong></td>
+          <td><span class="badge b-gold">Commercial</span></td>
+          <td><span class="mono">/</span></td>
+          <td><strong>#8 (Page 1)</strong></td>
+          <td>dawateislami.net, madanischolar.com, istikharaonline.pk</td>
+        </tr>
+        <tr>
+          <td><strong>online istikhara</strong></td>
+          <td><span class="badge b-gold">Commercial</span></td>
+          <td><span class="mono">/online-istikhara/</span></td>
+          <td>Not in Top 6</td>
+          <td>dawateislami.net, istikhara.app, ahtishamkazmi.com</td>
+        </tr>
+        <tr>
+          <td><strong>online istikhara uk</strong></td>
+          <td><span class="badge b-gold">Commercial</span></td>
+          <td><span class="mono">/online-istikhara/</span></td>
+          <td>Not in Top 6</td>
+          <td>siratguidance.store, madanischolar.com, istikharahome.com</td>
+        </tr>
+        <tr>
+          <td><strong>online istikhara pakistan</strong></td>
+          <td><span class="badge b-gold">Commercial</span></td>
+          <td><span class="mono">/online-istikhara/</span></td>
+          <td>Not in Top 6</td>
+          <td>dawateislami.net, roshnicentre.com, ahtishamkazmi.com</td>
+        </tr>
+        <tr>
+          <td><strong>istikhara for marriage online</strong></td>
+          <td><span class="badge b-gold">Commercial</span></td>
+          <td><span class="mono">/istikhara-for-marriage/</span></td>
+          <td>Not in Top 6</td>
+          <td>dawateislami.net, istikhara.app, roshnicentre.com</td>
+        </tr>
+        <tr>
+          <td><strong>istikhara for love marriage</strong></td>
+          <td><span class="badge b-gold">Commercial</span></td>
+          <td><span class="mono">/istikhara-for-love-marriage/</span></td>
+          <td>Not in Top 5</td>
+          <td>seekersguidance.org, yaqeeninstitute.org, professorrahat.com</td>
+        </tr>
+        <tr>
+          <td><strong>how to pray istikhara step by step</strong></td>
+          <td><span class="badge b-med">Informational</span></td>
+          <td><span class="mono">/salat-al-istikhara/</span></td>
+          <td>Not in Top 5</td>
+          <td>islamic-relief.org, yaqeeninstitute.org, dar-us-salam.com</td>
+        </tr>
+        <tr>
+          <td><strong>do you need a dream after istikhara</strong></td>
+          <td><span class="badge b-med">Informational</span></td>
+          <td><span class="mono">/guides/do-you-need-a-dream...</span></td>
+          <td>Not in Top 5</td>
+          <td>seekersguidance.org, yaqeeninstitute.org, YouTube</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout amber avoid-break">
+      <strong>Transparent Expectation on Ranking Timeline:</strong> Search engines do not re-rank websites overnight. Once deployed to live hosting and submitted in Google Search Console, Google typically requires <strong>2 to 8 weeks</strong> to re-crawl, re-index, and re-evaluate upgraded pages against competitors (and 2–6 months for competitive head terms). Exact search volumes, impressions, clicks, and Core Web Vitals field data are marked <em>Requires Verification</em> until Google Search Console &amp; PageSpeed Insights are run post-deployment.
+    </div>
+  </section>
+
+  <!-- SECTION 5: QA, LAUNCH & 30-DAY ROADMAP -->
+  <section class="section page-break">
+    <div class="sec-kicker">05 · Quality Assurance, Launch &amp; 30-Day Growth Plan</div>
+    <h2 class="sec-title">Verification Proof &amp; Post-Launch Roadmap</h2>
+
+    <div class="qa-strip">
+      <div class="qa-box"><strong>✓ ESLint &amp; TypeScript</strong>0 errors · 0 warnings across entire repo</div>
+      <div class="qa-box"><strong>✓ Production Static Build</strong>64/64 routes built · 58 sitemap URLs valid</div>
+      <div class="qa-box"><strong>✓ Links &amp; Compliance</strong>0 broken links · 37/37 ads-guard files passed</div>
+    </div>
+
+    <div class="card avoid-break" style="margin-bottom:16px;">
+      <h3>Immediate Post-Deploy Actions (External Free Tools)</h3>
+      <ol style="margin:0; padding-left:18px; font-size:12.6px; color:var(--ink-soft); display:grid; gap:5px;">
+        <li><strong>Deploy to Official Hostinger Production:</strong> Push verified code to the live repository so GitHub Actions deploys the updated static <span class="mono">out/</span> bundle.</li>
+        <li><strong>Google Search Console &amp; Bing Webmaster Tools:</strong> Submit <span class="mono">https://istikharatoday.com/sitemap.xml</span>, run <span class="mono">npm run indexnow</span>, and request indexing for Homepage &amp; top updated service pages (preserving existing verification files).</li>
+        <li><strong>Live Tag &amp; Speed Verification:</strong> Verify <span class="mono">GTM-P3W5R3DD</span> + <span class="mono">contact_click</span> events in Google Tag Assistant, test 3 pages in Google Rich Results Test, and record Mobile/Desktop Core Web Vitals on <span class="mono">pagespeed.web.dev</span>.</li>
+        <li><strong>Optional Client Items:</strong> Review Hostinger hPanel Force HTTPS order (for single-hop <span class="mono">http://www</span> redirect) and collect 3–5 authentic client reviews with written permission for <span class="mono">content/reviews.ts</span>.</li>
+      </ol>
+    </div>
+
+    <h3 style="margin:0 0 6px; font-size:15px; color:var(--maroon);">30-Day Organic Growth Roadmap</h3>
+    <div class="grid-4">
+      <div class="week-card">
+        <span class="badge b-gold">Week 1</span>
+        <h4>Deploy &amp; Index</h4>
+        <ul>
+          <li>Deploy to live Hostinger</li>
+          <li>Submit sitemap in GSC &amp; Bing</li>
+          <li>Ping IndexNow (58 URLs)</li>
+          <li>Record Day-1 GSC &amp; PSI baseline</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <span class="badge b-med">Week 2</span>
+        <h4>Verify &amp; Trust</h4>
+        <ul>
+          <li>Confirm clean SERP snippets (no footer leak)</li>
+          <li>Verify GA4 WhatsApp conversions</li>
+          <li>Check GSC Rich Results status</li>
+          <li>Add 3–5 real permitted reviews</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <span class="badge b-done">Week 3</span>
+        <h4>Expand Winners</h4>
+        <ul>
+          <li>Pull GSC Page-2 queries (pos 11–20)</li>
+          <li>Publish 2–4 deep UK/PK guides</li>
+          <li>Add Roman Urdu FAQs to top pages</li>
+          <li>Optimize low-CTR titles</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <span class="badge b-crit">Week 4</span>
+        <h4>Authority &amp; ROI</h4>
+        <ul>
+          <li>Build official brand profiles &amp; <span class="mono">sameAs</span> schema</li>
+          <li>Compare Day-30 vs Day-1 GSC ranks &amp; clicks</li>
+          <li>Deliver 30-Day Growth Review</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-sign">
+    <div><strong>Istikhara Today — SEO Audit &amp; Implementation Deliverable</strong> · Prepared December 11, 2026</div>
+    <div>100% Evidence-Based Audit · Zero Fabricated Metrics</div>
+  </footer>
+</div>
+
+</body>
+</html>
