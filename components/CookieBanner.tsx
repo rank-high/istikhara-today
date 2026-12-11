@@ -72,7 +72,7 @@ export default function CookieBanner() {
   };
 
   return (
-    <aside className="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite">
+    <aside className="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite" data-nosnippet>
       <p className="cookie-title">Cookies &amp; privacy</p>
       <p className="cookie-text">
         We use essential cookies to keep this site working, plus optional analytics cookies to understand which guides

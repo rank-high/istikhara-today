@@ -614,3 +614,4 @@ p { margin: 0 0 1em; }
   .ist-actions { flex-direction: column; }
   .ist-actions button { width: 100%; }
 }
+.hide-announce .announce { display: none; }

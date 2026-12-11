@@ -4,20 +4,18 @@ import CtaBand from "@/components/CtaBand";
 import GuideCard from "@/components/GuideCard";
 import JsonLd from "@/components/JsonLd";
 import { categories, guides, guidesIn } from "@/content/guides";
-import { shareImage, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import { buildMetadata } from "@/lib/metadata";
 
 const title = "Istikhara Guides: Method, Dua & Results | Istikhara Today";
 const description =
   "Plain-language guides on istikhara: how to pray it, the dua explained, timing, dreams and results, marriage proposals and choosing online guidance.";
-const ogImage = `${site.url}${shareImage}`;
 
-export const metadata: Metadata = {
-  title: { absolute: title },
+export const metadata: Metadata = buildMetadata({
+  title,
   description,
-  alternates: { canonical: "/guides/" },
-  openGraph: { title, description, url: "/guides/", siteName: site.brand, type: "website", images: [ogImage] },
-  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
-};
+  path: "/guides/",
+});
 
 export default function GuidesHome() {
   return (
@@ -36,6 +34,7 @@ export default function GuidesHome() {
               "@type": "CollectionPage",
               name: "Istikhara Guides",
               url: `${site.url}/guides/`,
+              isPartOf: { "@id": `${site.url}/#website` },
               hasPart: guides.map((g) => ({ "@type": "Article", headline: g.h1, url: `${site.url}/guides/${g.slug}/` })),
             },
           ],

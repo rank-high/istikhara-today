@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEO Command Center — Istikhara Today (istikharatoday.com)</title>
+<style>
+  :root {
+    --bg: #070c18;
+    --bg-elev: #0c1324;
+    --surface: #11192c;
+    --surface-2: #162038;
+    --surface-hover: #1b2742;
+    --border: rgba(226, 232, 240, 0.08);
+    --border-strong: rgba(226, 232, 240, 0.16);
+    --text: #f1f5f9;
+    --text-soft: #cbd5e1;
+    --muted: #8b9bb4;
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --gold: #d4b062;
+    --gold-soft: rgba(212, 176, 98, 0.14);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.14);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: var(--mono); }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+  .app { display: grid; grid-template-columns: 268px 1fr; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: linear-gradient(180deg, #0a1020 0%, #070b16 100%);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px; display: flex; flex-direction: column; gap: 18px;
+  }
+  .brand-box {
+    padding: 14px; border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(212, 176, 98, 0.10), rgba(17, 25, 44, 0.7));
+    border: 1px solid rgba(212, 176, 98, 0.25);
+  }
+  .brand-top { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #d4b062, #8c6d2c); color: #070c18; font-weight: 800; font-size: 15px; flex: none;
+  }
+  .brand-title { font-weight: 700; font-size: 14px; letter-spacing: 0.01em; }
+  .brand-sub { font-size: 11.5px; color: var(--gold); margin-top: 1px; }
+  .brand-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill-mini {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-soft);
+  }
+
+  .nav-group-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); padding: 0 10px; margin-bottom: 6px; font-weight: 600; }
+  .nav-list { display: flex; flex-direction: column; gap: 3px; }
+  .nav-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left; padding: 9px 11px; border-radius: var(--radius-sm);
+    background: transparent; border: 1px solid transparent; color: var(--text-soft);
+    cursor: pointer; transition: all 0.15s ease; font-weight: 500; font-size: 13px;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+  .nav-btn.active {
+    background: linear-gradient(90deg, rgba(212, 176, 98, 0.14), rgba(56, 189, 248, 0.06));
+    border-color: rgba(212, 176, 98, 0.30); color: var(--text); font-weight: 600;
+  }
+  .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .nav-icon { width: 16px; height: 16px; flex: none; opacity: 0.85; }
+  .nav-badge {
+    font-size: 11px; padding: 1px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .nav-btn.active .nav-badge { background: var(--gold-soft); color: var(--gold); }
+
+  .sidebar-progress {
+    margin-top: auto; padding: 14px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .sp-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; margin-bottom: 7px; }
+  .sp-pct { font-weight: 700; color: var(--emerald); font-variant-numeric: tabular-nums; }
+  .bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), #34d399); transition: width 0.35s ease; }
+
+  /* Main Area */
+  .main { min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 12, 24, 0.88); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .menu-toggle {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; cursor: pointer;
+  }
+  .page-heading { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .page-sub { font-size: 12px; color: var(--muted); }
+  .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+    border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.24); }
+  .btn-gold { background: linear-gradient(135deg, #d4b062, #b99242); color: #070c18; border-color: transparent; }
+  .btn-gold:hover { filter: brightness(1.07); }
+  .btn-emerald { background: var(--emerald-soft); color: #34d399; border-color: rgba(16,185,129,0.35); }
+  .btn-emerald:hover { background: rgba(16,185,129,0.22); }
+  .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+
+  .content { padding: 24px 26px 48px; max-width: 1380px; width: 100%; margin: 0 auto; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .grid { display: grid; gap: 16px; }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-12 { grid-template-columns: 1.5fr 1fr; }
+
+  .card {
+    background: linear-gradient(180deg, var(--surface) 0%, #0e1627 100%);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); min-width: 0;
+  }
+  .card-flat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; min-width: 0; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .card-title { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -0.005em; }
+  .card-note { font-size: 12px; color: var(--muted); }
+
+  /* KPI Cards */
+  .kpi { position: relative; overflow: hidden; }
+  .kpi::after {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--kpi-accent, var(--gold)), transparent); opacity: 0.7;
+  }
+  .kpi-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: var(--text-soft); }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent;
+  }
+  .b-critical { background: var(--red-soft); color: #fb7185; border-color: rgba(244,63,94,0.3); }
+  .b-high { background: var(--amber-soft); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
+  .b-medium { background: var(--blue-soft); color: #7dd3fc; border-color: rgba(56,189,248,0.3); }
+  .b-low { background: rgba(148,163,184,0.14); color: #cbd5e1; border-color: rgba(148,163,184,0.25); }
+  .b-done { background: var(--emerald-soft); color: #34d399; border-color: rgba(16,185,129,0.35); }
+  .b-progress { background: var(--blue-soft); color: #38bdf8; border-color: rgba(56,189,248,0.35); }
+  .b-blocked { background: var(--red-soft); color: #fb7185; border-color: rgba(244,63,94,0.35); }
+  .b-deferred { background: var(--purple-soft); color: #c4b5fd; border-color: rgba(167,139,250,0.3); }
+  .b-gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(212,176,98,0.35); }
+  .b-neutral { background: rgba(255,255,255,0.06); color: var(--text-soft); border-color: var(--border); }
+
+  /* Banner / Callout */
+  .callout {
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(56, 189, 248, 0.28); background: rgba(56, 189, 248, 0.07);
+    color: var(--text-soft); font-size: 13px;
+  }
+  .callout.gold { border-color: rgba(212, 176, 98, 0.34); background: rgba(212, 176, 98, 0.08); }
+  .callout.warn { border-color: rgba(245, 158, 11, 0.32); background: rgba(245, 158, 11, 0.08); }
+  .callout.emerald { border-color: rgba(16, 185, 129, 0.32); background: rgba(16, 185, 129, 0.08); }
+  .callout strong { color: var(--text); }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+    padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+  }
+  .input, .select {
+    background: var(--bg-elev); border: 1px solid var(--border-strong); color: var(--text);
+    padding: 7px 11px; border-radius: 8px; outline: none; font-size: 13px;
+  }
+  .input:focus, .select:focus { border-color: var(--gold); }
+  .search-input { flex: 1; min-width: 200px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  th {
+    text-align: left; padding: 10px 12px; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--muted); background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-soft); }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+  /* Task Cards */
+  .task-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 12px; overflow: hidden; transition: border-color 0.15s ease;
+  }
+  .task-item:hover { border-color: var(--border-strong); }
+  .task-item.is-done { border-color: rgba(16, 185, 129, 0.30); }
+  .task-header {
+    padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    justify-content: space-between; cursor: pointer;
+  }
+  .task-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 240px; }
+  .task-check {
+    width: 19px; height: 19px; margin-top: 2px; accent-color: var(--emerald); cursor: pointer; flex: none;
+  }
+  .task-title { font-weight: 700; font-size: 14px; color: var(--text); }
+  .task-item.is-done .task-title { text-decoration: line-through; color: var(--muted); }
+  .task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; align-items: center; }
+  .task-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .task-body {
+    display: none; border-top: 1px solid var(--border); background: rgba(7, 12, 24, 0.55);
+    padding: 18px 20px;
+  }
+  .task-item.expanded .task-body { display: block; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .detail-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .detail-box h4 { margin: 0 0 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); }
+  .detail-box p, .detail-box ul, .detail-box ol { margin: 0; font-size: 12.8px; color: var(--text-soft); }
+  .detail-box ul, .detail-box ol { padding-left: 18px; }
+  .detail-box li { margin-bottom: 4px; }
+
+  .code-wrap { position: relative; margin-top: 8px; }
+  pre.code {
+    margin: 0; padding: 12px 14px; border-radius: 9px; background: #050912;
+    border: 1px solid var(--border); overflow-x: auto; font-size: 12px; line-height: 1.5; color: #e2e8f0;
+  }
+  .copy-btn {
+    position: absolute; top: 8px; right: 8px; padding: 4px 9px; font-size: 11px;
+    border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border-strong); cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--gold); color: #070c18; }
+
+  /* Audit Cards */
+  .audit-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .audit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .audit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .audit-kv { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; }
+  .audit-kv b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 3px; }
+
+  /* Visual Ring & Bars */
+  .ring-wrap { display: flex; align-items: center; gap: 18px; }
+  .ring-svg { width: 108px; height: 108px; flex: none; }
+  .bar-row { display: grid; grid-template-columns: 155px 1fr 48px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 12.5px; }
+  .bar-row-track { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+  .bar-row-fill { height: 100%; border-radius: 999px; }
+
+  /* Timeline / Roadmap */
+  .phase-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 14px; border-left: 3px solid var(--gold);
+  }
+  .phase-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .phase-items { display: grid; gap: 8px; }
+  .phase-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 12px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+  }
+
+  /* Checklist */
+  .check-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px;
+    border-radius: 9px; border: 1px solid var(--border); background: rgba(255,255,255,0.02); margin-bottom: 7px;
+  }
+  .check-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--emerald); cursor: pointer; }
+  .check-row.checked span { text-decoration: line-through; color: var(--muted); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 99;
+    background: #0f172a; border: 1px solid var(--emerald); color: var(--text);
+    padding: 10px 15px; border-radius: 10px; box-shadow: var(--shadow); font-size: 13px;
+    opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-20 { margin-top: 20px; }
+  .mb-12 { margin-bottom: 12px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-12 { grid-template-columns: 1fr; }
+    .detail-grid, .audit-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 840px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed; left: -290px; top: 0; width: 274px; z-index: 50;
+      transition: left 0.22s ease; box-shadow: 20px 0 50px rgba(0,0,0,0.65);
+    }
+    .sidebar.open { left: 0; }
+    .menu-toggle { display: inline-flex; }
+    .topbar { padding: 12px 16px; }
+    .content { padding: 16px 14px 40px; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Print-friendly Final Report */
+  @media print {
+    body { background: #fff; color: #111; font-size: 11pt; }
+    .sidebar, .topbar-actions, .menu-toggle, .toolbar, .copy-btn, .toast { display: none !important; }
+    .app { display: block; }
+    .topbar { position: static; background: #fff; border-bottom: 2px solid #111; color: #111; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    .card, .card-flat, .audit-card, .task-item, .phase-block {
+      background: #fff !important; color: #111 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important;
+    }
+    .task-body { display: block !important; background: #f8fafc !important; }
+    .text-soft, td, p, li, .muted { color: #1e293b !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <div class="brand-top">
+        <div class="brand-mark">IT</div>
+        <div>
+          <div class="brand-title">SEO Command Center</div>
+          <div class="brand-sub">istikharatoday.com</div>
+        </div>
+      </div>
+      <div class="brand-meta">
+        <span class="pill-mini">Next.js 16.4.6</span>
+        <span class="pill-mini">Static SSG</span>
+        <span class="pill-mini">58 URLs</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-label">Command Views</div>
+      <nav class="nav-list" id="navList"></nav>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sp-row">
+        <span>Sprint Completion</span>
+        <span class="sp-pct" id="sidePct">0%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="sideBar" style="width:0%"></div></div>
+      <div style="font-size:11.5px; color:var(--muted); margin-top:8px;" id="sideCount">0 of 14 tasks completed</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+        <div>
+          <h1 class="page-heading" id="viewTitle">Executive Overview</h1>
+          <div class="page-sub" id="viewSubtitle">Verified SEO Discovery, Live SERP Baseline &amp; 1-Day Implementation Plan</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="btnExportJson" title="Export progress as JSON">Export JSON</button>
+        <button class="btn" id="btnExportMd" title="Export client status summary">Export Summary</button>
+        <button class="btn btn-gold" id="btnPrint">Print Report</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 1. EXECUTIVE OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="grid grid-4 mb-16">
+          <div class="card kpi" style="--kpi-accent: var(--emerald)">
+            <div class="kpi-label">Sprint Completion</div>
+            <div class="kpi-val" id="kpiPct">0%</div>
+            <div class="kpi-sub" id="kpiDoneText">0 / 14 tasks completed</div>
+          </div>
+          <div class="card kpi" style="--kpi-accent: var(--red)">
+            <div class="kpi-label">Critical / High Issues</div>
+            <div class="kpi-val" id="kpiCritHigh">6</div>
+            <div class="kpi-sub">1 Critical · 5 High (Verified)</div>
+          </div>
+          <div class="card kpi" style="--kpi-accent: var(--gold)">
+            <div class="kpi-label">Indexed Architecture</div>
+            <div class="kpi-val">58 URLs</div>
+            <div class="kpi-sub">10 Service · 31 Guides · 6 Hubs · 11 Core</div>
+          </div>
+          <div class="card kpi" style="--kpi-accent: var(--blue)">
+            <div class="kpi-label">Sprint Deadline</div>
+            <div class="kpi-val">1 Day</div>
+            <div class="kpi-sub">~6–8 hrs · Full Code + Free Tools</div>
+          </div>
+        </div>
+
+        <div class="grid grid-12 mb-16">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Project Identity &amp; Verified Architecture</h2>
+              <span class="badge b-gold">Audit Date: Dec 11, 2026</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <tbody>
+                  <tr><th style="width:185px">Website &amp; Brand</th><td><strong>Istikhara Today</strong> (<a href="https://istikharatoday.com/" target="_blank" rel="noopener">https://istikharatoday.com/</a>) — Scholar Haider Shah</td></tr>
+                  <tr><th>Primary Markets</th><td>Lahore (Pakistan) &amp; Manchester (UK) + Overseas Diaspora · English, Urdu &amp; Roman Urdu</td></tr>
+                  <tr><th>Framework &amp; Router</th><td>Next.js <code class="mono">16.4.6</code> · React <code class="mono">19.3.0</code> · TypeScript <code class="mono">5</code> · App Router</td></tr>
+                  <tr><th>Rendering &amp; Hosting</th><td>100% Static Export (<code class="mono">output: "export"</code>, <code class="mono">trailingSlash: true</code>) deployed to Hostinger via GitHub Actions FTP + Apache <code class="mono">.htaccess</code></td></tr>
+                  <tr><th>Built-in Guards</th><td><code class="mono">prebuild</code> Google Ads Compliance Guard (<code class="mono">check-claims.mjs</code>) · <code class="mono">postbuild</code> Broken Link Checker (<code class="mono">check-links.mjs</code>) · IndexNow script</td></tr>
+                  <tr><th>Conversion Goal</th><td>WhatsApp PK (<code class="mono">+92 302 9290111</code>), WhatsApp UK (<code class="mono">07865 735327</code>), Phone Calls &amp; WhatsApp Pre-fill Forms</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Implementation Progress</h2>
+              <span class="badge b-neutral" id="ovStatusBadge">Ready for Approval</span>
+            </div>
+            <div class="ring-wrap mb-16">
+              <svg class="ring-svg" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+                <circle id="ringCircle" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="10"
+                        stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
+                <text id="ringText" x="60" y="65" text-anchor="middle" fill="#f1f5f9" font-size="22" font-weight="800">0%</text>
+              </svg>
+              <div style="font-size:12.5px; color:var(--text-soft);">
+                <div style="margin-bottom:6px;"><strong style="color:var(--emerald);" id="ovDone">0</strong> Completed · <strong style="color:var(--blue);" id="ovProg">0</strong> In Progress</div>
+                <div style="margin-bottom:6px;"><strong style="color:var(--amber);" id="ovPend">14</strong> Not Started · <strong style="color:var(--red);" id="ovBlock">0</strong> Blocked</div>
+                <div style="font-size:11.5px; color:var(--muted);">Progress saves automatically in your browser.</div>
+              </div>
+            </div>
+            <div class="card-title" style="font-size:12.5px; margin-bottom:10px; color:var(--gold);">Confirmed Audit Issues by Severity</div>
+            <div id="severityBars"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mb-16">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Top Verified Findings (High Impact)</h2>
+              <button class="btn btn-sm" data-goto="audit">View All 12 Findings →</button>
+            </div>
+            <ul style="margin:0; padding-left:18px; color:var(--text-soft); display:grid; gap:8px; font-size:13px;">
+              <li><span class="badge b-critical">Critical</span> <strong>Broken GTM Init:</strong> <code class="mono">app/layout.tsx</code> loads <code class="mono">GTM-P3W5R3DD</code> without pushing <code class="mono">gtm.start / event: 'gtm.js'</code>, risking silent GA4 tracking loss.</li>
+              <li><span class="badge b-high">High</span> <strong>Dangling JSON-LD <code class="mono">@id</code> Graph on 50+ Pages:</strong> Service, About, Contact &amp; all 31 Guide pages reference <code class="mono">/#org</code> which is only emitted on Homepage.</li>
+              <li><span class="badge b-high">High</span> <strong>Thin Service &amp; Core Content + Ugly SERP Snippets:</strong> 7/10 service pages have only 101–156 words; Google is showing footer text (<code class="mono">istikharatoday.com logo...</code>) in branded SERP snippets!</li>
+              <li><span class="badge b-high">High</span> <strong>Missing Custom 404 &amp; Broken OG/Twitter Metadata:</strong> Child pages strip <code class="mono">og:locale</code> &amp; image dimensions; 5 service pages serve mismatched square WebP vs wide JPG.</li>
+              <li><span class="badge b-high">High</span> <strong>Homepage H1 &amp; UK/PK Intent Gap:</strong> Homepage H1 lacks primary keyword (<code class="mono">Online Istikhara</code>); site is not in Top 6 for <code class="mono">online istikhara uk</code> or <code class="mono">online istikhara pakistan</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Live SERP Reality &amp; Client Expectation Guide</h2>
+              <button class="btn btn-sm" data-goto="keywords">Open Rank Tracker →</button>
+            </div>
+            <div class="callout gold mb-12">
+              <strong>Roman Urdu Note for Client Meeting:</strong> Client ko kabhi "kal hi #1 rank ho jayega" promise mat karein — Google ko technical fixes &amp; naya content re-crawl aur re-rank karne mein <strong>2–8 weeks</strong> lagte hain. Aaj aap unhein <strong>Verified Before Baseline (Dec 11)</strong> + <strong>100% Provable Technical/Content Upgrades</strong> + <strong>30-Day GSC Rank Tracker</strong> dikha kar zabardast professional impression de sakte hain!
+            </div>
+            <div style="font-size:12.5px; color:var(--text-soft); display:grid; gap:6px;">
+              <div>• <strong>Branded (<code class="mono">"istikhara today"</code>):</strong> Ranks <strong>#1–#6</strong> (6 URLs indexed), but snippets pull footer boilerplate.</div>
+              <div>• <strong>Mixed Intent (<code class="mono">"online istikhara" UK Pakistan</code>):</strong> Live position <strong>#8</strong> (strong signal — ready to climb with depth!).</div>
+              <div>• <strong>Head Terms (<code class="mono">online istikhara uk</code>, <code class="mono">online istikhara pakistan</code>, <code class="mono">istikhara for marriage online</code>):</strong> Currently <strong>Not in Top 6</strong> — clear growth target!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SEO AUDIT -->
+      <section class="tab-panel" id="tab-audit">
+        <div class="toolbar">
+          <input type="text" class="input search-input" id="auditSearch" placeholder="Search audit findings, files, or URLs..." />
+          <select class="select" id="auditCat">
+            <option value="all">All Categories</option>
+            <option value="Technical SEO">Technical SEO</option>
+            <option value="On-Page SEO">On-Page SEO</option>
+            <option value="Content SEO">Content SEO</option>
+            <option value="Performance">Performance</option>
+            <option value="Analytics">Analytics</option>
+            <option value="Off-Page SEO">Off-Page SEO</option>
+          </select>
+          <select class="select" id="auditSev">
+            <option value="all">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+            <option value="Not Audited">Not Audited / External</option>
+          </select>
+        </div>
+        <div id="auditList"></div>
+      </section>
+
+      <!-- 3. ROADMAP -->
+      <section class="tab-panel" id="tab-roadmap">
+        <div class="callout emerald mb-16">
+          <strong>Realistic One-Day Execution Plan (~6–8 Hours):</strong> Tasks ko Impact × Speed × Dependencies ke mutabiq arrange kiya gaya hai. Har task ke saath scope label hai: <strong>Code Fix</strong> (hum yahan repo mein safely karenge), <strong>Free External Tool</strong> (aap free account se 15–30 min mein karenge), ya <strong>Client / 30-Day</strong>.
+        </div>
+        <div id="roadmapContainer"></div>
+      </section>
+
+      <!-- 4 & 5. INTERACTIVE TASKS & DETAILS -->
+      <section class="tab-panel" id="tab-tasks">
+        <div class="toolbar">
+          <input type="text" class="input search-input" id="taskSearch" placeholder="Search tasks, files, or keywords..." />
+          <select class="select" id="taskStatusFilter">
+            <option value="all">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Blocked">Blocked</option>
+            <option value="Completed">Completed</option>
+            <option value="Deferred">Deferred</option>
+          </select>
+          <select class="select" id="taskPriorityFilter">
+            <option value="all">All Priorities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select class="select" id="taskScopeFilter">
+            <option value="all">All Scopes</option>
+            <option value="Code">Code Implementation</option>
+            <option value="External">External Free Tool</option>
+            <option value="Client">Client Approval</option>
+          </select>
+        </div>
+        <div id="taskList"></div>
+      </section>
+
+      <!-- 6. KEYWORD RESEARCH & RANK BASELINE WORKSPACE -->
+      <section class="tab-panel" id="tab-keywords">
+        <div class="callout gold mb-16">
+          <strong>Verified Live SERP Baseline (Dec 11, 2026) + Post-SEO Rank Tracker:</strong> Search Volume aur Keyword Difficulty intentionally <em>Requires Verification</em> mark kiye gaye hain (koi fabricated number nahi!). <strong>Post-SEO Rank</strong> column editable hai — 2 aur 4 weeks baad Google Search Console se actual position daal kar client ko real progress report print karein.
+        </div>
+        <div class="toolbar">
+          <input type="text" class="input search-input" id="kwSearch" placeholder="Filter keywords, target URL, or competitor..." />
+          <select class="select" id="kwIntent">
+            <option value="all">All Intents</option>
+            <option value="Branded">Branded</option>
+            <option value="Commercial">Commercial / Transactional</option>
+            <option value="Informational">Informational</option>
+          </select>
+          <select class="select" id="kwClass">
+            <option value="all">Primary &amp; Secondary</option>
+            <option value="Primary">Primary Only</option>
+            <option value="Secondary">Secondary Only</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Intent</th>
+                  <th>Class</th>
+                  <th>Target URL</th>
+                  <th>Dec 11 Baseline (Verified)</th>
+                  <th>Post-SEO Rank (Editable)</th>
+                  <th>Vol / KD</th>
+                  <th>Live Competitors &amp; Strategy Notes</th>
+                </tr>
+              </thead>
+              <tbody id="kwTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TECHNICAL SEO WORKSPACE -->
+      <section class="tab-panel" id="tab-technical">
+        <div class="grid grid-2" id="techGrid"></div>
+      </section>
+
+      <!-- 8. CONTENT STRATEGY -->
+      <section class="tab-panel" id="tab-content">
+        <div class="grid grid-2 mb-16">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Verified Word Count Audit — Core &amp; Service Pages</h2>
+              <span class="badge b-high">7/10 Services &lt; 160w</span>
+            </div>
+            <div id="wordBars"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Topic Clusters &amp; Competitor Content Gaps</h2>
+              <span class="badge b-gold">Compliance Safe</span>
+            </div>
+            <div class="callout warn mb-12">
+              <strong>Compliance Rule (<code class="mono">scripts/check-claims.mjs</code>):</strong> Build automatic fail ho jayega agar copy mein <code class="mono">100%</code>, <code class="mono">guaranteed result</code>, <code class="mono">black magic</code>, <code class="mono">kala jadu</code>, <code class="mono">#1</code>, ya <code class="mono">best online istikhara</code> likha ho. Hamesha authentic Quran &amp; Sunnah sources aur transparent wording use karein!
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Topic Cluster Hub</th><th>Guides</th><th>Money Page Target</th><th>Content Gap Opportunity</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="mono">/guides/istikhara-basics/</code></td><td>7</td><td><code class="mono">/online-istikhara/</code></td><td>Add UK &amp; PK timezone, Roman Urdu FAQs, clear comparison table</td></tr>
+                  <tr><td><code class="mono">/guides/istikhara-results/</code></td><td>2</td><td><code class="mono">/online-istikhara/</code></td><td>Add "istikhara signs checklist" &amp; dreams misconception breakdown</td></tr>
+                  <tr><td><code class="mono">/guides/marriage-and-rishta/</code></td><td>6</td><td><code class="mono">/istikhara-for-marriage/</code></td><td>Expand thin <code class="mono">/waiting-for-a-rishta/</code> (111w) &amp; <code class="mono">/marriage-guidance/</code> (125w)</td></tr>
+                  <tr><td><code class="mono">/guides/online-guidance/</code></td><td>4</td><td><code class="mono">/islamic-consultation/</code></td><td>Expand <code class="mono">/islamic-consultation/</code> (101w, 0 FAQs) + add Manchester/Lahore trust block</td></tr>
+                  <tr><td><code class="mono">/guides/qurani-wazaif-and-duas/</code></td><td>8</td><td><code class="mono">/wazaif-and-duas/</code></td><td>Expand <code class="mono">/wazaif-and-duas/</code> (125w) &amp; add 14 missing guides to <code class="mono">autolink.ts</code></td></tr>
+                  <tr><td><code class="mono">/guides/rohani-care-and-ruqyah/</code></td><td>4</td><td><code class="mono">/quran-and-dua-guidance/</code></td><td>Expand <code class="mono">/quran-and-dua-guidance/</code> (115w) with Sunnah Adhkar schedule</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Complete Page Inventory (19 Core/Service Pages + 6 Hubs + 31 Guides = 58 Sitemap URLs)</h2>
+            <span class="card-note">Live audited from <code class="mono">content/pages.ts</code> &amp; <code class="mono">content/guides*.ts</code></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>URL</th><th>Type</th><th>Title Chars</th><th>Desc Chars</th><th>Body Words</th><th>FAQs</th><th>Priority Action</th></tr>
+              </thead>
+              <tbody id="contentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PERFORMANCE CENTER -->
+      <section class="tab-panel" id="tab-performance">
+        <div class="callout mb-16">
+          <strong>Zero Fabricated Metrics Policy:</strong> Live Google PageSpeed Insights / CrUX field metrics yahan sandbox se run nahi kiye gaye, isliye default status <strong>Not Audited — Requires Verification</strong> hai. Apne browser mein <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fistikharatoday.com%2F" target="_blank" rel="noopener">pagespeed.web.dev</a> run karein aur Before / After numbers neeche enter karein (auto-saved!).
+        </div>
+
+        <div class="grid grid-2 mb-16">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Before vs After Core Web Vitals Recorder</h2>
+              <button class="btn btn-sm btn-emerald" id="btnSavePerf">Save Metrics</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Metric</th><th>Target</th><th>Before (Baseline)</th><th>After (Post-SEO)</th><th>Status</th></tr></thead>
+                <tbody id="perfBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Verified Code-Level Performance Findings</h2>
+              <span class="badge b-medium">4 Actionable Fixes</span>
+            </div>
+            <div style="display:grid; gap:10px; font-size:13px; color:var(--text-soft);">
+              <div class="card-flat">
+                <strong>1. Logo Image Oversized (43.1 KB for 44×44 display)</strong>
+                <div style="margin-top:4px; color:var(--muted);"><code class="mono">public/uploads/2021/04/istikhara-logo.webp</code> is 512×512 (43 KB) but rendered at 44×44 in Header and 72×72 in Footer. Resizing a dedicated header/footer logo (~144×144) saves ~35+ KB on every page load while keeping 512×512 for JSON-LD/manifest.</div>
+              </div>
+              <div class="card-flat">
+                <strong>2. AnnouncementBar Hydration CLS Risk</strong>
+                <div style="margin-top:4px; color:var(--muted);"><code class="mono">components/AnnouncementBar.tsx</code> renders open on SSR/SSG then hides in <code class="mono">useEffect</code> if dismissed in sessionStorage, causing an above-the-fold layout jump on every page transition.</div>
+              </div>
+              <div class="card-flat">
+                <strong>3. Missing <code class="mono">.jpg</code> Cache Headers in <code class="mono">.htaccess</code></strong>
+                <div style="margin-top:4px; color:var(--muted);"><code class="mono">public/.htaccess</code> caches <code class="mono">webp|svg|png|ico|mp3</code>, but omits <code class="mono">jpg|jpeg</code> (<code class="mono">share-istikhara-today.jpg</code>).</div>
+              </div>
+              <div class="card-flat">
+                <strong>4. Image Dimension Attribute Mismatch</strong>
+                <div style="margin-top:4px; color:var(--muted);"><code class="mono">quran-and-dua.webp</code> is 700×700 (declared 900×900) and <code class="mono">salat-al-Istikhara.webp</code> is 800×800 (declared 900×900). Aligning attributes matches natural intrinsic size cleanly.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. VALIDATION CENTER -->
+      <section class="tab-panel" id="tab-validation">
+        <div class="grid grid-2 mb-16">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Verification CLI Commands</h2>
+              <span class="badge b-gold">Run After Every Change</span>
+            </div>
+            <div id="cmdList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Free External Validation Tools &amp; Live Endpoints</h2>
+              <span class="badge b-medium">Zero Cost</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Check</th><th>Tool / URL</th><th>Pass Criteria</th></tr></thead>
+                <tbody>
+                  <tr><td>Structured Data</td><td><a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Google Rich Results Test</a> &amp; <a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema Validator</a></td><td>Zero errors; <code class="mono">@id: /#org</code> resolves on all Service &amp; Guide pages</td></tr>
+                  <tr><td>GTM / GA4 Tags</td><td><a href="https://tagassistant.google.com/" target="_blank" rel="noopener">Google Tag Assistant</a></td><td><code class="mono">gtm.js</code> container initializes; <code class="mono">istikhara_form_submit</code> &amp; WhatsApp clicks fire</td></tr>
+                  <tr><td>Speed &amp; CWV</td><td><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a></td><td>Record Mobile &amp; Desktop LCP, INP, CLS before &amp; after deploy</td></tr>
+                  <tr><td>Social Cards</td><td><a href="https://www.opengraph.xyz/" target="_blank" rel="noopener">OpenGraph.xyz</a> / WhatsApp Share</td><td>1200×630 wide card + <code class="mono">og:locale=en_GB</code> on every route</td></tr>
+                  <tr><td>Live Endpoints</td><td><code class="mono">/robots.txt</code>, <code class="mono">/sitemap.xml</code>, <code class="mono">/llms.txt</code>, <code class="mono">/404-test/</code></td><td>200 OK on XML/TXT; branded 404 with HTTP 404 + <code class="mono">noindex</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Phase 9 — Final QA Acceptance Checklist</h2>
+            <span class="badge b-done" id="qaCountBadge">0 / 10 Passed</span>
+          </div>
+          <div id="qaChecklist"></div>
+        </div>
+      </section>
+
+      <!-- 11. FINAL DELIVERY -->
+      <section class="tab-panel" id="tab-delivery">
+        <div class="grid grid-2 mb-16">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Live Delivery Status Summary</h2>
+              <span class="badge b-gold">Synced with Task Board</span>
+            </div>
+            <div id="deliverySummary"></div>
+            <div class="callout warn mt-16">
+              <strong>External Dependencies &amp; Known Limitations:</strong>
+              <ul style="margin:6px 0 0; padding-left:18px; font-size:12.5px;">
+                <li><strong>Hostinger HTTPS Redirect Order:</strong> The 2-hop chain on <code class="mono">http://www.istikharatoday.com/</code> requires Hostinger hPanel "Force HTTPS" check (cannot be overridden purely from <code class="mono">.htaccess</code> if CDN redirects first).</li>
+                <li><strong>Existing Verification Files:</strong> <code class="mono">google14c8e85f235de2c9.html</code>, <code class="mono">BingSiteAuth.xml</code>, and <code class="mono">GTM-P3W5R3DD</code> are already in the repo. Do NOT delete them — add your new free GSC/Bing verification alongside or ask client for shared user access.</li>
+                <li><strong>Real Client Reviews:</strong> <code class="mono">content/reviews.ts</code> is intentionally empty until client provides genuine written permission (never invent testimonials).</li>
+                <li><strong>Ranking Timeline:</strong> Organic rank improvements take 2–8+ weeks after Google re-crawls and re-evaluates updated pages.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Client Handover Checklist</h2>
+              <span class="badge b-neutral" id="handoverCount">0 / 8</span>
+            </div>
+            <div id="handoverList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">30-Day Post-Launch Organic Growth Roadmap</h2>
+            <span class="badge b-emerald">For Client Presentation</span>
+          </div>
+          <div class="grid grid-4">
+            <div class="card-flat">
+              <span class="badge b-gold mb-12">Week 1 · Indexing</span>
+              <div style="font-weight:700; margin-bottom:6px;">Submit &amp; Verify</div>
+              <ul style="margin:0; padding-left:16px; font-size:12.5px; color:var(--text-soft);">
+                <li>Deploy via GitHub Actions to Hostinger</li>
+                <li>Submit <code class="mono">/sitemap.xml</code> in GSC &amp; Bing Webmaster Tools</li>
+                <li>Run <code class="mono">npm run indexnow</code></li>
+                <li>Request indexing in GSC for top 10 updated service pages</li>
+                <li>Record Day-1 GSC &amp; PSI baseline</li>
+              </ul>
+            </div>
+            <div class="card-flat">
+              <span class="badge b-medium mb-12">Week 2 · Diagnostics</span>
+              <div style="font-weight:700; margin-bottom:6px;">Monitor &amp; Tune</div>
+              <ul style="margin:0; padding-left:16px; font-size:12.5px; color:var(--text-soft);">
+                <li>Check GSC Page Indexing &amp; Rich Results enhancements</li>
+                <li>Verify GA4 WhatsApp &amp; Form conversion events in Realtime</li>
+                <li>Check snippet previews (confirm footer text is gone!)</li>
+                <li>Collect 3–5 real client reviews with written permission</li>
+              </ul>
+            </div>
+            <div class="card-flat">
+              <span class="badge b-done mb-12">Week 3 · Expansion</span>
+              <div style="font-weight:700; margin-bottom:6px;">Capture High-Intent Gaps</div>
+              <ul style="margin:0; padding-left:16px; font-size:12.5px; color:var(--text-soft);">
+                <li>Publish 2–4 deep guides targeting UK/PK queries &amp; GSC "Page 2" keywords (pos 11–20)</li>
+                <li>Add Roman Urdu FAQ sections to top traffic guides</li>
+                <li>Optimize CTR on high-impression, low-CTR titles</li>
+              </ul>
+            </div>
+            <div class="card-flat">
+              <span class="badge b-deferred mb-12">Week 4 · Authority &amp; Report</span>
+              <div style="font-weight:700; margin-bottom:6px;">Measure &amp; Scale</div>
+              <ul style="margin:0; padding-left:16px; font-size:12.5px; color:var(--text-soft);">
+                <li>Compare Day-30 vs Day-1 GSC impressions, clicks &amp; avg position</li>
+                <li>Update Post-SEO Rank column in this Command Center</li>
+                <li>Build ethical citations (Muslim directories, Google Business Profile if eligible, YouTube/Instagram brand profiles linked via <code class="mono">sameAs</code>)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== VERIFIED PROJECT DATA (Dec 11, 2026) ====================
+const STORAGE_KEY = "istikhara_seo_cmd_v1";
+
+const NAV_ITEMS = [
+  { id: "overview", label: "Executive Overview", sub: "Verified SEO Discovery, Live SERP Baseline & 1-Day Plan", icon: "grid" },
+  { id: "audit", label: "SEO Audit", sub: "12 Evidence-Based Findings + Unaudited Verification Gaps", icon: "shield", badge: "12" },
+  { id: "roadmap", label: "One-Day Roadmap", sub: "Prioritized Execution Phases (~6–8 Hours Realistic Schedule)", icon: "map" },
+  { id: "tasks", label: "Task Manager", sub: "Interactive Implementation Backlog with Code & Beginner Steps", icon: "check" },
+  { id: "keywords", label: "Keyword & Rank Lab", sub: "Verified Dec 11 Live SERP Baseline & Post-SEO Rank Tracker", icon: "search", badge: "16" },
+  { id: "technical", label: "Technical Workspace", sub: "Sitemap, Robots, Canonicals, Schema, Redirects & Rendering", icon: "cpu" },
+  { id: "content", label: "Content Strategy", sub: "58-URL Inventory, Thin Content Audit & Topic Clusters", icon: "file" },
+  { id: "performance", label: "Performance Center", sub: "Core Web Vitals Before/After Tracker & Code Optimizations", icon: "zap" },
+  { id: "validation", label: "Validation Center", sub: "Commands, Free SEO Tools & Final QA Acceptance Criteria", icon: "terminal" },
+  { id: "delivery", label: "Final Delivery", sub: "Handover Checklist, External Dependencies & 30-Day Growth", icon: "award" },
+];
+
+const AUDIT_FINDINGS = [
+  {
+    id: "AUD-01", sev: "Critical", cat: "Analytics",
+    name: "Google Tag Manager (GTM-P3W5R3DD) Missing Required gtm.start Initialization",
+    evidence: "Verified in app/layout.tsx (lines 65–87) and live production HTML: gtm.js loads without pushing {'gtm.start': Date.now(), event: 'gtm.js'} to dataLayer (calls gtag('js', new Date()) instead). Also missing <noscript> fallback.",
+    files: "app/layout.tsx",
+    impact: "Standard GTM 'All Pages / Container Loaded' triggers and GA4 pageview tags may fail to fire, blinding organic traffic & conversion attribution.",
+    fix: "Push {'gtm.start': new Date().getTime(), event: 'gtm.js'} right after Consent Mode v2 default call and add standard GTM <noscript> iframe inside <body>.",
+    steps: "Update inline head script in app/layout.tsx so Consent Mode v2 runs first, followed immediately by window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});",
+    validation: "Inspect built out/index.html for 'gtm.start' and verify with Google Tag Assistant (tagassistant.google.com) on live site."
+  },
+  {
+    id: "AUD-02", sev: "High", cat: "Technical SEO",
+    name: "Broken JSON-LD @id Graph Across 50+ Subpages (Dangling /#org Reference)",
+    evidence: "Verified on live HTML of /online-istikhara/, /istikhara-for-marriage/, /guides/what-is-istikhara/: Organization (@id: https://istikharatoday.com/#org) is ONLY emitted on Homepage (app/page.tsx), yet all 10 Service pages, /about/, /contact/, and 31 Guide pages reference { '@id': '.../#org' }.",
+    files: "app/page.tsx, app/layout.tsx, components/PageView.tsx, app/guides/[slug]/page.tsx",
+    impact: "Google evaluates JSON-LD per page. Article publisher and Service provider resolve to empty/orphan @id nodes without name or logo on 50+ pages.",
+    fix: "Move shared Organization + WebSite JSON-LD graph into a reusable helper or RootLayout (app/layout.tsx) so every page has a valid, connected entity graph, and add hasPart/ItemList to Category CollectionPage schema.",
+    steps: "Create lib/schema.ts for shared Organization & WebSite nodes, emit once in app/layout.tsx (removing duplicates from app/page.tsx), and enrich Category CollectionPage.",
+    validation: "Test /, /online-istikhara/, /guides/istikhara-basics/, and /guides/what-is-istikhara/ in Google Rich Results Test & validator.schema.org."
+  },
+  {
+    id: "AUD-03", sev: "High", cat: "Content SEO",
+    name: "Severe Thin Content on 7/10 Commercial Service Pages & Core Pages + Footer SERP Snippet Leak",
+    evidence: "Audited content/pages.ts: islamic-consultation (101w, 0 FAQs), family-disputes (102w), waiting-for-a-rishta (111w), quran-and-dua-guidance (115w), marriage-guidance (125w), wazaif-and-duas (125w), istikhara-for-business-career (156w), how-it-works (57w), contact (63w), faq (7w body), terms (51w). Live Google SERP for branded queries pulls Footer text ('istikharatoday.com logo...') and for /terms/ pulls the entire nav menu!",
+    files: "content/pages.ts, components/Footer.tsx, components/Header.tsx",
+    impact: "Pages with ~100 words cannot compete with 800–2,000 word competitors (dawateislami.net, ahtishamkazmi.com, islamic-relief.org) and suffer low CTR when Google displays footer boilerplate as the snippet.",
+    fix: "1) Add data-nosnippet attribute to repetitive Footer brand/contact boilerplate & CookieBanner; 2) Expand all 7 thin service pages + /online-istikhara/ (add UK & Pakistan availability, clear step-by-step guidance, practical checklists & 3–4 authentic FAQs each, passing check-claims.mjs).",
+    steps: "Add data-nosnippet on Footer & AnnouncementBar; thoughtfully expand content/pages.ts service pages to 350–500+ helpful words with real Islamic references and zero prohibited claims.",
+    validation: "Run npm run check:claims && npm run build; inspect rendered text-to-HTML ratio and verify zero compliance errors."
+  },
+  {
+    id: "AUD-04", sev: "High", cat: "Technical SEO",
+    name: "Missing Custom app/not-found.tsx (Unbranded 404 with Homepage Title)",
+    evidence: "Verified live on https://istikharatoday.com/this-page-does-not-exist-seo-audit/: returns HTTP 404 + X-Robots-Tag: noindex, nofollow (good .htaccess), but renders bare Next.js default 404 with homepage <title> and zero navigation links back to Services/Guides.",
+    files: "app/not-found.tsx (missing)",
+    impact: "Visitors arriving on legacy/mistyped URLs hit a dead-end generic error screen, increasing bounce rate and wasting crawl/user equity.",
+    fix: "Create branded app/not-found.tsx with clear 'Page Not Found' heading, helpful links to Online Istikhara, How to Pray, Guides, and Contact, while preserving HTTP 404 + noindex.",
+    steps: "Create app/not-found.tsx matching existing site CSS classes (.pg-hero, .container, .btn) and export metadata with robots: { index: false, follow: true }.",
+    validation: "Run npm run build and verify out/404.html renders custom UI + noindex."
+  },
+  {
+    id: "AUD-05", sev: "High", cat: "On-Page SEO",
+    name: "Open Graph Metadata Stripping & OG/Twitter Image Mismatch on Child Pages",
+    evidence: "Verified live on /online-istikhara/ and /istikhara-for-love-marriage/: overriding openGraph in child routes strips og:locale ('en_GB') and og:image:width/height/alt from layout.tsx. On 5 service pages, og:image serves square 600x600 WebP (?v=3) while twitter:image falls back to wide 1200x630 JPG.",
+    files: "app/page.tsx, app/[slug]/page.tsx, app/guides/page.tsx, app/guides/[slug]/page.tsx",
+    impact: "Broken/cropped previews on WhatsApp, Facebook, and X (Twitter) — critical because WhatsApp sharing is a core channel for this niche.",
+    fix: "Create a shared buildMetadata() helper in lib/metadata.ts that always includes og:locale='en_GB', structured 1200x630 share image (width, height, alt), and matching twitter card fields across every page.",
+    steps: "Build lib/metadata.ts and wire it into app/page.tsx, app/[slug]/page.tsx, app/guides/page.tsx, and app/guides/[slug]/page.tsx.",
+    validation: "Inspect built HTML across all 4 route templates to confirm matching og:image (1200x630), og:locale, and twitter:* tags."
+  },
+  {
+    id: "AUD-06", sev: "High", cat: "On-Page SEO",
+    name: "Homepage H1 Lacks Primary Commercial Keywords ('Online Istikhara')",
+    evidence: "Verified live on https://istikharatoday.com/: <h1> is 'Seek Allah's guidance before you decide'. Primary keyword 'Online Istikhara' only appears in <p class='eyebrow'>.",
+    files: "components/HomeSections.tsx",
+    impact: "Weakens primary topical relevance signal for 'online istikhara', 'online istikhara uk', and 'online istikhara pakistan' on the highest-authority page of the domain.",
+    fix: "Refine Homepage H1 to naturally include primary keywords while keeping the warm spiritual tone (e.g., 'Online Istikhara & Islamic Guidance Before You Decide') and mention Lahore (PK) & Manchester (UK) clearly in lead copy.",
+    steps: "Update <h1> and lead copy in components/HomeSections.tsx without breaking layout/styling.",
+    validation: "Verify single <h1> on homepage via built HTML and visual layout check."
+  },
+  {
+    id: "AUD-07", sev: "Medium", cat: "On-Page SEO",
+    name: "14 of 31 Guides (45%) Missing from Contextual Autolinker + Low-Inbound Guides",
+    evidence: "Audited lib/autolink.ts against all 31 guides: 14 newer guides have zero autolink rules. 4 guides (how-many-days-to-pray-istikhara, istikhara-during-menstruation, istikhara-for-business-and-property, sunnah-duas-for-shifa-and-recovery) have only 1 contextual inbound link.",
+    files: "lib/autolink.ts",
+    impact: "New high-value long-tail guides receive weak internal PageRank flow and slower discovery/ranking.",
+    fix: "Add natural, high-precision regex anchor rules to lib/autolink.ts for all 14 uncovered guides while keeping MAX_LINKS = 6 per page so copy stays natural.",
+    steps: "Add targeted non-overlapping rules in lib/autolink.ts and run node scripts/check-links.mjs --graph to verify inbound link lift.",
+    validation: "Compare before/after contextual inbound link counts with node scripts/check-links.mjs --graph."
+  },
+  {
+    id: "AUD-08", sev: "Medium", cat: "Analytics",
+    name: "Direct WhatsApp & Phone CTA Clicks Untracked in dataLayer",
+    evidence: "Audited Header.tsx, HomeSections.tsx, FloatingContact.tsx, CtaBand.tsx, PageView.tsx: Only forms push dataLayer events; direct wa.me and tel: CTA clicks rely solely on generic GTM triggers without structured office/placement metadata.",
+    files: "components/ClickTracker.tsx (new), app/layout.tsx",
+    impact: "Cannot measure which pages or buttons (PK vs UK WhatsApp/Call) drive actual client inquiries in GA4.",
+    fix: "Add a lightweight client-side event delegator (<ClickTracker />) mounted once in layout.tsx that listens for clicks on a[href^='https://wa.me/'] and a[href^='tel:'] and pushes clean, PII-free contact_click events (channel, office, page_path) to window.dataLayer.",
+    steps: "Create tiny components/ClickTracker.tsx (zero layout impact) and include in app/layout.tsx.",
+    validation: "Click WhatsApp PK/UK & Call buttons in browser DevTools and verify window.dataLayer receives structured contact_click events."
+  },
+  {
+    id: "AUD-09", sev: "Medium", cat: "Performance",
+    name: "Image Sizing Mismatches, Missing .jpg Cache Rule & AnnouncementBar CLS",
+    evidence: "Verified files & code: istikhara-logo.webp is 512x512 (43.1 KB) rendered at 44px; quran-and-dua.webp (700x700) & salat-al-Istikhara.webp (800x800) declare width/height=900; .htaccess caches webp/png/svg but omits jpg/jpeg; AnnouncementBar.tsx hides after hydration causing session CLS.",
+    files: "public/.htaccess, components/AnnouncementBar.tsx, components/HomeSections.tsx, content/pages.ts",
+    impact: "Unnecessary bytes on every route, suboptimal caching on OG/JPG assets, and layout shift for returning visitors.",
+    fix: "Add jpg|jpeg & image/jpeg to public/.htaccess cache rules, align width/height attributes to exact intrinsic dimensions (700 & 800), generate a lean 144x144 header/footer logo WebP (keeping 512x512 for schema), and prevent AnnouncementBar CLS via inline pre-paint class or CSS rule.",
+    steps: "Update .htaccess, align image dimensions, optimize small logo variant with sharp, and fix AnnouncementBar pre-hydration flash.",
+    validation: "Run npm run build && node scripts/check-links.mjs; check CLS & image sizing in PageSpeed Insights."
+  },
+  {
+    id: "AUD-10", sev: "Medium", cat: "Content SEO",
+    name: "Outdated Privacy Policy & Meta Title/Description Polish",
+    evidence: "Audited content/pages.ts & content/guides*.ts: /privacy/ omits Online Istikhara Form and GTM/Analytics Cookie Consent Mode v2 (despite CookieBanner linking directly to /privacy/); resolving-family-disputes-islamic-way description is 162 chars (>160); 2 category hub descriptions are 111 chars; 5 service pages + /about/ lack '| Istikhara Today' brand suffix; ServiceCards.tsx is unused dead code.",
+    files: "content/pages.ts, content/guides.ts, content/guides-extra-2.ts, components/ServiceCards.tsx",
+    impact: "Reduces E-E-A-T trust/GDPR clarity for UK visitors and causes minor SERP truncation or inconsistent branding.",
+    fix: "Update /privacy/ to accurately disclose Online Istikhara Form & GTM Consent Mode v2; tighten 162-char description to <=155 chars; enrich 111-char category hub descriptions; standardize title branding; clean up unused ServiceCards.tsx if approved.",
+    steps: "Edit content/pages.ts, content/guides.ts, and content/guides-extra-2.ts; verify all lengths 45–60 (title) & 130–155 (description).",
+    validation: "Run metadata audit script + npm run build."
+  },
+  {
+    id: "AUD-11", sev: "Low", cat: "Technical SEO",
+    name: "2-Hop Redirect Chain on http://www.istikharatoday.com/ & Non-Standard Host in robots.txt",
+    evidence: "Verified live: http://www.istikharatoday.com/ -> 301 https://www.istikharatoday.com/ -> 301 https://istikharatoday.com/ -> 200. Also robots.txt includes Yandex-only 'Host:' line.",
+    files: "app/robots.ts, Hostinger hPanel (external)",
+    impact: "Minor crawl efficiency overhead on legacy http+www links; non-standard robots directive ignored by Google.",
+    fix: "Remove unnecessary 'host' property in app/robots.ts (clean Google-standard robots.txt); mark http://www 2-hop redirect as Hostinger hPanel check (optional external action).",
+    steps: "Edit app/robots.ts to remove host field; keep User-Agent, Allow, and Sitemap.",
+    validation: "Verify out/robots.txt after build."
+  },
+  {
+    id: "AUD-12", sev: "Not Audited", cat: "Off-Page SEO",
+    name: "External Data Required: GSC Performance, Live CWV Field Data, Backlink Profile & Keyword Volumes",
+    evidence: "Requires authenticated Google Search Console, GA4, PageSpeed Insights, and backlink tool access (not fabricated).",
+    files: "External Accounts (GSC, GA4/GTM, Bing Webmaster Tools, PSI)",
+    impact: "Essential for establishing official Day-0 baseline metrics and measuring real organic growth over 30 days.",
+    fix: "Set up/connect free GSC, GA4, Bing Webmaster Tools, and run live PageSpeed Insights before & after deployment.",
+    steps: "Follow Tasks T-12, T-13, and T-14 in Task Manager.",
+    validation: "Confirm sitemap accepted in GSC/Bing and baseline screenshot/metrics recorded in Performance & Keyword tabs."
+  }
+];
+
+const TASKS = [
+  {
+    id: "T-01", phase: "Phase A — Critical Analytics & Entity Foundation", order: 1,
+    title: "Fix GTM Initialization (gtm.start + noscript) & Add WhatsApp/Call Click Tracking",
+    priority: "Critical", effort: "30 min", impact: "High", scope: "Code", deps: "None",
+    what: "app/layout.tsx mein Google Tag Manager ka missing gtm.start event fix karein aur ek lightweight ClickTracker add karein jo sab WhatsApp PK/UK aur Call clicks ko clean dataLayer events mein record kare.",
+    why: "Abhi GTM container load hota hai lekin event: 'gtm.js' push nahi hota, jisse GA4 pageviews aur conversion triggers miss ho sakte hain. Client ko SEO ROI dikhane ke liye accurate tracking sabse pehla step hai.",
+    files: ["app/layout.tsx", "components/ClickTracker.tsx (new)"],
+    steps: [
+      "app/layout.tsx ke inline <head> script mein Consent Mode v2 ke foran baad window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); add karein.",
+      "<body> ke bilkul start mein standard GTM <noscript> iframe add karein.",
+      "components/ClickTracker.tsx banayein jo global click listener se wa.me aur tel: clicks detect karke { event: 'contact_click', contact_channel, contact_office, page_path } push kare (zero PII)."
+    ],
+    code: `// In app/layout.tsx inline script (after gtag('consent', 'default', ...)):
+window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+
+// In components/ClickTracker.tsx:
+"use client";
+import { useEffect } from "react";
+export default function ClickTracker() {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest("a");
+      const href = a?.getAttribute("href") ?? "";
+      if (!href.startsWith("https://wa.me/") && !href.startsWith("tel:")) return;
+      const channel = href.startsWith("tel:") ? "phone_call" : "whatsapp_click";
+      const office = href.includes("447865735327") ? "uk" : "pk";
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "contact_click", contact_channel: channel, contact_office: office, page_path: window.location.pathname });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+  return null;
+}`,
+    expected: "GTM properly initializes on every page load and every WhatsApp/Call CTA click records a structured event in dataLayer.",
+    validation: "Run npm run build, inspect out/index.html for gtm.start, and verify events in browser DevTools / Tag Assistant.",
+    criteria: "gtm.start present in built HTML; zero TypeScript/lint errors; Consent Mode v2 still defaults to denied before user choice."
+  },
+  {
+    id: "T-02", phase: "Phase A — Critical Analytics & Entity Foundation", order: 2,
+    title: "Fix Sitewide JSON-LD Entity Graph (@id /#org on All 58 Pages + Category ItemList)",
+    priority: "High", effort: "35 min", impact: "High", scope: "Code", deps: "None",
+    what: "Shared Organization aur WebSite JSON-LD nodes ko sitewide emit karein taake har Service, About, Contact aur Guide page par publisher/provider { '@id': '.../#org' } properly resolve ho.",
+    why: "Google har page ka structured data alag validate karta hai. Abhi 50+ pages par /#org dangling reference hai. Connected Knowledge Graph E-E-A-T aur AI search visibility ko strong banata hai.",
+    files: ["lib/schema.ts (new)", "app/layout.tsx", "app/page.tsx", "app/guides/[slug]/page.tsx"],
+    steps: [
+      "lib/schema.ts mein shared organizationNode() aur websiteNode() banayein (existing accurate data: Haider Shah, Lahore PK, Manchester UK, logo).",
+      "RootLayout (app/layout.tsx) mein sitewide Organization + WebSite JSON-LD render karein aur app/page.tsx se duplicate Organization/WebSite hata kar sirf Homepage FAQPage rakhein.",
+      "app/guides/[slug]/page.tsx mein Category hub ke CollectionPage schema mein hasPart (list of Article nodes in that category) add karein."
+    ],
+    code: `// lib/schema.ts
+export const siteGraph = {
+  "@graph": [
+    { "@type": "Organization", "@id": "https://istikharatoday.com/#org", name: "Istikhara Today", url: "https://istikharatoday.com/", /* logo, founder, contactPoint */ },
+    { "@type": "WebSite", "@id": "https://istikharatoday.com/#website", name: "Istikhara Today", url: "https://istikharatoday.com/", publisher: { "@id": "https://istikharatoday.com/#org" } }
+  ]
+};`,
+    expected: "Every single built HTML page contains valid Organization + WebSite entities so all @id references resolve cleanly.",
+    validation: "Inspect JSON-LD in out/online-istikhara/index.html and out/guides/what-is-istikhara/index.html; validate in Google Rich Results Test.",
+    criteria: "Zero dangling @id nodes; zero duplicate Organization schemas on homepage; valid JSON-LD syntax."
+  },
+  {
+    id: "T-03", phase: "Phase B — Metadata, Social Cards & Crawl UX", order: 3,
+    title: "Standardize Open Graph, Twitter Cards & Meta Lengths Across All Routes",
+    priority: "High", effort: "35 min", impact: "High", scope: "Code", deps: "None",
+    what: "Shared buildMetadata() helper banayein jo har route par og:locale='en_GB', 1200×630 share image dimensions/alt, aur matching Twitter card tags preserve kare, aur 162-char/111-char meta descriptions fix karein.",
+    why: "Abhi child pages layout.tsx ka og:locale aur image width/height strip kar dete hain, aur 5 service pages par OG vs Twitter images mismatch hain (WhatsApp preview toot sakta hai).",
+    files: ["lib/metadata.ts (new)", "app/page.tsx", "app/[slug]/page.tsx", "app/guides/page.tsx", "app/guides/[slug]/page.tsx", "content/guides.ts", "content/guides-extra-2.ts", "content/pages.ts"],
+    steps: [
+      "lib/metadata.ts mein helper banayein jo title, description, canonical, full OpenGraph (with locale, width: 1200, height: 630, alt), aur matching Twitter metadata return kare.",
+      "resolving-family-disputes-islamic-way ki 162-char description ko ~150 chars par trim karein; istikhara-basics aur marriage-and-rishta hub descriptions ko 135–155 chars tak enrich karein.",
+      "5 service pages + /about/ ke titles mein consistent brand formatting ensure karein (<=60 chars)."
+    ],
+    code: `// lib/metadata.ts
+export function pageMetadata({ title, description, path, type = "website", modifiedTime }) {
+  const image = { url: \`\${site.url}\${shareImage}\`, width: 1200, height: 630, alt: title };
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, siteName: site.brand, locale: "en_GB", type, ...(modifiedTime ? { modifiedTime } : {}), images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+  };
+}`,
+    expected: "100% of pages output consistent 1200x630 social cards, og:locale=en_GB, and optimal meta lengths.",
+    validation: "Run metadata audit script against built out/ HTML files and verify zero >160 char descriptions or OG/Twitter mismatches.",
+    criteria: "All 58 pages have og:locale, og:image:width=1200, matching twitter:image, and clean title/desc lengths."
+  },
+  {
+    id: "T-04", phase: "Phase B — Metadata, Social Cards & Crawl UX", order: 4,
+    title: "Create Branded Custom 404 Page (app/not-found.tsx) & Clean robots.ts",
+    priority: "High", effort: "20 min", impact: "Medium", scope: "Code", deps: "None",
+    what: "Branded app/not-found.tsx banayein jo site design match kare aur visitors ko popular pages (Online Istikhara, How to Pray, Guides, Contact) par wapis bheje; aur app/robots.ts se non-standard Host line hatayein.",
+    why: "Generic Next.js 404 page homepage title dikhata hai aur user ko dead end par chhor deta hai.",
+    files: ["app/not-found.tsx (new)", "app/robots.ts"],
+    steps: [
+      "app/not-found.tsx create karein with metadata title 'Page Not Found | Istikhara Today' and robots: { index: false, follow: true }.",
+      "Clear helpful buttons add karein: Home, Online Istikhara, How to Pray Istikhara, Guides, Contact Us.",
+      "app/robots.ts se host: site.url remove karein (keep User-Agent, Allow, Sitemap)."
+    ],
+    code: `// app/not-found.tsx
+import type { Metadata } from "next";
+import Link from "next/link";
+export const metadata: Metadata = {
+  title: { absolute: "Page Not Found | Istikhara Today" },
+  robots: { index: false, follow: true },
+};`,
+    expected: "out/404.html renders branded UI with recovery links + noindex; out/robots.txt is clean Google-standard.",
+    validation: "Run npm run build and inspect out/404.html and out/robots.txt.",
+    criteria: "Custom 404 builds cleanly without breaking check-links.mjs; .htaccess still serves ErrorDocument 404 /404.html."
+  },
+  {
+    id: "T-05", phase: "Phase B — Metadata, Social Cards & Crawl UX", order: 5,
+    title: "Optimize Homepage H1 Keyword Targeting & Fix Footer SERP Snippet Leak (data-nosnippet)",
+    priority: "High", effort: "20 min", impact: "High", scope: "Code", deps: "None",
+    what: "Homepage <h1> mein primary keyword 'Online Istikhara & Islamic Guidance' naturally shamil karein, aur Footer boilerplate + CookieBanner + AnnouncementBar par data-nosnippet add karein.",
+    why: "Live Google SERP mein 5/6 branded results par Google main content ke bajaye footer text ('istikharatoday.com logo...') dikha raha hai! data-nosnippet Google ko force karta hai ke woh page ka real content snippet mein dikhaye.",
+    files: ["components/HomeSections.tsx", "components/Footer.tsx", "components/CookieBanner.tsx", "components/AnnouncementBar.tsx"],
+    steps: [
+      "HomeSections.tsx mein <h1> update karein: 'Online Istikhara & Islamic Guidance Before You Decide' aur lead paragraph mein Lahore (Pakistan) & Manchester (UK) clearly mention karein.",
+      "Footer.tsx ke <footer>, CookieBanner.tsx ke <aside>, aur AnnouncementBar.tsx par data-nosnippet attribute add karein."
+    ],
+    code: `<footer className="site-footer" data-nosnippet>
+  ...
+</footer>`,
+    expected: "Stronger homepage keyword relevance + cleaner, high-CTR Google search snippets from actual page body copy.",
+    validation: "Inspect built out/index.html for updated <h1> and data-nosnippet attributes.",
+    criteria: "Design & visual hierarchy preserved; compliance guard passes."
+  },
+  {
+    id: "T-06", phase: "Phase C — High-Impact Content & Internal Linking", order: 6,
+    title: "Expand 7 Thin Commercial Service Pages + Online Istikhara UK/PK Relevance",
+    priority: "High", effort: "90 min", impact: "Very High", scope: "Code", deps: "T-05",
+    what: "7 thin service pages (101–156 words) aur /online-istikhara/ ko 350–500+ words ke helpful, Quran-and-Sunnah-sourced sections, UK/PK availability details, checklists, aur 3–4 real FAQs ke saath upgrade karein.",
+    why: "Commercial keywords ('online istikhara uk', 'online istikhara pakistan', 'istikhara for marriage') par rank karne wale competitors detailed bilingual/structured content dete hain. 101-word pages kabhi competitive head terms nahi jeet sakte.",
+    files: ["content/pages.ts"],
+    steps: [
+      "Priority order mein expand karein: (1) online-istikhara (add UK & Pakistan office/timezone section + Roman Urdu terms), (2) istikhara-for-marriage, (3) istikhara-for-business-career, (4) islamic-consultation (add 3 FAQs!), (5) waiting-for-a-rishta, (6) marriage-guidance, (7) family-disputes, (8) quran-and-dua-guidance, (9) wazaif-and-duas.",
+      "Har page mein primary Quran/Hadith references, practical bullet checklists, aur natural Roman Urdu phrases (jaise shadi ke liye istikhara, pasand ki shadi, rishta) shamil karein.",
+      "updated dates ko '2026-12-11' par update karein taake sitemap lastmod fresh signal de!"
+    ],
+    code: `// Compliance Check after every edit:
+npm run check:claims`,
+    expected: "Every commercial service page becomes a 350–500+ word authoritative landing page with 3–4 FAQs and clear UK/PK relevance.",
+    validation: "Run npm run check:claims (MUST PASS with 0 violations!) and verify word counts with audit script.",
+    criteria: "All 10 service pages >= 300 words, >= 2–4 FAQs each, 100% check-claims.mjs compliant."
+  },
+  {
+    id: "T-07", phase: "Phase C — High-Impact Content & Internal Linking", order: 7,
+    title: "Upgrade Thin Trust Pages (/faq/, /how-it-works/, /contact/) & Fix /privacy/ Disclosure",
+    priority: "Medium", effort: "30 min", impact: "Medium", scope: "Code", deps: "T-06",
+    what: "/faq/ ko 10–12 comprehensive Q&As se enrich karein, /how-it-works/ & /contact/ (UK/PK hours & process) ko deeper banayein, aur /privacy/ mein Online Istikhara Form + GTM Consent Mode v2 disclose karein.",
+    why: "E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) aur UK GDPR compliance ke liye accurate Privacy Policy + thorough FAQ & Contact pages zaroori hain.",
+    files: ["content/pages.ts"],
+    steps: [
+      "/privacy/ mein 'Online Istikhara Form' aur 'Analytics & Cookies (Google Tag Manager / Consent Mode v2)' section add karein.",
+      "/faq/ mein intro copy + 5–7 high-search questions (UK/PK timing, fee clarity, marriage/job istikhara, repeating istikhara, privacy) add karein.",
+      "/how-it-works/ aur /contact/ mein clear expectations, time zones (PKT & GMT/BST), aur response workflow add karein."
+    ],
+    code: `// Updated Privacy section covers:
+// 1. Both Footer form & Online Istikhara Form (client-side WhatsApp only)
+// 2. Essential storage (cookie-consent-v1, hide-announce) + Optional GTM Analytics cookies`,
+    expected: "Accurate privacy disclosure matching CookieBanner + zero thin-snippet issues on core trust pages.",
+    validation: "Run npm run check:claims && npm run build; inspect rendered /privacy/ and /faq/ HTML.",
+    criteria: "/privacy/ matches actual site tracking; /faq/ has 10+ well-structured Q&As."
+  },
+  {
+    id: "T-08", phase: "Phase C — High-Impact Content & Internal Linking", order: 8,
+    title: "Expand Contextual Autolinker (lib/autolink.ts) to Cover All 31 Guides",
+    priority: "Medium", effort: "25 min", impact: "High", scope: "Code", deps: "T-06",
+    what: "lib/autolink.ts mein un 14 missing guides ke liye targeted anchor-text rules add karein jo abhi bilkul autolink nahi ho rahe.",
+    why: "Internal links Google ko topical clusters samjhate hain aur naye long-tail guides ko authority pass karte hain — zero extra manual editing per post!",
+    files: ["lib/autolink.ts"],
+    steps: [
+      "14 missing guides ke liye specific, natural regex patterns add karein (most specific phrases first so broader rules don't shadow them).",
+      "MAX_LINKS = 6 preserve rakhein taake pages over-optimized na lagen.",
+      "Build ke baad node scripts/check-links.mjs --graph chala kar verify karein ke sab 31 guides ko strong contextual inbound links mil rahe hain."
+    ],
+    code: `{ re: /\\b(?:how many days|7 days of istikhara|repeat istikhara)\\b/i, href: "/guides/how-many-days-to-pray-istikhara/" },
+{ re: /\\b(?:during menstruation|during her period|haiz)\\b/i, href: "/guides/istikhara-during-menstruation/" },
+{ re: /\\b(?:Surah Yaseen|Surah Waqiah|Surah Mulk)\\b/i, href: "/guides/surah-yaseen-waqiah-mulk-daily-routine/" },`,
+    expected: "All 31 guides participate in the contextual internal link graph; lowest inbound count rises from 1 to 3+.",
+    validation: "Run npm run build && node scripts/check-links.mjs --graph.",
+    criteria: "0 broken internal links; 0 non-trailing-slash links; improved contextual link distribution."
+  },
+  {
+    id: "T-09", phase: "Phase D — Performance, CWV & Hygiene", order: 9,
+    title: "Fix Image Attributes, Optimize Small Logo WebP, Add .jpg Cache & Fix AnnouncementBar CLS",
+    priority: "Medium", effort: "30 min", impact: "Medium", scope: "Code", deps: "None",
+    what: "Header/Footer ke liye optimized ~144×144 logo WebP banayein, 700/800 image width/height align karein, .htaccess mein .jpg cache add karein, aur AnnouncementBar hydration shift fix karein.",
+    why: "Faster LCP, zero session CLS, aur better browser caching — seedha PageSpeed Insights score aur mobile UX improve karta hai.",
+    files: ["public/.htaccess", "components/AnnouncementBar.tsx", "components/Header.tsx", "components/Footer.tsx", "components/HomeSections.tsx", "content/pages.ts"],
+    steps: [
+      "public/.htaccess mein FilesMatch aur mod_expires mein jpg|jpeg / image/jpeg add karein.",
+      "HomeSections.tsx (700x700) aur content/pages.ts (700 & 800) ke width/height attributes exact intrinsic image size se match karein.",
+      "sharp se public/uploads/2021/04/istikhara-logo-sm.webp (144x144, ~5 KB) generate karke Header/Footer mein use karein (512px logo JSON-LD ke liye intact rakhein).",
+      "AnnouncementBar.tsx mein useSyncExternalStore / inline pre-hydration class use karke flash/CLS eliminate karein."
+    ],
+    code: `# public/.htaccess
+<FilesMatch "\\.(webp|svg|png|jpe?g|ico|mp3)$">
+Header set Cache-Control "public, max-age=15552000"
+</FilesMatch>
+ExpiresByType image/jpeg "access plus 6 months"`,
+    expected: "~35+ KB saved on every page load, accurate image dimensions, proper JPEG caching, zero AnnouncementBar CLS.",
+    validation: "Run npm run build && node scripts/check-links.mjs; test before/after on PageSpeed Insights.",
+    criteria: "All assets load cleanly with 200 OK; zero broken asset paths."
+  },
+  {
+    id: "T-10", phase: "Phase D — Performance, CWV & Hygiene", order: 10,
+    title: "Full Local QA: Install Deps, Lint, TypeScript Check, Production Build & Link Graph Audit",
+    priority: "Critical", effort: "25 min", impact: "High", scope: "Code", deps: "T-01..T-09",
+    what: "Sab code changes ke baad full automated QA suite run karein: npm ci, npm run lint, npx tsc --noEmit, npm run build (includes check-claims + check-links), aur output HTML verification.",
+    why: "Guaranteed zero build regressions, zero TypeScript errors, zero broken links, aur 100% clean deployment readiness.",
+    files: ["package.json", "out/ (generated)"],
+    steps: [
+      "Run npm ci (install exact lockfile deps).",
+      "Run npm run lint && npx tsc --noEmit.",
+      "Run npm run build (runs check-claims -> next build -> check-links).",
+      "Run node scripts/check-links.mjs --graph aur inspect key out/*.html files."
+    ],
+    code: `npm ci && npm run lint && npx tsc --noEmit && npm run build && node scripts/check-links.mjs --graph`,
+    expected: "Clean exit code 0 across lint, TypeScript, compliance guard, Next.js static export, and link checker.",
+    validation: "All commands exit 0; verify out/sitemap.xml, out/robots.txt, out/404.html, and out/index.html.",
+    criteria: "Zero errors or regressions across all 58 built HTML routes."
+  },
+  {
+    id: "T-11", phase: "Phase D — Performance, CWV & Hygiene", order: 11,
+    title: "Generate Client-Facing Report (SEO-AUDIT-AND-IMPLEMENTATION-REPORT.md)",
+    priority: "High", effort: "20 min", impact: "High", scope: "Code", deps: "T-10",
+    what: "Professional, evidence-based client report generate karein jisme Executive Summary, Verified Audit, Implemented Fixes, Live SERP Baseline, External Setup Steps, aur 30-Day Growth Plan shamil ho.",
+    why: "Client ko clear ROI, professionalism, aur transparent expectations dikhane ke liye yeh final deliverable sabse zyada impression create karta hai.",
+    files: ["SEO-AUDIT-AND-IMPLEMENTATION-REPORT.md (new)"],
+    steps: [
+      "Sab verified before/after changes aur build QA outputs report mein document karein.",
+      "Verified Dec 11 SERP Baseline table + honest 30-day ranking timeline include karein."
+    ],
+    code: `# Deliverable path:
+SEO-AUDIT-AND-IMPLEMENTATION-REPORT.md`,
+    expected: "Client-ready executive SEO audit & implementation report ready to share as MD or PDF.",
+    validation: "Review report to confirm zero fabricated metrics, zero fake ranking promises, and 100% verified changes.",
+    criteria: "Report matches actual git diff and verified audit findings."
+  },
+  {
+    id: "T-12", phase: "Phase E — Free External Tools & Launch (User Action)", order: 12,
+    title: "Connect Free Google Search Console & Bing Webmaster Tools + Submit Sitemap & IndexNow",
+    priority: "High", effort: "25 min", impact: "Very High", scope: "External", deps: "T-10 (after deploy)",
+    what: "Free Google Search Console aur Bing Webmaster Tools account mein istikharatoday.com verify karein (existing verification files delete kiye baghair!), sitemap.xml submit karein, aur npm run indexnow run karein.",
+    why: "GSC se aapko real Google impressions, clicks, average position, aur indexing errors milenge — yehi client ko 2–4 weeks baad genuine ranking improvement prove karega!",
+    files: ["public/google14c8e85f235de2c9.html (keep!)", "public/BingSiteAuth.xml (keep!)", "scripts/indexnow.mjs"],
+    steps: [
+      "search.google.com/search-console par apna free Google account kholein -> Add Property -> URL Prefix: https://istikharatoday.com/ (ya client se existing GSC mein Full User access lein).",
+      "Agar naya HTML verification file mile to public/ mein add karein (purani google14c8e85f235de2c9.html mat delete karein!).",
+      "Sitemaps tab mein https://istikharatoday.com/sitemap.xml submit karein.",
+      "URL Inspection tool se top 5 updated service pages par 'Request Indexing' click karein.",
+      "Deploy ke baad terminal mein npm run indexnow run karein (Bing/Yandex instant ping)."
+    ],
+    code: `npm run indexnow`,
+    expected: "Sitemap discovered & processing in GSC & Bing; IndexNow returns HTTP 200/202 for all 58 URLs.",
+    validation: "GSC Sitemaps shows 'Success' (58 discovered URLs); IndexNow prints HTTP 200/202.",
+    criteria: "GSC & Bing active; Day-0 baseline export saved."
+  },
+  {
+    id: "T-13", phase: "Phase E — Free External Tools & Launch (User Action)", order: 13,
+    title: "Verify GA4 / GTM Conversion Events & Run Before/After PageSpeed Insights",
+    priority: "High", effort: "20 min", impact: "High", scope: "External", deps: "T-01, T-09 (after deploy)",
+    what: "Free GA4/Tag Assistant se verify karein ke GTM-P3W5R3DD ab pageviews + istikhara_form_submit + contact_click events fire kar raha hai, aur pagespeed.web.dev par Mobile & Desktop CWV record karein.",
+    why: "Client ko technical speed proof (LCP/INP/CLS) aur WhatsApp conversion tracking proof milta hai.",
+    files: ["External: tagassistant.google.com, pagespeed.web.dev"],
+    steps: [
+      "Deploy se PEHLE aur BAAD mein https://pagespeed.web.dev/ par https://istikharatoday.com/ aur /online-istikhara/ test karein.",
+      "Real numbers is dashboard ke Performance Center tab mein save karein.",
+      "tagassistant.google.com par site preview karein aur CookieBanner accept karke WhatsApp button & form test karein."
+    ],
+    code: `URL 1: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fistikharatoday.com%2F
+URL 2: https://search.google.com/test/rich-results?url=https%3A%2F%2Fistikharatoday.com%2Fonline-istikhara%2F`,
+    expected: "Verified real Before/After PSI scores + confirmed GTM/GA4 firing.",
+    validation: "Screenshot PSI & Rich Results Test results for client handover.",
+    criteria: "Performance Center updated with real measured values."
+  },
+  {
+    id: "T-14", phase: "Phase E — Free External Tools & Launch (User Action)", order: 14,
+    title: "Client Approval: Hostinger 2-Hop Redirect Check & Genuine Client Reviews",
+    priority: "Low", effort: "15 min", impact: "Medium", scope: "Client", deps: "Client Coordination",
+    what: "Client se 2 optional off-code items coordinate karein: (1) Hostinger hPanel HTTPS redirect order (for http://www single-hop), (2) 3–5 real clients ki written permission ke saath genuine reviews (content/reviews.ts).",
+    why: "Real testimonials social proof aur conversion rate boost karte hain (note: fake reviews kabhi add nahi karne — Google Ads policy + ethical rule!).",
+    files: ["content/reviews.ts", "Hostinger hPanel (external)"],
+    steps: [
+      "Client se poochein ke kya unke paas real clients ke WhatsApp/written permission reviews hain.",
+      "Existing GitHub repo / Hostinger FTP secrets confirm karein taake git push par deploy.yml automatically live update kar de."
+    ],
+    code: `// content/reviews.ts (ONLY with real client written permission!)
+export const reviews: Review[] = [
+  // { name: "A. K.", city: "Manchester, UK", text: "..." }
+];`,
+    expected: "Clean deployment pipeline & ethical social proof roadmap aligned with client.",
+    validation: "Client signs off on handover checklist.",
+    criteria: "Client notified of external items cleanly."
+  }
+];
+
+const KEYWORDS = [
+  { kw: "istikhara today", intent: "Branded", cls: "Primary", url: "/", base: "#1–#6 (6 URLs)", vol: "Requires Verification", comp: "Own brand (footer snippet leak on 5/6 URLs — fix via data-nosnippet)" },
+  { kw: "online istikhara", intent: "Commercial", cls: "Primary", url: "/online-istikhara/", base: "Not in Top 6", vol: "Requires Verification", comp: "dawateislami.net, istikhara.app, ahtishamkazmi.com" },
+  { kw: "online istikhara uk", intent: "Commercial", cls: "Primary", url: "/online-istikhara/", base: "Not in Top 6", vol: "Requires Verification", comp: "siratguidance.store, madanischolar.com, istikharahome.com — HUGE UK GAP" },
+  { kw: "online istikhara pakistan", intent: "Commercial", cls: "Primary", url: "/online-istikhara/", base: "Not in Top 6", vol: "Requires Verification", comp: "dawateislami.net, roshnicentre.com, ahtishamkazmi.com" },
+  { kw: "online istikhara UK Pakistan", intent: "Commercial", cls: "Secondary", url: "/", base: "#8 (Live Verified)", vol: "Requires Verification", comp: "dawateislami.net, madanischolar.com, istikharaonline.pk — Closest Page 1 win!" },
+  { kw: "istikhara for marriage online", intent: "Commercial", cls: "Primary", url: "/istikhara-for-marriage/", base: "Not in Top 6", vol: "Requires Verification", comp: "dawateislami.net, istikhara.app, roshnicentre.com" },
+  { kw: "istikhara for love marriage", intent: "Commercial", cls: "Primary", url: "/istikhara-for-love-marriage/", base: "Not in Top 5", vol: "Requires Verification", comp: "seekersguidance.org, yaqeeninstitute.org, professorrahat.com" },
+  { kw: "istikhara for business and job", intent: "Commercial", cls: "Secondary", url: "/istikhara-for-business-career/", base: "Requires GSC Check", vol: "Requires Verification", comp: "Currently thin (156w) — expand to 400+ words" },
+  { kw: "online islamic consultation", intent: "Commercial", cls: "Secondary", url: "/islamic-consultation/", base: "Requires GSC Check", vol: "Requires Verification", comp: "Currently thin (101w, 0 FAQs) — expand + add FAQs" },
+  { kw: "how to pray istikhara step by step", intent: "Informational", cls: "Primary", url: "/salat-al-istikhara/", base: "Not in Top 5", vol: "Requires Verification", comp: "islamic-relief.org, yaqeeninstitute.org, muslim.sg, dar-us-salam.com" },
+  { kw: "istikhara dua word by word", intent: "Informational", cls: "Secondary", url: "/guides/how-istikhara-dua-word-by-word/", base: "Requires GSC Check", vol: "Requires Verification", comp: "Good existing guide (384w) — strengthen internal links" },
+  { kw: "do you need a dream after istikhara", intent: "Informational", cls: "Secondary", url: "/guides/do-you-need-a-dream-after-istikhara/", base: "Not in Top 5", vol: "Requires Verification", comp: "seekersguidance.org, yaqeeninstitute.org, YouTube" },
+  { kw: "can someone else do istikhara for you", intent: "Informational", cls: "Secondary", url: "/guides/can-someone-else-do-istikhara-for-you/", base: "Requires GSC Check", vol: "Requires Verification", comp: "High commercial bridge to /online-istikhara/" },
+  { kw: "best time to pray istikhara", intent: "Informational", cls: "Secondary", url: "/guides/best-time-for-istikhara/", base: "Requires GSC Check", vol: "Requires Verification", comp: "230w — strong cluster anchor for Istikhara Basics" },
+  { kw: "pasand ki shadi istikhara", intent: "Commercial", cls: "Secondary", url: "/istikhara-for-love-marriage/", base: "Requires GSC Check", vol: "Requires Verification", comp: "High-intent PK/UK Roman Urdu query — reinforce in copy" },
+  { kw: "rohani ilaj sunnah guide", intent: "Informational", cls: "Secondary", url: "/guides/rohani-ilaj-in-islam-sunnah-guide/", base: "Requires GSC Check", vol: "Requires Verification", comp: "Ethical Sunnah positioning (captures /rohani-ilaj/ 301 equity)" }
+];
+
+const TECH_MODULES = [
+  { title: "XML Sitemap", status: "Good (58 URLs)", badge: "b-done", body: "Generated statically via app/sitemap.ts with manual updated dates (no fake build-date churn). Verified live 200 OK (application/xml). Action: update lastmod dates when expanding pages in Phase C." },
+  { title: "Robots.txt", status: "Minor Polish", badge: "b-low", body: "Live 200 OK (text/plain), Allow: /, points to /sitemap.xml. Minor cleanup: remove Yandex-only Host: line in app/robots.ts." },
+  { title: "Canonicals & Trailing Slash", status: "Verified Clean", badge: "b-done", body: "trailingSlash: true + self-referencing absolute canonicals on all 58 routes + Apache 301 redirect from non-slash to slash verified live." },
+  { title: "Indexability & 404 Handling", status: "Needs Custom 404", badge: "b-high", body: "Live pages serve index, follow + X-Robots-Tag: index, follow. Missing URLs return HTTP 404 + noindex, nofollow, BUT render unbranded Next.js default 404 with homepage title. Fix: create app/not-found.tsx." },
+  { title: "JSON-LD Structured Data", status: "Broken @id Graph", badge: "b-high", body: "Organization (@id: /#org) is only emitted on Homepage. All 10 Service pages, /about/, /contact/, and 31 Guides have dangling /#org references. Fix: emit Organization + WebSite sitewide in layout.tsx." },
+  { title: "Redirects & Security", status: "1 External Chain", badge: "b-medium", body: "Single-hop 301s work for http://, https://www., /index.html, /blog/, /about-us/, /rohani-ilaj/; withdrawn images return 410 Gone; PHP blocked. Minor 2-hop chain on http://www. (Hostinger hPanel order)." },
+  { title: "Core Web Vitals & Caching", status: "4 Code Fixes", badge: "b-medium", body: "Brotli/Gzip + HSTS active. Fixes: resize 43KB 512px logo for 44px header, fix AnnouncementBar hydration CLS, add .jpg cache header to .htaccess, align 700/800 image dimensions. Field CWV: Not Audited (run PSI)." },
+  { title: "JavaScript Rendering (SSG)", status: "Optimal", badge: "b-done", body: "100% Static HTML Export (output: 'export'). Full prose, headings, FAQs, links, and JSON-LD are delivered in initial HTML without client JS dependency. Googlebot sees complete content immediately." }
+];
+
+const CORE_PAGES = [
+  { url: "/", type: "Home", t: 55, d: 133, w: 410, faq: 6, act: "Add primary keyword to H1 + UK/PK lead clarity" },
+  { url: "/online-istikhara/", type: "Service", t: 53, d: 150, w: 304, faq: 4, act: "Add UK & Pakistan availability section + Roman Urdu terms" },
+  { url: "/istikhara-for-marriage/", type: "Service", t: 58, d: 154, w: 215, faq: 3, act: "Expand to 400+ words (checklist + UK/PK rishta context)" },
+  { url: "/istikhara-for-love-marriage/", type: "Service", t: 45, d: 150, w: 226, faq: 3, act: "Add brand suffix in title + expand halal process" },
+  { url: "/istikhara-for-business-career/", type: "Service", t: 50, d: 149, w: 156, faq: 2, act: "THIN — Expand to 380+ words + 3rd FAQ + brand suffix" },
+  { url: "/quran-and-dua-guidance/", type: "Service", t: 47, d: 154, w: 115, faq: 2, act: "THIN — Expand to 350+ words + Sunnah Adhkar table" },
+  { url: "/waiting-for-a-rishta/", type: "Service", t: 47, d: 156, w: 111, faq: 1, act: "THIN — Expand to 350+ words + 3 FAQs + brand suffix" },
+  { url: "/marriage-guidance/", type: "Service", t: 58, d: 159, w: 125, faq: 1, act: "THIN — Expand to 350+ words + 3 FAQs" },
+  { url: "/family-disputes/", type: "Service", t: 43, d: 138, w: 102, faq: 1, act: "THIN — Expand to 350+ words + 3 FAQs + brand suffix" },
+  { url: "/wazaif-and-duas/", type: "Service", t: 41, d: 140, w: 125, faq: 1, act: "THIN — Expand to 380+ words + 3 FAQs + brand suffix" },
+  { url: "/islamic-consultation/", type: "Service", t: 45, d: 142, w: 101, faq: 0, act: "THIN & 0 FAQs — Expand to 350+ words + add 3 FAQs" },
+  { url: "/salat-al-istikhara/", type: "Info Pillar", t: 54, d: 154, w: 425, faq: 3, act: "Fix image attr (800x800); strong existing pillar" },
+  { url: "/how-it-works/", type: "Info", t: 53, d: 145, w: 57, faq: 0, act: "THIN — Expand process, PKT/GMT hours & expectations" },
+  { url: "/faq/", type: "Info", t: 49, d: 128, w: 7, faq: 5, act: "THIN — Add intro + expand to 10+ comprehensive FAQs" },
+  { url: "/about/", type: "Info (E-E-A-T)", t: 43, d: 145, w: 227, faq: 0, act: "Add '| Istikhara Today' brand consistency + fix @id org" },
+  { url: "/contact/", type: "Info", t: 51, d: 143, w: 63, faq: 0, act: "THIN — Add Lahore/Manchester desk hours & expectations" },
+  { url: "/privacy/", type: "Legal", t: 32, d: 149, w: 128, faq: 0, act: "Disclose IstikharaForm + GTM/Consent Mode v2 cookies" },
+  { url: "/terms/", type: "Legal", t: 30, d: 155, w: 51, faq: 0, act: "Footer data-nosnippet fixes nav-menu SERP snippet" },
+  { url: "/guides/ + 6 Hubs + 31 Guides", type: "Blog Cluster", t: 54, d: 142, w: 265, faq: 2, act: "Fix 162-char desc, 111-char hub descs, add 14 autolinks" }
+];
+
+const PERF_METRICS = [
+  { key: "psi_mob", label: "PageSpeed Score (Mobile)", target: ">= 90" },
+  { key: "psi_desk", label: "PageSpeed Score (Desktop)", target: ">= 95" },
+  { key: "lcp", label: "LCP — Largest Contentful Paint", target: "<= 2.5s" },
+  { key: "inp", label: "INP — Interaction to Next Paint", target: "<= 200ms" },
+  { key: "cls", label: "CLS — Cumulative Layout Shift", target: "<= 0.10" },
+  { key: "ttfb", label: "TTFB — Time to First Byte", target: "<= 0.8s" }
+];
+
+const CLI_COMMANDS = [
+  { label: "1. Install dependencies (exact lockfile)", cmd: "npm ci" },
+  { label: "2. Run ESLint + TypeScript typecheck", cmd: "npm run lint && npx tsc --noEmit" },
+  { label: "3. Run Compliance Guard + Static Production Build + Link Checker", cmd: "npm run build" },
+  { label: "4. Inspect Internal Link Graph (verify autolink improvements)", cmd: "node scripts/check-links.mjs --graph" },
+  { label: "5. Submit all 58 canonical URLs to Bing/Yandex IndexNow (after live deploy)", cmd: "npm run indexnow" }
+];
+
+const QA_ITEMS = [
+  "npm run lint & npx tsc --noEmit pass with 0 errors",
+  "npm run check:claims passes with 0 prohibited/compliance wording issues",
+  "npm run build succeeds and generates all 58 HTML pages + 404.html",
+  "node scripts/check-links.mjs passes (0 broken links, 0 broken sitemap URLs)",
+  "out/index.html contains gtm.start initialization + GTM noscript + Consent Mode v2",
+  "JSON-LD Organization (@id: /#org) is present on Homepage, Service, and Guide pages",
+  "All tested pages have og:locale=en_GB, 1200x630 og:image, and matching twitter:image",
+  "Custom out/404.html renders branded navigation + robots noindex",
+  "Footer & CookieBanner include data-nosnippet to prevent SERP boilerplate snippets",
+  "No accidental noindex or robots.txt disallow on indexable pages"
+];
+
+const HANDOVER_ITEMS = [
+  "Push verified changes to main branch & confirm GitHub Actions Hostinger deploy succeeds",
+  "Verify live site on https://istikharatoday.com/ (Home, Service page, Guide, 404, robots.txt, sitemap.xml)",
+  "Connect free Google Search Console & submit https://istikharatoday.com/sitemap.xml",
+  "Connect free Bing Webmaster Tools & run npm run indexnow",
+  "Run PageSpeed Insights (Mobile + Desktop) & save Post-SEO metrics in Performance Center",
+  "Validate 3 key URLs in Google Rich Results Test (Home, /online-istikhara/, a Guide)",
+  "Share SEO-AUDIT-AND-IMPLEMENTATION-REPORT.md + PDF print of this Command Center with client",
+  "Schedule Day-14 & Day-30 GSC ranking review with client (update Keyword Rank Lab)"
+];
+
+// ==================== STATE MANAGEMENT (localStorage) ====================
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return {
+    taskStatus: {},
+    qa: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true },
+    handover: {},
+    perf: {},
+    kwPost: {}
+  };
+}
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+const COMPLETED_IN_CODE = {
+  "T-01": "Completed", "T-02": "Completed", "T-03": "Completed", "T-04": "Completed",
+  "T-05": "Completed", "T-06": "Completed", "T-07": "Completed", "T-08": "Completed",
+  "T-09": "Completed", "T-10": "Completed", "T-11": "Completed"
+};
+function getTaskStatus(id) { return state.taskStatus[id] || COMPLETED_IN_CODE[id] || "Not Started"; }
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+// ==================== ICONS ====================
+function iconSvg(name) {
+  const paths = {
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+    check: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+    award: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>'
+  };
+  return `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths[name] || ""}</svg>`;
+}
+
+function sevBadge(s) {
+  const map = { Critical: "b-critical", High: "b-high", Medium: "b-medium", Low: "b-low", "Not Audited": "b-deferred" };
+  return `<span class="badge ${map[s] || "b-neutral"}">${s}</span>`;
+}
+function statusBadge(s) {
+  const map = { Completed: "b-done", "In Progress": "b-progress", Blocked: "b-blocked", Deferred: "b-deferred", "Not Started": "b-neutral" };
+  return `<span class="badge ${map[s] || "b-neutral"}">${s}</span>`;
+}
+
+// ==================== NAVIGATION ====================
+function renderNav() {
+  const nav = document.getElementById("navList");
+  const doneCount = TASKS.filter(t => getTaskStatus(t.id) === "Completed").length;
+  nav.innerHTML = NAV_ITEMS.map(item => {
+    const b = item.id === "tasks" ? `${doneCount}/${TASKS.length}` : item.badge;
+    return `<button class="nav-btn ${item.id === currentTab ? "active" : ""}" data-tab="${item.id}">
+      <span class="nav-left">${iconSvg(item.icon)}<span>${item.label}</span></span>
+      ${b ? `<span class="nav-badge">${b}</span>` : ""}
+    </button>`;
+  }).join("");
+  nav.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+}
+
+let currentTab = "overview";
+function switchTab(id) {
+  currentTab = id;
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById("tab-" + id);
+  if (target) target.classList.add("active");
+  const meta = NAV_ITEMS.find(n => n.id === id);
+  if (meta) {
+    document.getElementById("viewTitle").textContent = meta.label;
+    document.getElementById("viewSubtitle").textContent = meta.sub;
+  }
+  document.getElementById("sidebar").classList.remove("open");
+  renderNav();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== PROGRESS & OVERVIEW ====================
+function updateProgressMetrics() {
+  const total = TASKS.length;
+  const done = TASKS.filter(t => getTaskStatus(t.id) === "Completed").length;
+  const prog = TASKS.filter(t => getTaskStatus(t.id) === "In Progress").length;
+  const block = TASKS.filter(t => getTaskStatus(t.id) === "Blocked").length;
+  const pend = total - done - prog - block;
+  const pct = Math.round((done / total) * 100);
+
+  document.getElementById("sidePct").textContent = pct + "%";
+  document.getElementById("sideBar").style.width = pct + "%";
+  document.getElementById("sideCount").textContent = `${done} of ${total} tasks completed`;
+  document.getElementById("kpiPct").textContent = pct + "%";
+  document.getElementById("kpiDoneText").textContent = `${done} / ${total} tasks completed`;
+  document.getElementById("ovDone").textContent = done;
+  document.getElementById("ovProg").textContent = prog;
+  document.getElementById("ovPend").textContent = pend;
+  document.getElementById("ovBlock").textContent = block;
+  document.getElementById("ringText").textContent = pct + "%";
+  const circ = 314.16;
+  document.getElementById("ringCircle").style.strokeDashoffset = (circ - (circ * pct) / 100).toFixed(2);
+  document.getElementById("ovStatusBadge").textContent = pct === 100 ? "Sprint Complete" : done > 0 || prog > 0 ? "In Execution" : "Ready for Approval";
+
+  // Severity bars
+  const counts = { Critical: 0, High: 0, Medium: 0, Low: 0 };
+  AUDIT_FINDINGS.forEach(a => { if (counts[a.sev] !== undefined) counts[a.sev]++; });
+  const maxC = Math.max(...Object.values(counts), 1);
+  const colors = { Critical: "var(--red)", High: "var(--amber)", Medium: "var(--blue)", Low: "#94a3b8" };
+  document.getElementById("severityBars").innerHTML = Object.entries(counts).map(([k, v]) => `
+    <div class="bar-row" style="grid-template-columns: 90px 1fr 30px;">
+      <span style="color:var(--text-soft)">${k}</span>
+      <div class="bar-row-track"><div class="bar-row-fill" style="width:${(v/maxC)*100}%; background:${colors[k]}"></div></div>
+      <span class="mono" style="text-align:right">${v}</span>
+    </div>
+  `).join("");
+
+  renderDeliverySummary();
+  renderNav();
+}
+
+// ==================== AUDIT TAB ====================
+function renderAudit() {
+  const q = document.getElementById("auditSearch").value.toLowerCase();
+  const cat = document.getElementById("auditCat").value;
+  const sev = document.getElementById("auditSev").value;
+  const list = AUDIT_FINDINGS.filter(a => {
+    if (cat !== "all" && a.cat !== cat) return false;
+    if (sev !== "all" && a.sev !== sev) return false;
+    if (q && !JSON.stringify(a).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const el = document.getElementById("auditList");
+  if (!list.length) {
+    el.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No audit findings match your current filters.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(a => `
+    <article class="audit-card">
+      <div class="audit-top">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="mono" style="color:var(--gold); font-weight:700;">${a.id}</span>
+          <strong style="font-size:14.5px;">${a.name}</strong>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge b-neutral">${a.cat}</span>
+          ${sevBadge(a.sev)}
+        </div>
+      </div>
+      <div class="audit-grid">
+        <div class="audit-kv"><b>Confirmed Evidence</b>${a.evidence}</div>
+        <div class="audit-kv"><b>Affected Files / URLs</b><code class="mono">${a.files}</code></div>
+        <div class="audit-kv"><b>Business Impact</b>${a.impact}</div>
+        <div class="audit-kv"><b>Recommended Fix</b>${a.fix}</div>
+        <div class="audit-kv"><b>Implementation Steps</b>${a.steps}</div>
+        <div class="audit-kv"><b>Validation Method</b>${a.validation}</div>
+      </div>
+    </article>
+  `).join("");
+}
+
+// ==================== ROADMAP TAB ====================
+function renderRoadmap() {
+  const phases = [...new Set(TASKS.map(t => t.phase))];
+  document.getElementById("roadmapContainer").innerHTML = phases.map(p => {
+    const items = TASKS.filter(t => t.phase === p);
+    const done = items.filter(t => getTaskStatus(t.id) === "Completed").length;
+    return `
+      <div class="phase-block">
+        <div class="phase-head">
+          <div>
+            <div style="font-weight:700; font-size:15px;">${p}</div>
+            <div style="font-size:12px; color:var(--muted);">${done} of ${items.length} completed</div>
+          </div>
+          <span class="badge ${done === items.length ? "b-done" : "b-gold"}">${Math.round((done/items.length)*100)}% Done</span>
+        </div>
+        <div class="phase-items">
+          ${items.map(t => {
+            const st = getTaskStatus(t.id);
+            return `<div class="phase-row">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="mono" style="color:var(--gold); font-weight:700;">${t.id}</span>
+                <strong>${t.title}</strong>
+                <span class="badge b-neutral">${t.scope}</span>
+                ${sevBadge(t.priority)}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:12px; color:var(--muted);">Est: ${t.effort} · Deps: ${t.deps}</span>
+                ${statusBadge(st)}
+                <button class="btn btn-sm" onclick="openTaskFromRoadmap('${t.id}')">Details</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+window.openTaskFromRoadmap = function(id) {
+  switchTab("tasks");
+  setTimeout(() => {
+    const el = document.getElementById("task-" + id);
+    if (el) { el.classList.add("expanded"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  }, 60);
+};
+
+// ==================== TASK MANAGER TAB ====================
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function renderTasks() {
+  const q = document.getElementById("taskSearch").value.toLowerCase();
+  const stF = document.getElementById("taskStatusFilter").value;
+  const prF = document.getElementById("taskPriorityFilter").value;
+  const scF = document.getElementById("taskScopeFilter").value;
+
+  const list = TASKS.filter(t => {
+    const st = getTaskStatus(t.id);
+    if (stF !== "all" && st !== stF) return false;
+    if (prF !== "all" && t.priority !== prF) return false;
+    if (scF !== "all" && t.scope !== scF) return false;
+    if (q && !JSON.stringify(t).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const el = document.getElementById("taskList");
+  if (!list.length) {
+    el.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No tasks match your filters.</div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(t => {
+    const st = getTaskStatus(t.id);
+    const isDone = st === "Completed";
+    return `
+      <div class="task-item ${isDone ? "is-done" : ""}" id="task-${t.id}">
+        <div class="task-header" onclick="toggleTaskExpand('${t.id}', event)">
+          <div class="task-left">
+            <input type="checkbox" class="task-check" ${isDone ? "checked" : ""} onclick="toggleTaskCheck('${t.id}', event)" aria-label="Mark ${t.id} completed" />
+            <div>
+              <div class="task-title"><span class="mono" style="color:var(--gold); margin-right:6px;">${t.id}</span>${t.title}</div>
+              <div class="task-meta">
+                ${sevBadge(t.priority)}
+                <span class="badge b-neutral">${t.scope}</span>
+                <span class="badge b-neutral">Effort: ${t.effort}</span>
+                <span class="badge b-neutral">Impact: ${t.impact}</span>
+                <span style="font-size:11.5px; color:var(--muted);">Files: <code class="mono">${t.files.join(", ")}</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="task-right" onclick="event.stopPropagation()">
+            <select class="select" style="padding:5px 8px; font-size:12px;" onchange="setTaskStatus('${t.id}', this.value)">
+              ${["Not Started","In Progress","Blocked","Completed","Deferred"].map(opt => `<option value="${opt}" ${st===opt?"selected":""}>${opt}</option>`).join("")}
+            </select>
+            <button class="btn btn-sm" onclick="toggleTaskExpand('${t.id}')">Inspect ▾</button>
+          </div>
+        </div>
+        <div class="task-body">
+          <div class="detail-grid">
+            <div class="detail-box"><h4>What to Do (Roman Urdu + Tech)</h4><p>${t.what}</p></div>
+            <div class="detail-box"><h4>Why It Matters</h4><p>${t.why}</p></div>
+            <div class="detail-box">
+              <h4>Beginner-Friendly Implementation Steps</h4>
+              <ol>${t.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+            </div>
+            <div class="detail-box">
+              <h4>Expected Result &amp; Validation</h4>
+              <p><strong>Expected:</strong> ${t.expected}</p>
+              <p style="margin-top:6px;"><strong>Validate:</strong> ${t.validation}</p>
+              <p style="margin-top:6px;"><strong>Done Criteria:</strong> ${t.criteria}</p>
+            </div>
+          </div>
+          <div class="detail-box">
+            <h4>Example Code / Command</h4>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyText(this, \`${escapeHtml(t.code).replace(/`/g,"\\`")}\`)">Copy</button>
+              <pre class="code">${escapeHtml(t.code)}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+window.toggleTaskExpand = function(id, e) {
+  if (e && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "BUTTON")) return;
+  document.getElementById("task-" + id)?.classList.toggle("expanded");
+};
+window.toggleTaskCheck = function(id, e) {
+  e.stopPropagation();
+  const next = e.target.checked ? "Completed" : "Not Started";
+  state.taskStatus[id] = next;
+  saveState();
+  renderTasks();
+  renderRoadmap();
+  updateProgressMetrics();
+  showToast(`${id} marked as ${next}`);
+};
+window.setTaskStatus = function(id, val) {
+  state.taskStatus[id] = val;
+  saveState();
+  renderTasks();
+  renderRoadmap();
+  updateProgressMetrics();
+  showToast(`${id} updated -> ${val}`);
+};
+window.copyText = function(btn, text) {
+  const decoded = new DOMParser().parseFromString(text, "text/html").documentElement.textContent;
+  navigator.clipboard?.writeText(decoded).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+};
+
+// ==================== KEYWORDS TAB ====================
+function renderKeywords() {
+  const q = document.getElementById("kwSearch").value.toLowerCase();
+  const intent = document.getElementById("kwIntent").value;
+  const cls = document.getElementById("kwClass").value;
+  const list = KEYWORDS.filter(k => {
+    if (intent !== "all" && k.intent !== intent) return false;
+    if (cls !== "all" && k.cls !== cls) return false;
+    if (q && !JSON.stringify(k).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById("kwTableBody").innerHTML = list.map(k => {
+    const savedRank = state.kwPost[k.kw] || "";
+    return `<tr>
+      <td><strong style="color:var(--text)">${k.kw}</strong></td>
+      <td><span class="badge ${k.intent==="Commercial"?"b-gold":k.intent==="Branded"?"b-done":"b-medium"}">${k.intent}</span></td>
+      <td><span class="badge b-neutral">${k.cls}</span></td>
+      <td><code class="mono">${k.url}</code></td>
+      <td><span class="badge ${k.base.startsWith("#")?"b-done":"b-high"}">${k.base}</span></td>
+      <td><input class="input" style="width:115px; padding:4px 8px; font-size:12px;" placeholder="e.g. #4 (GSC)" value="${escapeHtml(savedRank)}" onchange="saveKwRank('${k.kw.replace(/'/g,"\\'")}', this.value)" /></td>
+      <td style="font-size:11.5px; color:var(--muted);">${k.vol}</td>
+      <td style="font-size:12px;">${k.comp}</td>
+    </tr>`;
+  }).join("");
+}
+window.saveKwRank = function(kw, val) {
+  state.kwPost[kw] = val;
+  saveState();
+  showToast(`Saved post-SEO rank for "${kw}"`);
+};
+
+// ==================== TECHNICAL TAB ====================
+function renderTechnical() {
+  document.getElementById("techGrid").innerHTML = TECH_MODULES.map(m => `
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">${m.title}</h3>
+        <span class="badge ${m.badge}">${m.status}</span>
+      </div>
+      <p style="margin:0; font-size:13px; color:var(--text-soft);">${m.body}</p>
+    </div>
+  `).join("");
+}
+
+// ==================== CONTENT TAB ====================
+function renderContent() {
+  const thinServices = CORE_PAGES.filter(p => p.type === "Service");
+  document.getElementById("wordBars").innerHTML = thinServices.map(p => {
+    const pct = Math.min(100, Math.round((p.w / 450) * 100));
+    const col = p.w < 160 ? "var(--red)" : p.w < 250 ? "var(--amber)" : "var(--emerald)";
+    return `<div class="bar-row">
+      <span class="mono" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${p.url}">${p.url}</span>
+      <div class="bar-row-track"><div class="bar-row-fill" style="width:${pct}%; background:${col}"></div></div>
+      <span class="mono" style="text-align:right; color:${col}">${p.w}w</span>
+    </div>`;
+  }).join("") + `<div style="font-size:11.5px; color:var(--muted); margin-top:10px;">Target benchmark: 350–500+ words on commercial service pages with structured headings &amp; FAQs.</div>`;
+
+  document.getElementById("contentTableBody").innerHTML = CORE_PAGES.map(p => `
+    <tr>
+      <td><code class="mono" style="color:var(--text)">${p.url}</code></td>
+      <td><span class="badge b-neutral">${p.type}</span></td>
+      <td class="mono">${p.t}</td>
+      <td class="mono">${p.d}</td>
+      <td class="mono" style="color:${p.w < 160 ? "#fb7185" : p.w < 250 ? "#fbbf24" : "#34d399"}; font-weight:700;">${p.w}</td>
+      <td class="mono">${p.faq}</td>
+      <td>${p.act}</td>
+    </tr>
+  `).join("");
+}
+
+// ==================== PERFORMANCE TAB ====================
+function renderPerf() {
+  document.getElementById("perfBody").innerHTML = PERF_METRICS.map(m => {
+    const b = state.perf[m.key + "_b"] || "";
+    const a = state.perf[m.key + "_a"] || "";
+    const status = a ? `<span class="badge b-done">Recorded</span>` : b ? `<span class="badge b-medium">Baseline Only</span>` : `<span class="badge b-deferred">Not Audited</span>`;
+    return `<tr>
+      <td><strong style="color:var(--text)">${m.label}</strong></td>
+      <td class="mono">${m.target}</td>
+      <td><input class="input" style="width:105px; padding:4px 8px;" data-pk="${m.key}_b" placeholder="Not Audited" value="${escapeHtml(b)}" /></td>
+      <td><input class="input" style="width:105px; padding:4px 8px;" data-pk="${m.key}_a" placeholder="Pending" value="${escapeHtml(a)}" /></td>
+      <td>${status}</td>
+    </tr>`;
+  }).join("");
+}
+document.getElementById("btnSavePerf").addEventListener("click", () => {
+  document.querySelectorAll("#perfBody input[data-pk]").forEach(inp => {
+    state.perf[inp.dataset.pk] = inp.value.trim();
+  });
+  saveState();
+  renderPerf();
+  showToast("Core Web Vitals measurements saved!");
+});
+
+// ==================== VALIDATION TAB ====================
+function renderValidation() {
+  document.getElementById("cmdList").innerHTML = CLI_COMMANDS.map(c => `
+    <div style="margin-bottom:12px;">
+      <div style="font-size:12.5px; color:var(--text-soft); font-weight:600; margin-bottom:4px;">${c.label}</div>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyText(this, \`${escapeHtml(c.cmd)}\`)">Copy</button>
+        <pre class="code">${escapeHtml(c.cmd)}</pre>
+      </div>
+    </div>
+  `).join("");
+
+  const passed = QA_ITEMS.filter((_, i) => state.qa[i]).length;
+  document.getElementById("qaCountBadge").textContent = `${passed} / ${QA_ITEMS.length} Passed`;
+  document.getElementById("qaChecklist").innerHTML = QA_ITEMS.map((item, i) => `
+    <label class="check-row ${state.qa[i] ? "checked" : ""}">
+      <input type="checkbox" ${state.qa[i] ? "checked" : ""} onchange="toggleQa(${i}, this.checked)" />
+      <span>${item}</span>
+    </label>
+  `).join("");
+}
+window.toggleQa = function(idx, checked) {
+  state.qa[idx] = checked;
+  saveState();
+  renderValidation();
+};
+
+// ==================== DELIVERY TAB ====================
+function renderDeliverySummary() {
+  const done = TASKS.filter(t => getTaskStatus(t.id) === "Completed");
+  const open = TASKS.filter(t => getTaskStatus(t.id) !== "Completed");
+  document.getElementById("deliverySummary").innerHTML = `
+    <div style="display:grid; gap:10px;">
+      <div class="card-flat">
+        <strong style="color:var(--emerald);">Completed Work (${done.length})</strong>
+        ${done.length ? `<ul style="margin:6px 0 0; padding-left:18px; font-size:12.5px; color:var(--text-soft);">${done.map(t => `<li><code class="mono">${t.id}</code> ${t.title}</li>`).join("")}</ul>` : `<div style="font-size:12.5px; color:var(--muted); margin-top:4px;">No tasks marked completed yet. Start Phase A after roadmap approval!</div>`}
+      </div>
+      <div class="card-flat">
+        <strong style="color:var(--gold);">Outstanding Work (${open.length})</strong>
+        <ul style="margin:6px 0 0; padding-left:18px; font-size:12.5px; color:var(--text-soft);">
+          ${open.slice(0, 6).map(t => `<li><code class="mono">${t.id}</code> ${t.title} <span class="badge b-neutral">${t.scope}</span></li>`).join("")}
+          ${open.length > 6 ? `<li style="color:var(--muted);">+ ${open.length - 6} more tasks in Task Manager</li>` : ""}
+        </ul>
+      </div>
+    </div>
+  `;
+
+  const hDone = HANDOVER_ITEMS.filter((_, i) => state.handover[i]).length;
+  document.getElementById("handoverCount").textContent = `${hDone} / ${HANDOVER_ITEMS.length}`;
+  document.getElementById("handoverList").innerHTML = HANDOVER_ITEMS.map((item, i) => `
+    <label class="check-row ${state.handover[i] ? "checked" : ""}">
+      <input type="checkbox" ${state.handover[i] ? "checked" : ""} onchange="toggleHandover(${i}, this.checked)" />
+      <span>${item}</span>
+    </label>
+  `).join("");
+}
+window.toggleHandover = function(idx, checked) {
+  state.handover[idx] = checked;
+  saveState();
+  renderDeliverySummary();
+};
+
+// ==================== EXPORTS & GLOBAL CONTROLS ====================
+document.getElementById("btnPrint").addEventListener("click", () => window.print());
+document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
+document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.goto)));
+
+document.getElementById("btnExportJson").addEventListener("click", () => {
+  const payload = {
+    project: "istikharatoday.com",
+    exportedAt: new Date().toISOString(),
+    tasks: TASKS.map(t => ({ id: t.id, title: t.title, priority: t.priority, scope: t.scope, status: getTaskStatus(t.id) })),
+    performance: state.perf,
+    postSeoRanks: state.kwPost,
+    qaCompleted: Object.values(state.qa).filter(Boolean).length + "/" + QA_ITEMS.length
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "istikhara-today-seo-progress.json";
+  a.click();
+  showToast("Exported JSON backup!");
+});
+
+document.getElementById("btnExportMd").addEventListener("click", () => {
+  const done = TASKS.filter(t => getTaskStatus(t.id) === "Completed");
+  const md = [
+    `# SEO Progress Summary — Istikhara Today (istikharatoday.com)`,
+    `Date: ${new Date().toISOString().slice(0,10)}`,
+    `Sprint Completion: ${done.length}/${TASKS.length} (${Math.round((done.length/TASKS.length)*100)}%)`,
+    "",
+    "## Task Status",
+    ...TASKS.map(t => `- [${getTaskStatus(t.id) === "Completed" ? "x" : " "}] **${t.id}** (${t.priority} / ${t.scope}): ${t.title} — *${getTaskStatus(t.id)}*`),
+    "",
+    "## Keyword Rank Tracker",
+    "| Keyword | Target URL | Dec 11 Baseline | Post-SEO Rank |",
+    "| :--- | :--- | :--- | :--- |",
+    ...KEYWORDS.map(k => `| ${k.kw} | ${k.url} | ${k.base} | ${state.kwPost[k.kw] || "Pending (GSC)"} |`)
+  ].join("\n");
+  const blob = new Blob([md], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "istikhara-today-seo-summary.md";
+  a.click();
+  showToast("Exported Markdown summary!");
+});
+
+["auditSearch","auditCat","auditSev"].forEach(id => document.getElementById(id).addEventListener("input", renderAudit));
+["taskSearch","taskStatusFilter","taskPriorityFilter","taskScopeFilter"].forEach(id => document.getElementById(id).addEventListener("input", renderTasks));
+["kwSearch","kwIntent","kwClass"].forEach(id => document.getElementById(id).addEventListener("input", renderKeywords));
+
+// Initial Render
+renderNav();
+renderAudit();
+renderRoadmap();
+renderTasks();
+renderKeywords();
+renderTechnical();
+renderContent();
+renderPerf();
+renderValidation();
+updateProgressMetrics();
+</script>
+</body>
+</html>

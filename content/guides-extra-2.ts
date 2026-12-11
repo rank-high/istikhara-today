@@ -355,8 +355,8 @@ export const guidesExtra2: Guide[] = [
     title: "Resolving Family & Sibling Disputes the Islamic Way",
     h1: "Resolving Family and Sibling Disputes in Islam",
     description:
-      "Facing conflict with siblings, parents or in-laws over inheritance or misunderstandings? Learn Islamic principles of sulh (reconciliation) and healthy boundaries.",
-    updated: "2026-12-03",
+      "Facing conflict with siblings, parents or in-laws? Learn Islamic principles of sulh (reconciliation), fair mediation and healthy family boundaries.",
+    updated: "2026-12-11",
     minutes: 5,
     answer:
       "Islam emphasizes maintaining kinship (silah rahmi), fair reconciliation (sulh, Quran 49:9), avoiding gossip or suspicion, and bringing in a neutral, respected mediator when emotions run high.",

@@ -26,317 +26,395 @@ export const pages: Page[] = [
   /* ---------------------------------------------------------------- services */
   {
     slug: "online-istikhara",
-    updated: "2026-12-03",
+    updated: "2026-12-11",
     kind: "service",
     label: "Online Istikhara",
-    h1: "Online Istikhara: Guidance as You Make a Decision",
+    h1: "Online Istikhara: Guidance for Pakistan, UK & Worldwide",
     urdu: "آن لائن استخارہ",
-    title: "Online Istikhara Service & Guidance | Istikhara Today",
+    title: "Online Istikhara Service (PK & UK) | Istikhara Today",
     description:
-      "Online istikhara guidance for marriage, work, family and other decisions. Learn what istikhara is, what to send us and how to get started on WhatsApp.",
+      "Online istikhara guidance for Pakistan, UK and worldwide on marriage, work and family decisions. Consult Scholar Haider Shah by phone or WhatsApp.",
     image: img("07/istikharatoday.com.webp?v=3", "Online istikhara guidance for home, marriage and job decisions"),
     body: `
-<p><strong>Online istikhara</strong> helps you seek Allah's guidance on a decision when you cannot meet a knowledgeable person face to face. You contact us by phone or WhatsApp, explain your matter, and receive religious advice to consider.</p>
+<p><strong>Online istikhara</strong> helps you seek Allah's guidance on a permissible decision when you cannot meet a knowledgeable scholar face to face. Whether you are in Pakistan, the United Kingdom, Europe, North America or the Gulf, you can contact Istikhara Today by phone or WhatsApp, explain your matter calmly, and receive Quran-and-Sunnah-grounded religious advice to consider.</p>
 <h2>What istikhara is and why the Prophet ﷺ taught it</h2>
-<p>Istikhara means asking Allah for what is good. The Prophet ﷺ taught his companions to pray istikhara in their affairs just as he taught them a surah of the Quran: two units of voluntary prayer followed by a specific dua (${hadith}).</p>
-<p>Istikhara is not fortune telling and does not reveal the unseen. It is a prayer in which a believer asks Allah for what is good.</p>
+<p>Istikhara means asking Allah for what is good (<em>khayr</em>). The Prophet ﷺ taught his companions to pray istikhara in all their affairs just as he taught them a surah of the Quran: two units of voluntary prayer followed by a specific dua (${hadith}).</p>
+<p>Istikhara is not fortune telling and does not reveal the unseen. It is a sincere act of worship in which a believer hands a decision to Allah while combining prayer with careful research and trusted advice (<em>mashwara</em>).</p>
+<h2>Online istikhara for Pakistan, the UK and overseas</h2>
+<p>Many individuals and families living in <strong>Lahore, Karachi, Islamabad</strong> or across the UK in <strong>Manchester, London, Birmingham and Bradford</strong> need a calm, honest Islamic sounding board in a language they feel comfortable speaking.</p>
+<ul>
+<li><strong>Pakistan desk (Lahore, PKT):</strong> Direct phone and WhatsApp support in Urdu, Roman Urdu and English.</li>
+<li><strong>UK desk (Manchester, GMT/BST):</strong> Dedicated UK mobile and WhatsApp number (07865 735327) convenient for British Muslims and European time zones.</li>
+<li><strong>Worldwide consultations:</strong> Overseas callers from the USA, Canada, UAE, Saudi Arabia and Australia can message on WhatsApp with their local time zone.</li>
+</ul>
 <h2>How our online istikhara works</h2>
 <ol>
 <li><strong>Contact us</strong> on WhatsApp or by phone and ask about timing and any fee before you start.</li>
 <li><strong>Share your matter</strong> in your own words, in Urdu, Roman Urdu or English.</li>
-<li><strong>Receive guidance</strong>, with duas to read and practical points to think about.</li>
+<li><strong>Receive guidance</strong>, with authentic duas to read, clear Islamic principles and practical points to think about.</li>
 </ol>
-<p>The Sunnah is for you to pray istikhara yourself. We encourage you to do so, using our <a href="/salat-al-istikhara/">step-by-step Salat al-Istikhara guide</a>, while we advise you and make dua for you.</p>
+<p>The Sunnah is for you to pray istikhara yourself. We strongly encourage you to pray it using our <a href="/salat-al-istikhara/">step-by-step Salat al-Istikhara guide</a>, while Scholar Haider Shah advises you, answers your questions and makes dua for you.</p>
 <h2>Decisions people bring to us</h2>
 <ul>
-<li><a href="/istikhara-for-marriage/">Marriage and rishta proposals</a></li>
+<li><a href="/istikhara-for-marriage/">Marriage and rishta proposals (shadi ke liye istikhara)</a></li>
 <li><a href="/istikhara-for-love-marriage/">Love marriage (pasand ki shadi)</a></li>
-<li><a href="/istikhara-for-business-career/">Jobs, business, property and study abroad</a></li>
-<li><a href="/family-disputes/">Family disagreements</a></li>
+<li><a href="/istikhara-for-business-career/">Jobs, business partnerships, property and study abroad</a></li>
+<li><a href="/family-disputes/">Family disagreements and reconciliation</a></li>
 </ul>
 <h2>What you need to send</h2>
 <ul>
-<li>Your first name and the question you need to decide.</li>
+<li>Your first name and the specific question or decision you are weighing.</li>
 <li>A short background: who is involved and what has happened so far.</li>
-<li>Any date by which you must decide.</li>
+<li>Your city or country, preferred language and any deadline for your decision.</li>
 </ul>
 <p>Share only what is needed. Never send bank details, passwords or identity documents.</p>
 <h2>How the guidance is explained</h2>
-<p>You do not need a dream for istikhara to count. Many people reflect on how matters unfold and on advice from people they trust. We cannot tell you what the outcome will be. The final decision stays with you.</p>`,
+<p>You do not need a dream for istikhara to count. Many people reflect on how matters unfold, whether doors open smoothly or keep meeting clear obstacles, and what wise people advise. We never predict the future or promise any outcome. The final decision always stays with you.</p>`,
     faqs: [
       ["Is a dream required after istikhara?", "No. The hadith of istikhara does not mention a dream. Think about how matters unfold and combine this with good advice."],
       ["Can someone else do istikhara for me?", "The Prophet ﷺ taught it to the person who has the decision to make, so pray it yourself. Others can advise you and make dua for you."],
+      ["Can I contact Istikhara Today from the UK or abroad?", "Yes. We have a UK WhatsApp and phone desk (Manchester, 07865 735327) and a Pakistan desk (Lahore, +92 302 9290111), serving Muslims worldwide."],
       ["Can I repeat istikhara?", "Yes. You may repeat it if you still feel unsure. There is no fixed number of times in the hadith of istikhara."],
-      ["Is online istikhara free?", "Ask us about any fee on WhatsApp before you start. Praying your own istikhara costs nothing."],
+      ["Is online istikhara free?", "Ask us about any fee on WhatsApp before you start. Praying your own istikhara costs nothing, and all guides on this website are free."],
     ],
     related: ["salat-al-istikhara", "istikhara-for-marriage", "istikhara-for-business-career"],
   },
   {
     slug: "istikhara-for-marriage",
-    updated: "2026-12-03",
+    updated: "2026-12-11",
     kind: "service",
     label: "Istikhara for Marriage",
     h1: "Istikhara for Marriage and Rishta Proposals",
     urdu: "شادی کے لیے استخارہ",
-    title: "Istikhara for Marriage & Rishta Guidance | Istikhara Today",
+    title: "Istikhara for Marriage & Rishta | Istikhara Today",
     description:
       "Deciding on a rishta? Learn how istikhara for marriage works, what details to share, how to weigh the outcome and what to do when family members disagree.",
     body: `
-<p><strong>Istikhara for marriage</strong> (shadi ke liye istikhara) is for the moment when a proposal is on the table and you want Allah's guidance before saying yes or no.</p>
+<p><strong>Istikhara for marriage</strong> (<em>shadi ke liye istikhara</em>) is for the decisive moment when a rishta proposal is on the table and you want Allah's guidance before saying yes or no. Whether it is an arranged family proposal or someone you met through community channels in Pakistan, the UK or abroad, combining sincere prayer with honest enquiry brings clarity.</p>
 <h2>Why seek istikhara before nikah</h2>
-<p>Marriage shapes your faith, your home and your children. The Quran describes it as a source of tranquillity, with love and mercy between husband and wife (${ayah("30:21")}). In istikhara you ask Allah for what is good for you.</p>
-<h2>Details needed for a marriage istikhara</h2>
+<p>Marriage shapes your faith, your daily peace and your future family. The Quran describes marriage as a sign of Allah meant to bring tranquillity, love and mercy between husband and wife (${ayah("30:21")}). Because we only see the surface of another person or family, istikhara admits our limited knowledge and asks Allah to decree the match only if it is good for our religion, livelihood and long-term outcome (${hadith}).</p>
+<h2>Details helpful to prepare before you decide</h2>
 <ul>
-<li>First names of both people.</li>
-<li>How the proposal came about.</li>
-<li>What you already know about the person and their family.</li>
-<li>Your main concern or doubt.</li>
+<li>First names of both people and how the rishta proposal came about.</li>
+<li>What you have already verified about the person's character, prayer habits, honesty and temperament.</li>
+<li>Key practical compatibility points: living arrangements, work, finances and family expectations.</li>
+<li>Your main question, hesitation or concern so you can name it clearly in your dua and consultation.</li>
 </ul>
-<h2>Reading the outcome</h2>
-<p>Notice whether matters move forward with ease or keep meeting obstacles, and whether your heart settles. Do not rely on one dream or one feeling. Weigh it with facts about the person's character, religion and conduct.</p>
+<h2>How to read the outcome calmly</h2>
+<p>After praying two rakats and reciting the istikhara dua, notice whether practical steps move forward with ease or repeatedly stall for clear, concrete reasons. Pay attention to whether your heart settles once facts are verified. Do not rely on one dream, a colour or an anxious mood alone. Weigh prayer alongside real evidence about character and religion.</p>
 <h2>Istikhara and mashwara together</h2>
-<p>Istikhara asks Allah; mashwara (consultation) asks wise people (${ayah("3:159")}). Speak to those who know the other family, meet within Islamic limits and ask direct questions about expectations, work, living arrangements and finances.</p>
-<h2>When families disagree</h2>
-<p>Listen to the reason behind the objection. Some concerns are serious and some are about custom. Both bride and groom must consent for a nikah to be valid, and nobody should be forced into marriage.</p>`,
+<p>Istikhara asks Allah; <em>mashwara</em> (consultation) asks wise, trustworthy people (${ayah("3:159")}). Speak discreetly to people who actually know the other family—neighbours, colleagues or respected community elders. Meet within Islamic limits and ask direct, respectful questions about values, responsibilities and future goals.</p>
+<h2>When families disagree over a rishta</h2>
+<p>Listen carefully to the real reason behind a parent's or relative's hesitation. Some concerns reflect genuine wisdom about character or stability, while others stem from cultural pressure or assumptions. In Islam, both bride and groom must give free, informed consent for a nikah to be valid, and nobody should be pressured or forced into marriage.</p>
+<h2>How Scholar Haider Shah can support you</h2>
+<p>You should always pray your own marriage istikhara first. If you would like a calm Islamic consultation in English, Urdu or Roman Urdu to talk through family concerns, compare two proposals, or choose authentic Quranic duas, you can reach our Pakistan or UK WhatsApp desk. We share honest religious guidance with no promises about any outcome.</p>`,
     faqs: [
-      ["How long should I wait after istikhara?", "There is no fixed period. Continue your enquiries, repeat the prayer if you wish and decide when the picture is clear."],
-      ["Should both families do istikhara?", "Anyone with a part in the decision may pray it. The two people marrying should pray it for themselves."],
-      ["What if I have two proposals?", "Pray istikhara about one clearly named option at a time, and compare character and religion honestly."],
+      ["How long should I wait after marriage istikhara?", "There is no fixed waiting period in the Sunnah. Continue your enquiries, repeat the prayer if needed and decide once the facts are clear."],
+      ["Should both families do istikhara?", "Anyone with a genuine part in the decision may pray it, including parents, while the bride and groom should each pray istikhara for themselves."],
+      ["What if I have two marriage proposals?", "Pray istikhara about one clearly named proposal at a time, and compare religion, character and compatibility honestly."],
+      ["Does a bad dream mean I must reject the rishta?", "No. Dreams are not a requirement or legal proof in istikhara. Always weigh verified facts, family counsel and ease of affairs together."],
     ],
     related: ["istikhara-for-love-marriage", "waiting-for-a-rishta", "salat-al-istikhara"],
   },
   {
     slug: "istikhara-for-love-marriage",
-    updated: "2026-12-02",
+    updated: "2026-12-11",
     kind: "service",
     label: "Istikhara for Love Marriage",
     h1: "Istikhara for a Love Marriage, Done the Halal Way",
     urdu: "پسند کی شادی کے لیے استخارہ",
-    title: "Istikhara for Love Marriage (Pasand ki Shadi)",
+    title: "Istikhara for Love Marriage | Istikhara Today",
     description:
-      "Istikhara for love marriage: seek Allah's guidance on a pasand ki shadi, speak to your parents with respect and keep every step within Islamic limits.",
+      "Istikhara for love marriage (pasand ki shadi): seek Allah's guidance, speak to parents with respect and keep every step within authentic Islamic limits.",
     image: img("07/LOVE-MARRIAGE-01.webp?v=3", "Istikhara for love marriage"),
     body: `
-<p>Wanting to marry a particular person is natural. <strong>Istikhara for love marriage</strong> is a prayer asking Allah for what is good for your faith and your life.</p>
+<p>Wanting to marry a particular person is a natural human feeling. <strong>Istikhara for love marriage</strong> (<em>pasand ki shadi ke liye istikhara</em>) is a sincere prayer asking Allah whether marrying that specific person is truly good for your faith, your peace and your future—and asking Him for strength to accept whichever path He chooses for you.</p>
 <h2>Is love marriage allowed in Islam?</h2>
-<p>Choosing the person you wish to marry is permitted when the relationship stays within Islamic limits and the nikah meets its conditions, including the consent of both people and the proper role of the guardian (wali). Rulings on the details differ between schools, so ask a scholar about your case.</p>
+<p>Choosing the person you wish to marry is permissible in Islam when the interaction remains within halal boundaries and the nikah fulfills its proper conditions, including the free consent of both spouses and the appropriate role of the guardian (<em>wali</em>). Because detailed fiqh rulings can vary slightly across scholarly schools, ask a qualified scholar about your exact situation rather than relying on rumours.</p>
+<h2>Why istikhara matters even more when emotions are strong</h2>
+<p>When you already feel attached to someone, it is easy to overlook warning signs about anger, honesty, religious practice or long-term compatibility. Praying Salat al-Istikhara (${hadith}) invites you to step back, set personal desire aside for a few minutes and genuinely say: <em>"O Allah, if this match is good for my deen and life, make it easy; if not, turn it away and make me content."</em></p>
 <h2>Guidance before you speak to your parents</h2>
-<p>Pray istikhara first. Then gather honest information: the person's character, readiness and family situation. Try to have a calm, prepared conversation.</p>
-<h2>When your family is against it</h2>
 <ul>
-<li>Ask what exactly worries them and answer it with facts.</li>
-<li>Bring in a respected relative or scholar as a mediator.</li>
-<li>Give them time and keep your manners, even when you disagree.</li>
+<li>Pray istikhara yourself first and ask Allah for wisdom and softness in family conversations.</li>
+<li>Gather clear, honest facts about the person's character, livelihood, family background and readiness for marriage.</li>
+<li>Choose a calm moment to speak respectfully with your parents—never through ultimatums or secrecy.</li>
 </ul>
-<h2>A Quranic dua about marriage</h2>
-<p>A Quranic dua for a good home is: <em>"Our Lord, grant us from among our spouses and offspring comfort to our eyes"</em> (${ayah("25:74")}).</p>
-<h2>What we do not do</h2>
-<p>We do not offer anything meant to control another person's mind or force their consent. A nikah must be freely chosen. Accept that istikhara may turn you away from a match you wanted: <em>"perhaps you dislike a thing and it is good for you"</em> (${ayah("2:216")}).</p>`,
+<h2>When your family is against a pasand ki shadi</h2>
+<ul>
+<li>Listen patiently to what worries them and address specific concerns with calm facts.</li>
+<li>Involve a respected elder, relative or local imam who can mediate fairly without escalating conflict.</li>
+<li>Give parents time to process the news while keeping your manners and ties of kinship intact (${ayah("17:23")}).</li>
+</ul>
+<h2>A Quranic dua for a righteous spouse</h2>
+<p>A widely recited Quranic dua for a blessed home is: <em>"Our Lord, grant us from among our spouses and offspring comfort to our eyes"</em> (${ayah("25:74")}). Combine this with regular prayer and patience.</p>
+<h2>What we never do</h2>
+<p>We do not offer anything meant to control another person's mind, force a parent's approval or override anyone's free will. A valid nikah must be freely chosen. Be open to the possibility that istikhara turns you away from a match you wanted: <em>"perhaps you dislike a thing and it is good for you"</em> (${ayah("2:216")}).</p>`,
     faqs: [
-      ["Can istikhara make someone agree to marry me?", "No. Istikhara is a prayer for what is good. It does not control another person."],
-      ["Does the other person need to know?", "Istikhara is your own prayer. Marriage itself needs the other person's free and informed consent."],
-      ["What if the result seems negative?", "Take it seriously, get advice and do not force the matter. Ask Allah to give you something better and contentment with it."],
+      ["Can istikhara make someone agree to marry me?", "No. Istikhara is a prayer asking Allah for what is best for you. It does not control another person's will or feelings."],
+      ["Does the other person need to know I prayed istikhara?", "No. Istikhara is your private prayer to Allah. Marriage itself, however, requires both people's free and informed consent."],
+      ["What if my parents refuse a love marriage proposal?", "Stay respectful, understand their reasons honestly, involve a wise mediator if helpful, and keep making dua for clarity and ease."],
+      ["What if the result seems negative?", "Take clear obstacles seriously, consult trusted people and do not force the matter. Ask Allah for something better and peace of heart."],
     ],
     related: ["istikhara-for-marriage", "waiting-for-a-rishta", "family-disputes"],
   },
   {
     slug: "istikhara-for-business-career",
-    updated: "2026-12-02",
+    updated: "2026-12-11",
     kind: "service",
     label: "Business and Career Istikhara",
     h1: "Istikhara for Career, Business and Money Choices",
     urdu: "کاروبار اور نوکری کے لیے استخارہ",
-    title: "Istikhara for Business, Job and Property Decisions",
+    title: "Business & Career Istikhara | Istikhara Today",
     description:
-      "Istikhara for a job offer, business partnership, property purchase or study abroad. Seek guidance and pair it with sensible checks before you commit.",
+      "Istikhara for a job offer, business partnership, property purchase or study abroad. Seek Islamic guidance and pair it with sensible due diligence.",
     image: img("07/istikhara-for-job-01.webp?v=4", "Istikhara guidance for job decisions"),
     body: `
-<p>Work and money decisions affect your whole household. <strong>Istikhara for business</strong>, a job or property asks Allah for guidance alongside your own careful checking.</p>
+<p>Work, business and financial choices affect your whole household for years. <strong>Istikhara for business</strong>, a job switch, property purchase or moving abroad asks Allah for barakah and clarity alongside your own careful research and professional checks.</p>
 <h2>Job offers and career changes</h2>
-<p>Before accepting, check the contract, pay, working hours and whether the work is halal. Then pray istikhara about that specific offer.</p>
-<h2>Partnerships and new ventures</h2>
-<p>Put the agreement in writing: shares, duties, losses and how either side can leave. Look into your partner's record. Istikhara does not replace due diligence.</p>
+<p>Before accepting a new role or leaving a stable position, verify that the work itself is halal, review the written contract, check working hours and understand the long-term growth path. Once you have real facts in front of you, pray Salat al-Istikhara (${hadith}) naming that specific job offer and observe how smoothly negotiations and next steps unfold.</p>
+<h2>Business partnerships and new ventures</h2>
+<p>Many disputes between friends and relatives begin because business terms were left verbal. Before signing or investing:</p>
+<ul>
+<li>Put every term in writing: capital shares, daily responsibilities, profit and loss splits, and exit rules (${ayah("2:282")}).</li>
+<li>Check your partner's track record with past clients, suppliers and commitments.</li>
+<li>Start with manageable risk and never invest emergency funds you cannot afford to lose.</li>
+</ul>
+<p>Istikhara supports sound judgment; it never replaces written contracts or financial due diligence.</p>
 <h2>Buying or selling property</h2>
-<p>Verify ownership documents and take legal advice. Be wary of pressure to pay quickly.</p>
+<p>Whether you are buying a house in the UK, a plot in Pakistan or commercial space, verify title deeds independently through a qualified property lawyer or conveyancer. Be cautious of high-pressure sales tactics demanding urgent cash deposits before documents are checked.</p>
 <h2>Moving or studying abroad</h2>
-<p>Check the visa rules from official sources, the real cost of living and the effect on your family before you commit.</p>
-<h2>Rizq and tawakkul</h2>
-<p>The Quran speaks about being mindful of Allah and relying on Him (${ayah("65:2-3")}). This is a matter of faith, not a financial forecast. Make your effort and take proper advice.</p>`,
+<p>Relocating for a degree or work visa involves major costs and family separation. Check official government visa rules, calculate realistic living expenses, verify university or employer credibility, consult your family, and pray istikhara on the concrete option.</p>
+<h2>Rizq, effort and tawakkul</h2>
+<p>The Quran reminds believers to remain mindful of Allah and place their trust in Him (${ayah("65:2-3")}). Tawakkul means tying your camel first—doing thorough homework, taking qualified legal or financial advice, and then relying on Allah for provision and barakah. Our online consultation provides religious guidance only, never investment predictions or financial advice.</p>`,
     faqs: [
-      ["Can istikhara tell me if an investment will profit?", "No. It is not a prediction. Take qualified financial advice and never invest money you cannot afford to lose."],
-      ["Should I do istikhara for every small choice?", "It is meant for permissible matters where you must choose. You do not need it for whether to do something already obligatory or forbidden."],
+      ["Can istikhara tell me if an investment will profit?", "No. Istikhara is a prayer for guidance, not a financial forecast. Always take qualified financial advice and manage risk carefully."],
+      ["Can I pray istikhara when choosing between two job offers?", "Yes. Compare salary, halal nature, growth and family impact first, then pray istikhara for one clearly named offer at a time."],
+      ["Should I do istikhara for every small daily choice?", "Istikhara is meant for permissible matters where you must make a meaningful choice. You do not need it for obligatory duties or forbidden acts."],
     ],
     related: ["online-istikhara", "wazaif-and-duas", "islamic-consultation"],
   },
   {
     slug: "quran-and-dua-guidance",
-    updated: "2026-11-30",
+    updated: "2026-12-11",
     kind: "service",
     label: "Quran and Dua Guidance",
     h1: "Guidance on Quran Recitation and Daily Duas",
     urdu: "قرآن اور دعا سے متعلق رہنمائی",
     title: "Quran and Dua Guidance Online | Istikhara Today",
     description:
-      "Religious guidance on Quran recitation, daily duas and morning and evening adhkar by phone or WhatsApp. This is faith based advice, not medical treatment.",
-    image: img("07/quran-and-dua.webp", "Hand holding the Quran", 900),
+      "Religious guidance on Quran recitation, Sunnah spiritual care, daily duas and morning-evening adhkar by phone or WhatsApp. Faith advice, not medical care.",
+    image: img("07/quran-and-dua.webp", "Hand holding the Quran", 700),
     body: `
-<p>Many people turn to the Quran and to dua in difficult times. We offer religious guidance on what to read and how to build a daily habit.</p>
-<h2>What we can help with</h2>
+<p>In seasons of stress, grief or uncertainty, turning back to the Book of Allah and authentic Prophetic duas steadies the heart. <em>"Unquestionably, by the remembrance of Allah hearts are assured"</em> (${ayah("13:28")}). At Istikhara Today, we provide calm, structured <strong>Quran and dua guidance</strong> rooted strictly in authentic sources—without superstition, fear or unverified rituals.</p>
+<h2>What our Quran and dua guidance covers</h2>
 <ul>
-<li>Choosing surahs and duas to read regularly.</li>
-<li>Understanding the meaning of what you recite.</li>
-<li>Building a routine around the five daily prayers.</li>
+<li>Choosing authentic surahs and Masnoon duas suited to your daily schedule.</li>
+<li>Understanding the translation and meaning of what you recite so worship stays mindful rather than mechanical.</li>
+<li>Building a realistic daily routine anchored around the five obligatory prayers.</li>
+<li>Learning authentic Sunnah self-ruqyah and protection adhkar you can recite yourself at home.</li>
 </ul>
-<h2>A simple daily routine</h2>
-<p>Pray the five daily prayers, recite Ayat al-Kursi (${ayah("2:255")}), read Surah al-Falaq and an-Nas, and keep the morning and evening adhkar.</p>
-<h2>What this is not</h2>
-<p>This is not medical or psychological treatment. See a qualified doctor or mental health professional about any symptom, and do not stop prescribed medicine. In an emergency, contact your local emergency services.</p>`,
+<h2>A simple, sustainable Sunnah daily routine</h2>
+<p>Consistency matters more than overwhelming lists. A balanced daily foundation open to every Muslim includes:</p>
+<ol>
+<li><strong>Five daily prayers on time:</strong> The core anchor of spiritual peace and discipline.</li>
+<li><strong>Ayat al-Kursi (${ayah("2:255")}):</strong> Recited after obligatory prayers and before sleeping.</li>
+<li><strong>The Three Quls (Al-Ikhlas, Al-Falaq, An-Nas):</strong> Recited morning, evening and before sleep for Allah's protection.</li>
+<li><strong>Morning and evening adhkar:</strong> Brief Prophetic remembrances after Fajr and Asr asking for wellbeing, forgiveness and ease.</li>
+<li><strong>Unhurried Quran recitation:</strong> Even ten minutes daily with translation builds deep familiarity with Allah's guidance.</li>
+</ol>
+<h2>Our boundaries: faith support, not medical treatment</h2>
+<p>Quran recitation and dua are acts of worship and spiritual comfort. They are <strong>not</strong> a replacement for medical, psychological or psychiatric care. If you experience persistent physical illness, severe anxiety, low mood or sleep disruption, please consult a qualified doctor or licensed mental health professional and continue prescribed treatment. In an emergency, contact your local emergency services immediately.</p>`,
     faqs: [
-      ["Can I read these duas myself?", "Yes. Any Muslim can recite them. You do not need our permission or service to do so."],
-      ["Do you promise any result?", "No. We do not promise any outcome."],
+      ["Can I read these Quranic verses and duas myself?", "Yes. Every Muslim can recite the Quran, self-ruqyah and authentic adhkar directly. You do not need permission from anyone to worship Allah."],
+      ["How is this different from unverified spiritual remedies?", "We only share authentic verses from the Quran and verified Sunnah duas, with clear references, and we never use fear, amulets or outcome claims."],
+      ["Do you promise any specific result?", "No. Dua is worship, and every outcome belongs solely to Allah."],
     ],
     related: ["wazaif-and-duas", "salat-al-istikhara", "islamic-consultation"],
   },
   {
     slug: "waiting-for-a-rishta",
-    updated: "2026-12-02",
+    updated: "2026-12-11",
     kind: "service",
     label: "Waiting for a Rishta",
     h1: "Waiting for the Right Rishta: Patience, Dua and Practical Steps",
     urdu: "رشتے کے انتظار میں رہنمائی",
-    title: "Waiting for a Rishta: Islamic Guidance and Duas",
+    title: "Waiting for a Rishta: Duas & Advice | Istikhara Today",
     description:
-      "Waiting for the right rishta? Read practical and spiritual advice, Quranic duas for a good spouse and calm guidance for your family. No outcome is promised.",
+      "Waiting for the right rishta? Read practical and Islamic advice, Quranic duas for a good spouse and calm family guidance. No outcome is promised.",
     body: `
-<p>Waiting for the right proposal is painful, and relatives' comments make it harder. A delay does not mean there is any fault in you.</p>
-<h2>Practical reasons for delay</h2>
+<p>Waiting months or years for the right marriage proposal can feel exhausting, especially when well-meaning relatives keep asking personal questions. Remember first that a delay in marriage is part of Allah's timing and wisdom—it is not a measure of your worth or faith.</p>
+<h2>Common practical reasons proposals stall</h2>
+<p>Alongside making dua, it helps to examine practical barriers honestly as a family:</p>
 <ul>
-<li>Expectations about income, looks, caste or location that rule out good people.</li>
-<li>Proposals that are not followed up.</li>
-<li>Family disagreement about what they want.</li>
+<li>Narrow filters around caste, exact city, appearance or salary that automatically rule out kind, practising people.</li>
+<li>Slow follow-up when a genuine enquiry arrives, or relying on only one informal contact.</li>
+<li>Unspoken disagreements between parents and the person marrying about what matters most.</li>
+<li>Fear caused by negative stories or rumours about "blockages" instead of taking steady, dignified steps.</li>
 </ul>
-<h2>Worship and dua</h2>
-<p>Keep your prayers, seek forgiveness often and make dua in your own words. The dua of Musa عليه السلام, asking Allah for whatever good He sends (${ayah("28:24")}), and the dua for comforting spouses (${ayah("25:74")}) are widely read.</p>
-<h2>Family guidance</h2>
-<p>Agree together on what truly matters: faith, character and kindness. Pray <a href="/istikhara-for-marriage/">istikhara</a> when a real proposal arrives.</p>`,
+<h2>Authentic Quranic duas while waiting for a good spouse</h2>
+<p>Keep your five daily prayers steady, give charity as you are able, seek forgiveness often and pour out your heart to Allah in your own language. Two deeply loved Quranic duas are:</p>
+<ul>
+<li><strong>Dua of Prophet Musa عليه السلام (${ayah("28:24")}):</strong> <em>"My Lord, indeed I am, for whatever good You would send down to me, in need."</em></li>
+<li><strong>Dua for a comforting home (${ayah("25:74")}):</strong> Asking Allah for spouses and offspring who are the coolness of our eyes.</li>
+</ul>
+<h2>Practical family steps that respect dignity</h2>
+<p>Sit together calmly and write down three core priorities—faith, character and kindness—separating essentials from cultural extras. Broaden trustworthy channels through mosques, reputable community networks or respected family friends. When a concrete proposal arrives, pray <a href="/istikhara-for-marriage/">istikhara for marriage</a> and verify character carefully.</p>
+<h2>How we can help</h2>
+<p>If you or your parents want calm Islamic advice on navigating expectations, choosing authentic duas and staying hopeful without falling for superstitious claims, you can talk with Scholar Haider Shah by phone or WhatsApp. We offer honest religious guidance and make no promise about marriage timing.</p>`,
     faqs: [
-      ["Is there a wazifa that guarantees marriage?", "No. Dua and effort are encouraged, but the timing belongs to Allah."],
+      ["Is there a wazifa that guarantees marriage within a fixed number of days?", "No. Authentic dua and practical effort are strongly encouraged in Islam, but the exact timing of marriage belongs to Allah alone."],
+      ["Should I pray istikhara before any proposal exists?", "Salat al-Istikhara is prayed for a specific decision or proposal. While waiting, make general dua and pray Tahajjud or Salat al-Hajah."],
+      ["How do we deal with hurtful comments from relatives?", "Protect your peace politely, avoid internalising cultural pressure, and remind yourself that a rushed wrong match causes far more hardship than patient waiting."],
     ],
     related: ["istikhara-for-marriage", "istikhara-for-love-marriage", "wazaif-and-duas"],
   },
   {
     slug: "marriage-guidance",
-    updated: "2026-12-03",
+    updated: "2026-12-11",
     kind: "service",
     label: "Marriage Guidance",
     h1: "Islamic Guidance for Marriage Difficulties",
     urdu: "ازدواجی زندگی میں رہنمائی",
     title: "Marriage Guidance in Islam: Calmer Homes | Istikhara Today",
     description:
-      "Islamic guidance for couples: common causes of disagreement, duas for love and mercy, calmer conversations and handling in-law tension. No outcome is promised.",
+      "Islamic guidance for couples: causes of marital conflict, duas for love and mercy, calmer conversations and handling in-law tension. No outcome is promised.",
     image: img("07/istikhara-home-problems-01.webp?v=3", "Istikhara guidance for family and home decisions"),
     body: `
-<p>Every marriage has disagreements. What matters is how you handle them. Islam places love and mercy at the heart of marriage (${ayah("30:21")}).</p>
-<h2>Common causes of conflict</h2>
-<p>Money, in-laws, lack of time, suspicion and words said in anger.</p>
-<h2>Calmer conversations</h2>
+<p>Every marriage goes through stressful seasons. Disagreements do not automatically mean a marriage has failed; what shapes a home is how husband and wife treat each other during conflict. The Quran places tranquillity, love and mercy at the centre of married life (${ayah("30:21")}) and commands spouses to live together with fairness and kindness (${ayah("4:19")}).</p>
+<h2>Common sources of marital strain</h2>
 <ul>
-<li>Talk when you are both rested, about one issue at a time.</li>
-<li>Describe how you feel without insults or old complaints.</li>
-<li>Pause if anger rises, and return to it later.</li>
+<li>Financial pressure, differing spending habits or unspoken expectations about household duties.</li>
+<li>Extended-family and in-law boundaries where private matters are shared too widely.</li>
+<li>Exhaustion, lack of quality time and harsh words spoken in moments of anger.</li>
+<li>Unchecked suspicion or holding on to past mistakes instead of repairing trust.</li>
 </ul>
-<h2>Arbitration and counselling</h2>
-<p>When you cannot settle it alone, the Quran advises a fair arbiter from each family (${ayah("4:35")}). A qualified marriage counsellor can also help.</p>
-<h2>Your safety comes first</h2>
-<p>If there is violence or threats, contact the police or local emergency services and someone you trust. No wazifa or advice should keep you in danger.</p>`,
+<h2>Islamic habits for calmer conversations</h2>
+<ul>
+<li><strong>Speak when calm:</strong> Discuss one specific issue when both of you are rested, rather than raising ten old grievances in an argument.</li>
+<li><strong>Guard your tongue:</strong> Describe your own feelings and needs clearly without insults, sarcasm or shaming each other's parents.</li>
+<li><strong>Pause before escalation:</strong> If anger rises, follow the Prophetic advice to pause, sit down, make wudu and revisit the topic later.</li>
+<li><strong>Make dua for each other:</strong> Recite ${ayah("25:74")} regularly and ask Allah to soften both hearts.</li>
+</ul>
+<h2>Fair arbitration and professional counselling</h2>
+<p>When a couple cannot resolve recurring conflict alone, the Quran recommends bringing one fair, trustworthy arbiter from each family to seek reconciliation (${ayah("4:35")}). Speaking with a qualified Muslim marriage counsellor can also provide practical communication tools alongside Islamic guidance.</p>
+<h2>Your safety always comes first</h2>
+<p>Islam strictly forbids oppression and harm. If there is physical violence, threats or ongoing abuse, contact the police or local emergency services and reach out to a trusted person or support service immediately. No dua, wazifa or advice should ever be used to keep anyone in danger.</p>`,
     faqs: [
-      ["Can you help if only one of us wants to talk?", "Yes. One person can ask for guidance. We cannot promise any change in the other person."],
+      ["Can you help if only one spouse wants to seek guidance?", "Yes. One person can ask for Islamic advice on patience, communication and boundaries. We cannot promise any change in the other person."],
+      ["Do you provide legal advice on divorce or khula?", "No. We share general Islamic principles on marriage and reconciliation. For legal rights, custody or formal divorce procedures, consult a qualified family lawyer and local Shariah council."],
+      ["Can dua and counselling work together?", "Yes. Turning to Allah in dua while learning healthier communication skills with a qualified counsellor is both Islamically sound and practical."],
     ],
     related: ["family-disputes", "islamic-consultation", "wazaif-and-duas"],
   },
   {
     slug: "family-disputes",
-    updated: "2026-12-02",
+    updated: "2026-12-11",
     kind: "service",
     label: "Family Disputes",
     h1: "Family Disagreements: An Islamic Approach",
     urdu: "خاندانی جھگڑوں کا حل",
-    title: "Family Disputes and Reconciliation in Islam",
+    title: "Family Disputes & Reconciliation | Istikhara Today",
     description:
-      "Islamic guidance on sibling, inheritance and parent-child disagreements, with duas and practical steps you can try towards reconciliation.",
+      "Islamic guidance on sibling, inheritance and parent-child disagreements, with authentic duas and practical steps toward fair reconciliation (sulh).",
     image: img("07/family-problems-01.webp?v=3", "Istikhara guidance for family disagreements"),
     body: `
-<p>The believers are brothers, and the Quran asks us to make peace between them (${ayah("49:10")}). That starts at home.</p>
+<p>Family tension hurts more than conflict with strangers because kinship ties are meant to be a source of mercy and support. Allah reminds us that the believers are brothers and commands us to make peace between them with justice (${ayah("49:10")}). Maintaining family ties (<em>silah rahmi</em>) starts with fairness, honesty and restraint at home.</p>
 <h2>Sibling and inheritance disputes</h2>
-<p>Inheritance shares are set out in the Quran (${ayah("4:11-12")}). Have the estate reviewed by a qualified scholar and a lawyer, and put agreements in writing.</p>
-<h2>Parents and children</h2>
-<p>Children owe parents respect and kindness (${ayah("17:23")}). Parents help most by listening before deciding.</p>
-<h2>Steps towards reconciliation</h2>
+<p>Property and estate disagreements are one of the most frequent causes of lifelong rifts between brothers and sisters. Inheritance shares are clearly defined in the Quran (${ayah("4:11-12")}), and denying any heir—especially daughters or sisters—their rightful share is a serious wrong. Have the estate reviewed transparently by both a qualified Islamic scholar and a licensed lawyer, and document all settlements clearly in writing.</p>
+<h2>Parents, adult children and in-laws</h2>
+<p>Islam gives parents a high station of honour, requiring children to speak with gentleness and care (${ayah("17:23")}). At the same time, parents strengthen family harmony when they listen fairly, avoid taking sides hastily and respect the healthy privacy of married children.</p>
+<h2>Practical steps towards reconciliation (Sulh)</h2>
 <ul>
-<li>Choose a fair mediator both sides accept.</li>
-<li>Separate what happened from what people assume.</li>
-<li>Offer one small step, such as a greeting or a visit.</li>
-<li>Make dua for the person you are upset with.</li>
-</ul>`,
+<li><strong>Stop the gossip loop:</strong> Avoid repeating third-hand remarks or assuming bad intentions before verifying facts directly (${ayah("49:12")}).</li>
+<li><strong>Choose a neutral mediator:</strong> Agree on one respected, impartial elder or scholar whom both sides trust.</li>
+<li><strong>Take one dignified first step:</strong> A brief salam, message or Eid greeting can break years of silence without sacrificing self-respect.</li>
+<li><strong>Make dua for guidance:</strong> Pray for fairness, softened hearts and barakah for everyone involved.</li>
+</ul>
+<h2>When healthy boundaries are necessary</h2>
+<p>Reconciliation requires honesty, not accepting ongoing abuse or financial exploitation. If one side refuses dialogue or causes harm, keep your own speech fair, fulfil your clear Islamic duties, maintain safe boundaries and seek qualified legal or professional support where needed.</p>`,
     faqs: [
-      ["What if the other side refuses to talk?", "Keep your own conduct fair, leave the door open and protect yourself from harm."],
+      ["What if the other side refuses to talk or reconcile?", "Keep your own conduct honest and dignified, leave the door open for polite salam, make dua for them, and protect your household from harm."],
+      ["Can you calculate exact Islamic inheritance shares?", "We share general religious guidance on fairness and reconciliation. For formal estate division, consult a specialist Mufti and a qualified probate lawyer."],
+      ["Does maintaining kinship mean tolerating disrespect or harm?", "No. Silah rahmi means keeping basic goodwill and fairness without enabling oppression; respectful boundaries are permitted in Islam."],
     ],
     related: ["marriage-guidance", "islamic-consultation", "online-istikhara"],
   },
   {
     slug: "wazaif-and-duas",
-    updated: "2026-12-02",
+    updated: "2026-12-11",
     kind: "service",
     label: "Wazaif and Duas",
     h1: "Wazaif and Duas for Everyday Life",
     urdu: "قرآنی وظائف اور دعائیں",
-    title: "Wazaif and Duas from the Quran and Sunnah",
+    title: "Qurani Wazaif and Masnoon Duas | Istikhara Today",
     description:
-      "Quranic duas many Muslims read about provision, family and wellbeing, with simple advice on building a daily routine. No result is promised.",
+      "Authentic Qurani wazaif and Masnoon duas from the Quran and Sunnah for provision, family, peace and protection, with sources. No outcome is promised.",
     body: `
-<p>A <strong>wazifa</strong> is a regular recitation or dua. The ones listed here refer to the Quran and Sunnah. They are acts of worship, not formulas that force a result.</p>
-<h2>Seeking forgiveness</h2>
-<p>Many Muslims seek forgiveness often, reflecting on these verses (${ayah("71:10-12")}).</p>
-<h2>Dua for marriage and family</h2>
+<p>A <strong>wazifa</strong> simply means a regular daily routine of Quran recitation, dhikr or dua. Unfortunately, many unverified formulas circulate online promising instant outcomes. Every recitation listed here is drawn directly from the <strong>Quran and authentic Sunnah</strong>. Remember that wazaif are acts of worship and closeness to Allah—never mechanical spells that force a specific result.</p>
+<h2>Seeking forgiveness (Istighfar) and provision (Rizq)</h2>
+<p>Many Muslims keep a daily habit of sincere <em>istighfar</em> (<em>Astaghfirullah</em>), reflecting on the Quranic verses in Surah Nuh about seeking Allah's forgiveness and turning back to Him (${ayah("71:10-12")}). Pair regular dua for halal rizq with honest work, learning skills and responsible budgeting.</p>
+<h2>Quranic dua for marriage and family harmony</h2>
 <p><span class="urdu" lang="ar" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</span> (${ayah("25:74")})</p>
-<h2>A dua in times of illness</h2>
-<p>The dua of Ayyub عليه السلام (${ayah("21:83")}), is read by many. It is not a treatment, so follow your doctor.</p>
-<h2>Daily recitation</h2>
-<p>Ayat al-Kursi and the last three surahs of the Quran.</p>
-<h2>Keeping your routine consistent</h2>
-<p>Choose a short routine, attach it to a daily prayer and understand what you are saying. Small and regular is better than long and abandoned.</p>`,
+<p>Meaning: <em>"Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous."</em></p>
+<h2>Prophetic dua in times of hardship or illness</h2>
+<p>The Quranic dua of Prophet Ayyub عليه السلام (${ayah("21:83")}) and the dua of Prophet Yunus عليه السلام (${ayah("21:87")}) are recited by Muslims worldwide during trials and illness. Keep in mind that dua complements medical care and never replaces seeing a qualified doctor.</p>
+<h2>Daily protection and peace of heart</h2>
+<ul>
+<li><strong>Ayat al-Kursi (${ayah("2:255")}):</strong> After each fard prayer and before sleep.</li>
+<li><strong>Last two verses of Surah al-Baqarah (${ayah("2:285-286")}):</strong> Recited at night for sufficiency and mercy.</li>
+<li><strong>Surah al-Ikhlas, al-Falaq and an-Nas:</strong> Morning, evening and bedtime protection.</li>
+<li><strong>Short morning and evening adhkar:</strong> Authentic Sunnah remembrances for gratitude and safety.</li>
+</ul>
+<h2>How to keep your daily routine consistent</h2>
+<p>Choose two or three authentic recitations you understand and attach them to Fajr, Maghrib or bedtime. The Prophet ﷺ taught that the deeds most beloved to Allah are those done consistently, even if small.</p>`,
     faqs: [
-      ["Do I need permission to read a wazifa?", "Quranic duas and authentic adhkar are open to every Muslim."],
+      ["Do I need special permission (ijazah) to read Quranic duas?", "No. Quranic verses and authentic Prophetic adhkar are open to every Muslim without needing anyone's permission."],
+      ["Are specific counts required for a wazifa to work?", "Follow counts only where an authentic hadith mentions them (such as 33 times SubhanAllah, Alhamdulillah, Allahu Akbar after prayer). Avoid superstitious rules."],
+      ["Can I recite these duas in English or Urdu?", "Reciting Quranic verses in Arabic is best, and you may make personal dua in Urdu, English or any language you understand."],
     ],
     related: ["quran-and-dua-guidance", "waiting-for-a-rishta", "salat-al-istikhara"],
   },
   {
     slug: "islamic-consultation",
-    updated: "2026-12-02",
+    updated: "2026-12-11",
     kind: "service",
     label: "Islamic Consultation",
-    h1: "Talk Through Your Matter Online",
+    h1: "Online Islamic Consultation: Talk Through Your Matter",
     urdu: "آن لائن اسلامی مشاورت",
     title: "Online Islamic Consultation | Istikhara Today",
     description:
-      "Online Islamic consultation by phone or WhatsApp about marriage, family, work and spiritual concerns. Learn what we help with and how to book.",
+      "Online Islamic consultation with Scholar Haider Shah by phone or WhatsApp for Pakistan, UK and worldwide: marriage, family, career and dua guidance.",
     body: `
-<p>Sometimes you need to talk a matter through before you decide. Reach us by phone or WhatsApp from wherever you live.</p>
+<p>Sometimes reading articles is not enough—you need to talk a personal decision through calmly with someone grounded in Islamic ethics. Our <strong>online Islamic consultation</strong> connects you with Scholar <strong>Haider Shah</strong> by phone or WhatsApp, whether you live in Pakistan, the United Kingdom or anywhere else in the world.</p>
 <h2>Topics we advise on</h2>
-<p>Marriage and rishta questions, family tension, work decisions, istikhara and daily spiritual routine.</p>
-<h2>Privacy</h2>
-<p>Share only what is needed. See our <a href="/privacy/">privacy policy</a> for how your messages are handled.</p>
-<h2>Booking and time zones</h2>
-<p>Send a WhatsApp message with your country and a few times that suit you. Our number is in Pakistan, so mention your local time zone.</p>
-<h2>When to see another professional</h2>
-<p>For legal, medical, mental health or financial matters, also consult a qualified professional.</p>`,
+<ul>
+<li><strong>Marriage and rishta decisions:</strong> Weighing proposals, comparing options, involving parents respectfully and understanding marriage istikhara.</li>
+<li><strong>Family and household tension:</strong> Applying Islamic principles of patience, fairness and reconciliation (<em>sulh</em>).</li>
+<li><strong>Career, business and study choices:</strong> Pairing Salat al-Istikhara with halal checks and practical consultation (<em>mashwara</em>).</li>
+<li><strong>Daily worship and spiritual routine:</strong> Choosing authentic Quranic duas, morning-evening adhkar and clearing up misconceptions about dreams or signs.</li>
+</ul>
+<h2>How a consultation works</h2>
+<ol>
+<li>Send a short WhatsApp message to our Pakistan desk (Lahore, PKT) or UK desk (Manchester, GMT/BST) stating your country, preferred language (English, Urdu or Roman Urdu) and a brief summary of your question.</li>
+<li>We confirm available call or messaging times and clearly state any applicable fee before anything begins.</li>
+<li>During the consultation, we listen carefully, share relevant Quran and Sunnah references and outline calm, practical points for you to weigh.</li>
+</ol>
+<h2>Privacy and honest boundaries</h2>
+<p>Share only the details necessary for your question—never send passwords, bank details or ID documents. Review our <a href="/privacy/">privacy policy</a> to see how messages are handled. We never claim to know the unseen, never use fear-based pressure and never promise any specific outcome.</p>
+<h2>When to consult another professional</h2>
+<p>Religious consultation supports your faith and decision-making, but it does not replace specialist expertise. For medical or mental health concerns, speak with a qualified doctor or therapist; for contracts, inheritance, visas or investments, consult a licensed lawyer or financial adviser.</p>`,
+    faqs: [
+      ["Which languages are available for online Islamic consultation?", "You can communicate in English, Urdu or Roman Urdu by WhatsApp message or phone call."],
+      ["Are fees explained before the consultation starts?", "Yes. We confirm timing, what is included and any applicable fee clearly before you decide whether to proceed."],
+      ["Can overseas Muslims in the UK, USA, Canada or Gulf book a session?", "Yes. Simply message our UK or Pakistan WhatsApp desk with your city and local time zone so we can arrange a convenient slot."],
+    ],
     related: ["online-istikhara", "marriage-guidance", "family-disputes"],
   },
 
   /* ---------------------------------------------------------------- guide and trust pages */
   {
     slug: "salat-al-istikhara",
-    updated: "2026-11-30",
+    updated: "2026-12-11",
     kind: "info",
     label: "How to Pray Istikhara",
     h1: "How to Pray Salat al-Istikhara Step by Step",
@@ -344,7 +422,7 @@ export const pages: Page[] = [
     title: "How to Pray Istikhara: Steps and Dua | Istikhara Today",
     description:
       "Pray Salat al-Istikhara step by step: wudu, two rakats and the istikhara dua in Arabic with transliteration and meaning, plus answers to common questions.",
-    image: img("06/salat-al-Istikhara.webp?v=3", "Salat al-Istikhara steps", 900),
+    image: img("06/salat-al-Istikhara.webp?v=3", "Salat al-Istikhara steps", 800),
     body: `
 <p><strong>In short:</strong> make wudu, pray two voluntary rakats, then recite the istikhara dua and name your matter.</p>
 <h2>The evidence</h2>
@@ -380,52 +458,68 @@ export const pages: Page[] = [
   },
   {
     slug: "how-it-works",
-    updated: "2026-11-30",
+    updated: "2026-12-11",
     kind: "info",
     label: "How It Works",
     h1: "How to Get Istikhara Guidance From Us",
     title: "How It Works: Istikhara on WhatsApp | Istikhara Today",
     description:
-      "Three simple steps to get istikhara guidance: message or call us, explain your matter and receive guidance. See what to share and what to expect.",
+      "Three clear steps to get online istikhara guidance from Scholar Haider Shah: contact our PK or UK desk, share your decision and receive sourced advice.",
     body: `
+<p>We keep our consultation process simple, transparent and respectful so you always know what to expect before you begin.</p>
+<h2>Three simple steps</h2>
 <ol>
-<li><strong>Contact us</strong> on WhatsApp or by phone. Ask about timing and any fee first.</li>
-<li><strong>Explain your matter</strong> and what you need to decide.</li>
-<li><strong>Receive guidance</strong>, duas and next steps.</li>
+<li><strong>Contact our Pakistan or UK desk</strong> on WhatsApp or by phone. Mention your country and preferred language (English, Urdu or Roman Urdu), and ask about timing and any fee first.</li>
+<li><strong>Explain your matter clearly</strong>—whether it is a marriage proposal, career move, business choice or family disagreement. Share only what is needed to understand the situation.</li>
+<li><strong>Receive calm Islamic guidance</strong>, including relevant Quran and Sunnah references, authentic duas to recite yourself and practical points to reflect on alongside family consultation (<em>mashwara</em>).</li>
 </ol>
-<h2>What to expect</h2>
-<p>We offer religious guidance and prayer. We do not promise outcomes, predict the future or make decisions for you.</p>
-<p><a href="/contact/">Go to the contact page</a></p>`,
-    related: ["online-istikhara", "faq"],
+<h2>What to expect from Istikhara Today</h2>
+<ul>
+<li><strong>Encouragement to pray yourself:</strong> We teach you how to pray Salat al-Istikhara yourself using our free <a href="/salat-al-istikhara/">step-by-step guide</a>.</li>
+<li><strong>Clear fees up front:</strong> Nothing is charged without your prior agreement, and all payments are final as explained in our <a href="/refund-policy/">refund policy</a>.</li>
+<li><strong>Honest Islamic boundaries:</strong> We offer religious guidance and dua only. We never predict the future, never promise outcomes and never make personal decisions on your behalf.</li>
+</ul>
+<p>Ready to reach out? <a href="/contact/">Go to the contact page</a> to message our Lahore (Pakistan) or Manchester (UK) office.</p>`,
+    faqs: [
+      ["Do I have to pay just to ask a question about how it works?", "No. You can message us on WhatsApp to ask about timing, process and any applicable fee before deciding whether to start."],
+      ["How fast do you reply across Pakistan and UK time zones?", "We reply as promptly as possible during Pakistan (PKT) and UK (GMT/BST) hours; please mention your local time zone if you are calling from overseas."],
+    ],
+    related: ["online-istikhara", "faq", "contact"],
   },
   {
     slug: "faq",
-    updated: "2026-12-05",
+    updated: "2026-12-11",
     kind: "info",
     label: "FAQ",
-    h1: "Istikhara: Common Questions",
+    h1: "Istikhara: Frequently Asked Questions",
     title: "Istikhara FAQ: Common Questions | Istikhara Today",
     description:
-      "Answers to common questions about istikhara, dreams, repeating the prayer, privacy, contacting us and how online guidance works.",
-    body: `<p>Short answers to what people ask most.</p>`,
+      "Clear, sourced answers to common questions about istikhara, dreams, repeating the prayer, UK & Pakistan contact, fees, privacy and online guidance.",
+    body: `
+<p>Below are plain-language answers to the questions people ask most often about praying Salat al-Istikhara, understanding results without myths, and contacting Istikhara Today from Pakistan, the UK or abroad. For deeper reading, explore our <a href="/guides/">complete istikhara guides library</a>.</p>`,
     faqs: [
-      ["What does istikhara mean?", "Asking Allah for what is good."],
-      ["Is istikhara compulsory?", "No. It is a Sunnah prayer."],
-      ["Will I see a colour or a dream?", "Not necessarily. Do not treat colours or dreams as proof."],
-      ["Is your guidance medical advice?", "No. Keep seeing your doctor and taking prescribed medicine."],
-      ["How do I contact you?", "By phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or 07865 735327 (Manchester, United Kingdom)."],
+      ["What does istikhara mean?", "Istikhara means asking Allah for what is good. In practice it is two voluntary rakats of prayer followed by the Prophetic istikhara dua (Sahih al-Bukhari 1162)."],
+      ["Is istikhara compulsory (wajib) or Sunnah?", "It is a strongly recommended Sunnah (mustahabb), not compulsory. You are not sinful for skipping it, though it is a valuable habit before important choices."],
+      ["Will I see a dream or a specific colour after istikhara?", "Not necessarily. The authentic hadith does not mention dreams or colours. Pay attention to ease, verified facts, trusted advice and peace of heart."],
+      ["Can someone else perform istikhara on my behalf?", "The Sunnah is for the person facing the decision to pray istikhara themselves. Parents, relatives and scholars can advise you and make dua for you."],
+      ["How many days should I pray istikhara?", "There is no fixed number of days in the Sunnah. You may pray once or repeat it on following days if you still feel genuinely undecided."],
+      ["Can women pray istikhara during menstruation?", "During menstruation a woman does not pray the two rakats of salah, but she may recite the istikhara dua and ask Allah for guidance, then pray the full salah afterwards if still deciding."],
+      ["Which matters can I ask Istikhara Today about?", "Permissible life decisions including marriage proposals, pasand ki shadi, career or business choices, study abroad, family reconciliation and daily Quranic duas."],
+      ["Is your guidance medical, legal or financial advice?", "No. It is religious guidance only. Always consult a qualified doctor, lawyer or financial adviser for medical, legal or financial matters."],
+      ["Are fees explained up front and are refunds offered?", "Yes, any applicable fee is stated clearly before you pay. All payments are final and non-refundable—please read our Refund Policy before paying."],
+      ["How do I contact Scholar Haider Shah from Pakistan, the UK or overseas?", "By phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or 07865 735327 (Manchester, United Kingdom; +44 7865 735327 from abroad)."],
     ],
-    related: ["salat-al-istikhara", "how-it-works"],
+    related: ["salat-al-istikhara", "how-it-works", "online-istikhara"],
   },
   {
     slug: "about",
-    updated: "2026-12-03",
+    updated: "2026-12-11",
     kind: "info",
     label: "About Us",
     h1: "About Istikhara Today",
-    title: "About Istikhara Today & Scholar Haider Shah",
+    title: "About Scholar Haider Shah | Istikhara Today",
     description:
-      "Istikhara Today offers online istikhara guidance, dua guidance and Islamic consultation by phone and WhatsApp. Read what we do and what we avoid.",
+      "Istikhara Today, led by Scholar Haider Shah, offers online istikhara and Islamic guidance from Lahore (Pakistan) and Manchester (UK) by phone or WhatsApp.",
     body: `
 <p>Istikhara Today, led by Islamic scholar <strong>Haider Shah</strong>, helps people seek guidance through istikhara, dua and Islamic advice, wherever they live.</p>
 <p>We serve individuals and families from our offices in <strong>Lahore, Pakistan</strong> and <strong>Manchester, United Kingdom</strong>, as well as online worldwide by phone and WhatsApp.</p>
@@ -443,42 +537,53 @@ export const pages: Page[] = [
   },
   {
     slug: "contact",
-    updated: "2026-12-05",
+    updated: "2026-12-11",
     kind: "info",
     label: "Contact Us",
-    h1: "Contact Us for Istikhara",
+    h1: "Contact Us for Istikhara (Pakistan & UK)",
     urdu: "استخارہ کے لیے رابطہ کریں",
-    title: "Contact for Istikhara on WhatsApp | Istikhara Today",
+    title: "Contact for Istikhara (PK & UK) | Istikhara Today",
     description:
-      "Contact Haider Shah at Istikhara Today by phone or WhatsApp on +92 302 9290111 (Lahore, Pakistan) or 07865 735327 (Manchester, United Kingdom).",
+      "Contact Scholar Haider Shah at Istikhara Today by phone or WhatsApp: +92 302 9290111 (Lahore, Pakistan) or 07865 735327 (Manchester, UK).",
     body: `
-<p><strong>Scholar:</strong> Haider Shah</p>
-<p><strong>Pakistan (Lahore, Pakistan) — Call or WhatsApp:</strong> <a href="tel:+923029290111">+92 302 9290111</a> | <a href="https://wa.me/923029290111">Message on WhatsApp (PK)</a></p>
-<p><strong>United Kingdom (Manchester, United Kingdom) — Call or WhatsApp:</strong> <a href="tel:+447865735327">07865 735327</a> (from outside the UK: +44 7865 735327) | <a href="https://wa.me/447865735327">Message on WhatsApp (UK)</a></p>
+<p>Reach Scholar <strong>Haider Shah</strong> and the Istikhara Today team directly by phone or WhatsApp, or use the pre-filled Online Istikhara Form below to open WhatsApp with your details ready to send.</p>
+<h2>Direct contact offices</h2>
+<p><strong>Pakistan Desk — Lahore, Pakistan (PKT):</strong> <a href="tel:+923029290111">+92 302 9290111</a> | <a href="https://wa.me/923029290111">Message on WhatsApp (PK)</a></p>
+<p><strong>United Kingdom Desk — Manchester, UK (GMT/BST):</strong> <a href="tel:+447865735327">07865 735327</a> (from outside the UK: +44 7865 735327) | <a href="https://wa.me/447865735327">Message on WhatsApp (UK)</a></p>
+<h2>Languages &amp; overseas enquiries</h2>
+<p>You may message or call in <strong>English, Urdu or Roman Urdu</strong>. If you are contacting us from the USA, Canada, Europe, the Gulf or Australia, mention your city and local time zone so we can suggest a suitable reply or call window.</p>
 <h2>What to include in your message</h2>
 <ul>
-<li>Your first name and country.</li>
-<li>The matter you need guidance on.</li>
-<li>A suitable time to reply.</li>
-</ul>`,
+<li>Your first name, city and country.</li>
+<li>The specific decision or topic you need Islamic guidance on.</li>
+<li>A suitable time window to reply, and any deadline you are working towards.</li>
+</ul>
+<p>For your safety, never send bank details, passwords or identity documents in any message. Review our <a href="/how-it-works/">how it works</a> and <a href="/privacy/">privacy policy</a> pages before starting.</p>`,
   },
   {
     slug: "privacy",
-    updated: "2026-12-05",
+    updated: "2026-12-11",
     kind: "info",
     label: "Privacy Policy",
     h1: "Privacy Policy",
     title: "Privacy Policy | Istikhara Today",
     description:
-      "How Istikhara Today handles the information you share by phone or WhatsApp, what this website collects and how to ask for your details to be deleted.",
+      "How Istikhara Today handles WhatsApp messages, website forms, browser storage and optional analytics cookies under Consent Mode v2.",
     body: `
-<p>This website has no user accounts. The "Send us a message" form in the footer does not store or send your details to us. It opens WhatsApp with your message ready to send, and only what you send from WhatsApp reaches us.</p>
-<h2>What you share with us</h2>
-<p>When you call or message us, we receive your number and what you tell us. We use it to reply to you and give guidance. We do not sell it.</p>
-<h2>Other services</h2>
-<p>WhatsApp messages are also subject to WhatsApp's own privacy policy. Our hosting provider may record technical logs such as IP addresses to run and protect the site.</p>
-<h2>Your choices</h2>
-<p>You can ask us to delete the details you shared by messaging <a href="https://wa.me/923029290111">+92 302 9290111</a> (Pakistan) or <a href="https://wa.me/447865735327">07865 735327</a> (UK).</p>`,
+<p>Istikhara Today respects your privacy. This website has no user accounts, no login system and no backend database storing your personal messages. Last updated: 11 December 2026.</p>
+<h2>Website forms &amp; WhatsApp</h2>
+<p>Both the <strong>Online Istikhara Form</strong> and the footer <strong>Send us a message</strong> form work entirely inside your browser. Neither form sends or stores your details on this website's server. Submitting a form simply opens WhatsApp with your message pre-filled, and only what you choose to send inside WhatsApp reaches us.</p>
+<h2>What you share by phone or WhatsApp</h2>
+<p>When you call or message us, we receive your phone number and the details you choose to share. We use this information solely to reply and provide religious guidance. We never sell or rent your details to third parties.</p>
+<h2>Cookies, browser storage &amp; optional analytics</h2>
+<ul>
+<li><strong>Essential browser storage:</strong> We store your cookie choice (<code lang="en">cookie-consent-v1</code> in localStorage) and whether you dismissed the top notice bar (<code lang="en">hide-announce</code> in sessionStorage) so the site respects your preferences.</li>
+<li><strong>Optional analytics (Google Tag Manager &amp; Consent Mode v2):</strong> Analytics and advertising storage default to <strong>denied</strong> until you click <em>Accept all</em> in the cookie banner. If you choose <em>Essential only</em>, optional analytics cookies remain denied. Basic non-personal interaction events (such as which office button was clicked, without your name or message text) may be sent to Google Tag Manager only in line with your consent choice.</li>
+</ul>
+<h2>Other services &amp; server logs</h2>
+<p>WhatsApp conversations are also governed by WhatsApp's own privacy policy. Our hosting provider (Hostinger) may keep standard technical access logs such as IP addresses to keep the website secure and reliable.</p>
+<h2>Your choices &amp; deletion requests</h2>
+<p>You can clear cookies or browser storage anytime in your browser settings to reset your consent choice. You may also ask us to delete messages you previously shared by contacting <a href="https://wa.me/923029290111">+92 302 9290111</a> (Pakistan) or <a href="https://wa.me/447865735327">07865 735327</a> (UK).</p>`,
   },
   {
     slug: "refund-policy",

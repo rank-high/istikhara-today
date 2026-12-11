@@ -6,10 +6,10 @@ import { contactSlug, servicePages, site } from "@/lib/content";
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-nosnippet>
       <div className="container f-grid">
         <div className="f-brand">
-          <img src={site.logo} alt="istikharatoday.com logo" width={72} height={72} loading="lazy" />
+          <img src={site.logoSmall} alt="Istikhara Today logo" width={72} height={72} loading="lazy" />
           <p className="f-name">Istikhara Today</p>
           <p className="f-about">Islamic scholar: <strong>{site.scholar}</strong>. Religious guidance by phone and WhatsApp, with no guaranteed outcomes.</p>
           <h2>Contact &amp; Offices</h2>

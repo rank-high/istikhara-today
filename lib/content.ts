@@ -24,6 +24,7 @@ export const site = {
   whatsappUkHref: "https://wa.me/447865735327",
   addressUk: "Manchester, United Kingdom",
   logo: "/uploads/2021/04/istikhara-logo.webp",
+  logoSmall: "/uploads/2021/04/istikhara-logo-sm.webp",
 };
 
 // WhatsApp links with a ready-typed first message about a topic.

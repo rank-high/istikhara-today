@@ -6,7 +6,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import CookieBanner from "@/components/CookieBanner";
+import ClickTracker from "@/components/ClickTracker";
+import JsonLd from "@/components/JsonLd";
 import { shareImage, site } from "@/lib/content";
+import { siteSchema } from "@/lib/schema";
 
 // Only the Latin fonts are preloaded. The Arabic and Urdu faces are large (the Urdu one is about 240 KB), so they
 // load on demand when a page actually shows that script, with a system fallback in the meantime.
@@ -64,7 +67,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
+            __html: `try { if (sessionStorage.getItem('hide-announce') === '1') document.documentElement.classList.add('hide-announce'); } catch (e) {}
+window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 var c = null;
 try { c = localStorage.getItem('cookie-consent-v1'); } catch (e) {}
@@ -78,7 +82,7 @@ gtag('consent', 'default', {
   security_storage: 'granted',
   wait_for_update: 500
 });
-gtag('js', new Date());`,
+window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });`,
           }}
         />
         <script
@@ -87,6 +91,15 @@ gtag('js', new Date());`,
         />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P3W5R3DD"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        <JsonLd data={siteSchema} />
         <a className="skip" href="#main">Skip to content</a>
         <AnnouncementBar />
         <Header />
@@ -94,6 +107,7 @@ gtag('js', new Date());`,
         <Footer />
         <FloatingContact />
         <CookieBanner />
+        <ClickTracker />
       </body>
     </html>
   );

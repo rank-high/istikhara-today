@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageView from "@/components/PageView";
-import { allPages, getPage, shareImage, site } from "@/lib/content";
+import { allPages, getPage } from "@/lib/content";
+import { buildMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -13,14 +14,11 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const { slug } = await params;
   const page = getPage(slug);
   if (!page) return {};
-  // The square collage does not work as a link preview, so those pages use the wide share image.
-  const image = page.image && !page.image.src.includes("/istikharatoday.com.webp") ? page.image.src : shareImage;
-  return {
+  return buildMetadata({
     title: page.title,
     description: page.description,
-    alternates: { canonical: `/${page.slug}/` },
-    openGraph: { title: page.title, description: page.description, url: `/${page.slug}/`, siteName: site.brand, type: "website", images: [`${site.url}${image}`] },
-  };
+    path: `/${page.slug}/`,
+  });
 }
 
 export default async function Page({ params }: PageProps<"/[slug]">) {

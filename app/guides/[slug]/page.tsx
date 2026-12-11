@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import PageBody from "@/components/PageBody";
 import { categories, getCategory, getGuide, guides, guidesIn, popularGuides, type Guide } from "@/content/guides";
 import { getPage, servicePages, shareImage, site, whatsappFor } from "@/lib/content";
+import { buildMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -25,35 +26,20 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
   const guide = getGuide(slug);
   const cat = getCategory(slug);
   if (guide) {
-    return {
-      title: { absolute: fullTitle(guide.title) },
+    return buildMetadata({
+      title: fullTitle(guide.title),
       description: guide.description,
-      alternates: { canonical: `/guides/${guide.slug}/` },
-      openGraph: {
-        title: guide.title,
-        description: guide.description,
-        url: `/guides/${guide.slug}/`,
-        siteName: site.brand,
-        type: "article",
-        modifiedTime: guide.updated,
-        images: [defaultOgImage],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: guide.title,
-        description: guide.description,
-        images: [defaultOgImage],
-      },
-    };
+      path: `/guides/${guide.slug}/`,
+      type: "article",
+      modifiedTime: guide.updated,
+    });
   }
   if (cat) {
-    return {
-      title: { absolute: fullTitle(cat.h1) },
+    return buildMetadata({
+      title: fullTitle(cat.h1),
       description: cat.description,
-      alternates: { canonical: `/guides/${cat.slug}/` },
-      openGraph: { title: cat.h1, description: cat.description, url: `/guides/${cat.slug}/`, siteName: site.brand, type: "website", images: [defaultOgImage] },
-      twitter: { card: "summary_large_image", title: cat.h1, description: cat.description, images: [defaultOgImage] },
-    };
+      path: `/guides/${cat.slug}/`,
+    });
   }
   return {};
 }
@@ -81,6 +67,7 @@ function GuideView({ guide }: { guide: Guide }) {
       description: guide.description,
       image: defaultOgImage,
       mainEntityOfPage: url,
+      isPartOf: { "@id": `${site.url}/#website` },
       datePublished: guide.updated,
       dateModified: guide.updated,
       inLanguage: "en",
@@ -193,6 +180,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   const cat = getCategory(slug);
   if (!cat) notFound();
   const service = getPage(cat.service);
+  const catGuides = guidesIn(cat.slug);
   return (
     <>
       <JsonLd
@@ -206,7 +194,14 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 { "@type": "ListItem", position: 3, name: cat.label, item: `${site.url}/guides/${cat.slug}/` },
               ],
             },
-            { "@type": "CollectionPage", name: cat.h1, url: `${site.url}/guides/${cat.slug}/`, description: cat.description },
+            {
+              "@type": "CollectionPage",
+              name: cat.h1,
+              url: `${site.url}/guides/${cat.slug}/`,
+              description: cat.description,
+              isPartOf: { "@id": `${site.url}/#website` },
+              hasPart: catGuides.map((g) => ({ "@type": "Article", headline: g.h1, url: `${site.url}/guides/${g.slug}/` })),
+            },
           ],
         }}
       />

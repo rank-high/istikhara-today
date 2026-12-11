@@ -56,12 +56,12 @@ export default function HomeSections() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Online Istikhara &amp; Islamic Guidance</p>
-            <h1>Seek Allah&apos;s guidance before you decide</h1>
+            <p className="eyebrow">Pakistan, UK &amp; Worldwide · Quran &amp; Sunnah</p>
+            <h1>Online Istikhara &amp; Islamic Guidance</h1>
             <p className="hero-scholar">Scholar {site.scholar}</p>
             <p className="hero-lead">
-              Learn how to pray istikhara, then consult Scholar {site.scholar} for religious advice on marriage, family, work and other choices.
-              By phone or WhatsApp from Pakistan or the UK, in Urdu or English.
+              Learn how to pray Salat al-Istikhara, then consult Scholar {site.scholar} for calm religious guidance on marriage,
+              family, business and career decisions. Available by phone or WhatsApp from Lahore (Pakistan), Manchester (UK) and worldwide in English, Urdu or Roman Urdu.
             </p>
             <div className="hero-cta-grid">
               <a className="btn btn-wa btn-lg" href={site.whatsappHref}><Icon name="chat" /> WhatsApp PK</a>
@@ -139,7 +139,7 @@ export default function HomeSections() {
           <h2 className="line-title">Our Services</h2>
           <div className="svc-split">
             <figure className="svc-photo">
-              <img src="/uploads/2021/07/quran-and-dua.webp" alt="Hand holding the Quran" width={900} height={900} loading="lazy" decoding="async" />
+              <img src="/uploads/2021/07/quran-and-dua.webp" alt="Hand holding the Quran" width={700} height={700} loading="lazy" decoding="async" />
             </figure>
             <div className="svc-panel">
               <h3>Online istikhara and Islamic guidance</h3>
